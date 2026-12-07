@@ -1,0 +1,150 @@
+/* Droid Tycoon v29.0 Preview 2 — redistribuição de espaço.
+   Camada exclusivamente visual: não altera dados, cálculos ou regras de progressão. */
+
+/* Mais área útil para o conteúdo sem sacrificar a navegação. */
+@media (min-width: 761px) {
+  .sidebar {
+    width: 220px !important;
+    flex-basis: 220px !important;
+    padding: 18px 12px 14px !important;
+  }
+  .sidebar .site-brand {
+    min-height: 56px;
+    margin: 0 3px 17px !important;
+    padding: 4px 6px 10px !important;
+  }
+  .sidebar .site-logo {
+    max-width: 166px !important;
+    max-height: 47px !important;
+  }
+  .nav-items { gap: 8px !important; padding-bottom: 8px !important; }
+  .nav-group { gap: 3px !important; padding-bottom: 7px !important; }
+  .nav-group-label { padding: 2px 9px 4px !important; }
+  .nav-item {
+    min-height: 41px !important;
+    gap: 9px !important;
+    padding: 5px 8px !important;
+  }
+  .nav-item .nav-symbol {
+    width: 30px !important;
+    height: 30px !important;
+    flex-basis: 30px !important;
+  }
+  .sidebar .side-note { padding: 10px 11px !important; }
+  .sidebar .source-label { font-size: 9px; }
+
+  .topbar {
+    height: 60px !important;
+    min-height: 60px;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  .main-content {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 21px clamp(20px, 2.1vw, 30px) 100px !important;
+  }
+  .page-heading {
+    align-items: flex-start !important;
+    gap: 16px !important;
+    margin-bottom: 16px !important;
+  }
+  .page-heading h1 { margin: 3px 0 5px !important; }
+  .page-heading .subtitle { margin: 0 !important; line-height: 1.45 !important; }
+  .page-heading:after { margin-top: 10px; }
+  .page-actions { gap: 8px !important; }
+  .page-actions .btn { min-height: 38px; }
+
+  /* Minha Base: duas linhas compactas em vez de quatro blocos empilhados. */
+  .base-floating-controls {
+    display: grid !important;
+    grid-template-columns: minmax(210px, .85fr) minmax(300px, 1.35fr) !important;
+    grid-template-areas:
+      "scope search"
+      "filters links" !important;
+    align-items: center;
+    gap: 8px 14px !important;
+    padding: 10px 12px !important;
+    margin-bottom: 12px !important;
+  }
+  .base-floating-controls .base-scope-switch {
+    grid-area: scope;
+    display: flex;
+    gap: 6px;
+    min-width: 0;
+    margin: 0 !important;
+  }
+  .base-floating-controls .base-scope-switch button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 34px !important;
+    padding: 6px 8px !important;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .base-floating-controls .base-search-row {
+    grid-area: search;
+    min-width: 0;
+    margin: 0 !important;
+  }
+  .base-floating-controls .base-unified-search { min-width: 0 !important; }
+  .base-floating-controls .base-unified-search .input {
+    min-height: 35px !important;
+    height: 35px;
+  }
+  .base-floating-controls .base-filter-pills {
+    grid-area: filters;
+    min-width: 0;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 5px !important;
+  }
+  .base-floating-controls .filter-pill {
+    padding: 5px 9px !important;
+    font-size: 10px !important;
+  }
+  .base-floating-controls .base-view-links {
+    grid-area: links;
+    justify-content: flex-end;
+    min-width: 0;
+    margin: 0 !important;
+    gap: 5px !important;
+  }
+  .base-floating-controls .base-view-links button {
+    padding: 5px 8px !important;
+    font-size: 10px !important;
+  }
+  .base-own-card { margin-top: 0 !important; }
+  .base-own-card > .mini-note { margin-top: 6px !important; }
+}
+
+/* Em telas intermediárias, mantém controles confortáveis e evita compressão. */
+@media (min-width: 761px) and (max-width: 1050px) {
+  .sidebar { width: 205px !important; flex-basis: 205px !important; }
+  .main-content { padding-left: 17px !important; padding-right: 17px !important; }
+  .base-floating-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) !important;
+    gap: 8px !important;
+  }
+  .topbar { padding-left: 12px !important; padding-right: 12px !important; }
+  .topbar-right { gap: 4px !important; }
+}
+
+/* Celular: preserva o fluxo vertical e evita controles estreitos. */
+@media (max-width: 760px) {
+  .main-content { padding-top: 17px !important; }
+  .page-heading { margin-bottom: 17px !important; }
+  .base-floating-controls {
+    display: block !important;
+    padding: 9px 10px !important;
+  }
+  .base-floating-controls .base-scope-switch { margin-bottom: 7px !important; }
+  .base-floating-controls .base-search-row { margin-bottom: 0 !important; }
+  .base-floating-controls .base-filter-pills {
+    padding: 7px 0 2px !important;
+  }
+  .base-floating-controls .base-view-links {
+    justify-content: flex-start;
+    margin-top: 5px !important;
+  }
+}
