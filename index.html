@@ -7,7 +7,7 @@
   <!-- Client ID OAuth PUBLICO do Droid Tycoon (nao e Client Secret). -->
   <meta name="droid-google-client-id" content="82040051021-9laa59jolrvh9g8bi2hg11qdgo3eik72.apps.googleusercontent.com" />
   <meta name="description" content="Droid Tycoon: consulte os seis caminhos, acompanhe seus droids e descubra o que guardar ou vender." />
-  <title>Droid Tycoon — Guia de Progressão e Habilidades · v29.0 preview 1</title>
+  <title>Droid Tycoon — Guia de Progressão e Habilidades · v29.2 preview 1</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css?v=29.0" />
   <link rel="stylesheet" href="theme-paths.css?v=29.0" />
@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="layout-density.css?v=29.0-preview.2">
   <link rel="stylesheet" href="sidebar-header.css?v=29.0">
   <link rel="stylesheet" href="kyber-rb50.css?v=29.0">
+  <link rel="stylesheet" href="future-alerts.css?v=29.1">
 </head>
 <body>
   <div class="layout">
@@ -30,7 +31,7 @@
         <div class="nav-group">
           <div class="nav-group-label">PROGRESSÃO</div>
           <button type="button" data-tab="dashboard" class="nav-item"><span class="nav-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 13.2 12 4l8.5 9.2M6.5 11v8.5h11V11M9.5 19.5v-5h5v5"/></svg></span><span>Início / Progressão</span></button>
-          <button type="button" data-tab="missing" class="nav-item"><span class="nav-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M10.8 7.5v3.8m0 2.7h.01"/></svg></span><span>Droids que faltam</span><span class="nav-item-hint">NOVO</span></button>
+          <button type="button" data-tab="missing" class="nav-item"><span class="nav-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M10.8 7.5v3.8m0 2.7h.01"/></svg></span><span>Droids que faltam</span><span class="nav-item-hint">ALERTA</span></button>
         </div>
         <div class="nav-group">
           <div class="nav-group-label">MINHA COLEÇÃO</div>
@@ -78,10 +79,10 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <input type="file" id="backup-file" accept=".json,application/json" hidden />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="data.js?v=29.0"></script>
+  <script src="data.js?v=29.2"></script>
   <script src="drive-backup.js?v=29.0"></script>
   <script src="traits.js?v=29.0"></script>
-  <script src="app.js?v=29.0-preview.1" defer></script>
+  <script src="app.js?v=29.2-preview.1" defer></script>
   <script src="theme-paths.js?v=29.0" defer></script>
   <script src="quick-add-droid.js?v=29.0" defer></script>
   

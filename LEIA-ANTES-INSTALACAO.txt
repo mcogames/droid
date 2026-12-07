@@ -1,0 +1,57 @@
+DROID TYCOON v29.0 — INSTALAÇÃO E NOTAS
+Jogo: Star Wars Droid Tycoon v1.42.0
+
+CONTEÚDO
+- Progressão dos seis caminhos até RB50.
+- 900 requisitos (150 por caminho).
+- 28 receitas fixas de fusão.
+- Catálogo com 111 droids nesta atualização (inclui os 11 droids de fusão adicionados).
+- Controle individual da cor de cada unidade Kyber.
+- Painel de detalhes com esteira, missões e receita de fusão quando cadastrada.
+- Layout desktop mais compacto e redistribuído.
+
+ANTES DE INSTALAR
+1. Abra Configurações e backups no site atual.
+2. Exporte um backup completo de todas as contas.
+3. Guarde o ZIP atual do site como cópia de segurança.
+
+INSTALAÇÃO
+1. Extraia o ZIP.
+2. Entre na pasta droid-main.
+3. Envie o conteúdo dessa pasta para a mesma raiz onde o index.html atual está hospedado.
+4. Substitua os arquivos existentes pelos arquivos do pacote.
+5. Mantenha o mesmo domínio/endereço do site para que o navegador continue acessando o mesmo armazenamento local.
+6. Abra o site e faça uma atualização forçada (Ctrl+F5).
+
+KYBER E COMPATIBILIDADE
+- Kybers antigos sem cor registrada são preservados como "Não verificada".
+- Eles não contam como requisito Kyber até a cor ser conferida e cadastrada.
+- Novos Kybers entram como "Inativo" até você registrar a cor obtida no jogo.
+- Cores superiores atendem exigências inferiores.
+- Scourge atende exigências Kyber/Verde, mas não Blue, Purple ou Yellow.
+- Não apague o armazenamento do navegador nem limpe os dados do site durante a atualização.
+
+VALIDAÇÃO
+- JavaScript validado com node --check.
+- Estrutura de dados validada: 111 droids, 900 requisitos, 300 combinações caminho/ciclo, 3 requisitos por ciclo.
+- Os 150 mínimos de cor Kyber de RB41–50 foram cruzados com a tabela de progressão.
+- As 28 receitas fixas estão presentes.
+- O pacote passou na verificação de integridade ZIP.
+- A conferência visual e os testes de operação no navegador do usuário ainda precisam ser realizados após a instalação.
+
+FONTES DE DADOS
+- Progressão: https://droidtycoon.app/rebirth/paths/
+- Receitas: https://droidtycoon.app/faq/fusion-recipes/
+
+V29.1 — RADAR DE DROID FUTUROS
+- A tela Droids que ainda preciso abre no Radar dos 6 caminhos.
+- Mostra droids exigidos no futuro que não existem na base em nenhuma raridade.
+- Pesquisa por nome entre os droids exigidos e filtro individual por caminho.
+- A lista se atualiza automaticamente conforme o inventário muda.
+- A aba Detalhes do caminho ativo preserva a lista antiga de unidades faltantes/evoluções.
+
+V29.2 — CATÁLOGO E KYBER
+- B2EMO (Iconic / Worker) e Scourge Prime (Iconic / Protocol) foram adicionados ao catálogo.
+- Scourge também é uma variante especial disponível para droids não Iconic.
+- Novas unidades Kyber começam como Sem cor / Inativo. Abra a unidade para selecionar Verde, Azul, Roxo ou Amarelo.
+- Kybers sem cor não contam como requisitos ativos. Kybers antigos sem cor permanecem preservados como Não verificados.

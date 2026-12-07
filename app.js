@@ -90,7 +90,7 @@ const nf=n=>new Intl.NumberFormat('pt-BR').format(n), rank=v=>Math.max(0,T.index
 const arrInventory=s=>Object.entries(s.inventory).flatMap(([name,tiers])=>Object.entries(tiers).filter(([,qty])=>qty>0).map(([tier,qty])=>({name,tier,qty}))).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')||rank(b.tier)-rank(a.tier));
 const validName=name=>!!byName[name], validTier=(name,tier)=>byName[name]?.rarity==='Iconic'?tier==='Única':T.includes(tier);
 // Individual units coexist with aggregate inventory: legacy rebirth/fusion totals remain intact.
-function bareUnit(name,tier,kyberColor=tier==='Kyber'?'unknown':''){return {id:'unidade-'+newId(),name,tier,kyberColor,traitStatus:'unknown',trait:'',grade:'',bonus:'',nickname:'',favorite:false,uses:[],rolls:0,history:[],tests:[],createdAt:new Date().toISOString()}}
+function bareUnit(name,tier,kyberColor=tier==='Kyber'?'Inactive':''){return {id:'unidade-'+newId(),name,tier,kyberColor,traitStatus:'unknown',trait:'',grade:'',bonus:'',nickname:'',favorite:false,uses:[],rolls:0,history:[],tests:[],createdAt:new Date().toISOString()}}
 function normalizeUnits(input,inventory){
  const list=[];const used=new Set();
  if(Array.isArray(input))for(const row of input.slice(0,30000)){
@@ -228,7 +228,7 @@ try{accountsDb=loadAccounts()}catch(e){storageError=e.message||'Armazenamento in
 function currentAccount(){return accountsDb.accounts.find(a=>a.id===accountsDb.activeId)||accountsDb.accounts[0]}
 let state=currentAccount().data,unreadNotices=currentAccount().notices;
 if(!storageError)importLegacyNova();
-let ui={tab:'inventory',open:new Set(['pending']),baseAccordionKey:'',search:'',pathFilter:0,detail:'',detailTier:'',browsePath:1,browseCycle:1,simPath:1,simCycle:1,simReady:false,globalSearchOpen:false,globalSearch:'',catalogSearch:'',catalogRarity:'Todos',catalogAll:false,batch:{},batchMode:true,setupPath:1,setupCycle:1,setupRegister:true,pathSearch:'',pathChecklistFilter:'Todos',pathBatch:{},pathDraft:{},missingSearch:'',missingFilter:'Todos pendentes',mobileMoreOpen:false,fusionFilter:'Todas',fusionSearch:'',fusionOpen:'',fusionDraft:{},inventorySearch:'',inventoryScope:'mine',inventoryFilter:'Todos',fusionIdeaFilter:'Todas',fusionIdeaExpanded:false,catalogVisible:false,lastQuickSale:false,guideSearch:'',guideOnlyFavorites:false,modal:null},undo=null,toastTimer=null;
+let ui={tab:'inventory',open:new Set(['pending']),baseAccordionKey:'',search:'',pathFilter:0,detail:'',detailTier:'',browsePath:1,browseCycle:1,simPath:1,simCycle:1,simReady:false,globalSearchOpen:false,globalSearch:'',catalogSearch:'',catalogRarity:'Todos',catalogAll:false,batch:{},batchMode:true,setupPath:1,setupCycle:1,setupRegister:true,pathSearch:'',pathChecklistFilter:'Todos',pathBatch:{},pathDraft:{},missingSearch:'',missingFilter:'Todos pendentes',missingScope:'allPaths',missingPathFilter:'all',mobileMoreOpen:false,fusionFilter:'Todas',fusionSearch:'',fusionOpen:'',fusionDraft:{},inventorySearch:'',inventoryScope:'mine',inventoryFilter:'Todos',fusionIdeaFilter:'Todas',fusionIdeaExpanded:false,catalogVisible:false,lastQuickSale:false,guideSearch:'',guideOnlyFavorites:false,modal:null},undo=null,toastTimer=null;
 function saveAccountsBlob(){
  if(storageError){notify('Salvamento bloqueado: '+storageError);return false}
  try{localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accountsDb));window.DroidDrive?.noteLocalChange();return true}
@@ -242,10 +242,10 @@ function activateAccount(id){
  const previous=accountsDb.activeId;accountsDb.activeId=id;
  if(!saveAccountsBlob()){accountsDb.activeId=previous;return}
  state=next.data;unreadNotices=next.notices;
- undo=null;ui.modal=null;ui.detail='';ui.detailTier='';ui.batch={};ui.pathBatch={};ui.pathDraft={};ui.pathSearch='';ui.pathChecklistFilter='Todos';ui.missingSearch='';ui.missingFilter='Todos pendentes';ui.mobileMoreOpen=false;ui.fusionFilter='Todas';ui.fusionSearch='';ui.fusionOpen='';ui.fusionDraft={};ui.catalogVisible=false;ui.lastQuickSale=false;ui.baseAccordionKey='';
+ undo=null;ui.modal=null;ui.detail='';ui.detailTier='';ui.batch={};ui.pathBatch={};ui.pathDraft={};ui.pathSearch='';ui.pathChecklistFilter='Todos';ui.missingSearch='';ui.missingFilter='Todos pendentes';ui.missingScope='allPaths';ui.missingPathFilter='all';ui.mobileMoreOpen=false;ui.fusionFilter='Todas';ui.fusionSearch='';ui.fusionOpen='';ui.fusionDraft={};ui.catalogVisible=false;ui.lastQuickSale=false;ui.baseAccordionKey='';
  render();notify('Conta ativa: '+next.name);
 }
-function resetAccountView(){state=currentAccount().data;unreadNotices=currentAccount().notices;undo=null;ui.modal=null;ui.detail='';ui.detailTier='';ui.batch={};ui.pathBatch={};ui.pathDraft={};ui.pathSearch='';ui.pathChecklistFilter='Todos';ui.missingSearch='';ui.missingFilter='Todos pendentes';ui.mobileMoreOpen=false;ui.fusionFilter='Todas';ui.fusionSearch='';ui.fusionOpen='';ui.fusionDraft={};ui.catalogVisible=false;ui.lastQuickSale=false;ui.baseAccordionKey='';ui.simReady=false;closeGlobalSearch();}
+function resetAccountView(){state=currentAccount().data;unreadNotices=currentAccount().notices;undo=null;ui.modal=null;ui.detail='';ui.detailTier='';ui.batch={};ui.pathBatch={};ui.pathDraft={};ui.pathSearch='';ui.pathChecklistFilter='Todos';ui.missingSearch='';ui.missingFilter='Todos pendentes';ui.missingScope='allPaths';ui.missingPathFilter='all';ui.mobileMoreOpen=false;ui.fusionFilter='Todas';ui.fusionSearch='';ui.fusionOpen='';ui.fusionDraft={};ui.catalogVisible=false;ui.lastQuickSale=false;ui.baseAccordionKey='';ui.simReady=false;closeGlobalSearch();}
 function accountHeader(){
  const el=document.getElementById('account-select');if(!el)return;
  el.innerHTML=accountsDb.accounts.map(a=>`<option value="${h(a.id)}" ${a.id===accountsDb.activeId?'selected':''}>${h(a.name)}</option>`).join('');
@@ -697,7 +697,49 @@ function missingBasePanel(){
  }).join(''):'';
  return section('basemissing','◈','Droids que ainda preciso',`Caminho ${state.path} · do ciclo ${state.cycle} ao 50`,`${nf(list.length)} droids`,list.length?`<div class="base-missing-intro">Para os ciclos restantes: <strong>${nf(upgradeCount)} unidade(s) para evoluir</strong> e <strong>${nf(missingCount)} para conseguir</strong>, em <strong>${nf(list.length)} droid(s)</strong>. Variantes inferiores são aproveitadas como base de evolução; variantes superiores atendem às menores. Registrar a evolução continua necessário para concluir o ciclo.</div><div class="base-missing-list">${cards}</div>`:'<div class="success-state">✓ Sua base já atende às variantes exigidas nos ciclos restantes deste caminho.</div>');
 }
+function allPathFutureAlerts(){
+ const grouped=new Map();
+ for(const r of R){
+  if(r.p===state.path&&r.c<state.cycle)continue;
+  if(countOwned(r.name)>0)continue;
+  if(!grouped.has(r.name))grouped.set(r.name,{name:r.name,requirements:[]});
+  grouped.get(r.name).requirements.push(r);
+ }
+ return [...grouped.values()].map(item=>{
+  item.requirements.sort((a,b)=>a.c-b.c||a.p-b.p);
+  const first=item.requirements[0];
+  const paths=[...new Set(item.requirements.map(r=>r.p))].sort((a,b)=>a-b);
+  return {...item,firstPath:first.p,firstCycle:first.c,paths};
+ }).sort((a,b)=>a.firstCycle-b.firstCycle||a.firstPath-b.firstPath||a.name.localeCompare(b.name,'pt-BR'));
+}
+function allPathFutureAlertsPanel(){
+ const all=allPathFutureAlerts();
+ const term=normSearch(ui.missingSearch);
+ const pathFilter=ui.missingPathFilter||'all';
+ const matches=all.filter(item=>(!term||normSearch(item.name).includes(term))&&(pathFilter==='all'||item.requirements.some(r=>r.p===Number(pathFilter))));
+ const cards=matches.map(item=>{
+  const d=byName[item.name]||{};
+  const pathChips=item.paths.map(path=>{
+   const cycles=item.requirements.filter(r=>r.p===path).map(r=>r.c);
+   const unique=[...new Set(cycles)];
+   const first=unique[0],last=unique[unique.length-1];
+   return `<span class="future-alert-path">Caminho ${path} · RB ${first}${last!==first?'–'+last:''}</span>`;
+  }).join('');
+  const first=item.requirements[0];
+  return `<article class="future-alert-card"><div class="future-alert-main"><button type="button" ${panelButton(item.name,'','future-alert-open')}>${imageOf(item.name,false,first.tier||'Default')}<span class="future-alert-copy"><strong>${h(item.name)}</strong><small>${rarityTag(d.rarity)} ${h(roleLabel(d.role||''))}</small><small>Primeira necessidade: Caminho ${item.firstPath} · RB ${item.firstCycle}</small></span></button><span class="future-alert-badge">Não possui</span></div><div class="future-alert-paths">${pathChips}</div></article>`;
+ }).join('');
+ const catalogMatches=term.length>=2?CAT.filter(d=>normSearch(d.name).includes(term)&&!matches.some(x=>x.name===d.name)).slice(0,12):[];
+ const catalogSuggestions=catalogMatches.map(d=>`<article class="future-alert-card future-alert-catalog-result"><div class="future-alert-main"><button type="button" ${panelButton(d.name,'','future-alert-open')}>${imageOf(d.name,false,'Default')}<span class="future-alert-copy"><strong>${h(d.name)}</strong><small>${rarityTag(d.rarity)} ${h(roleLabel(d.role||''))}</small><small>${countOwned(d.name)>0?'Você já possui este droid.':'Não aparece nos requisitos futuros cadastrados.'}</small></span></button><span class="future-alert-catalog-badge">${countOwned(d.name)>0?'Na base':'Catálogo'}</span></div></article>`).join('');
+ const countByPath=Array.from({length:6},(_,i)=>({path:i+1,count:all.filter(x=>x.paths.includes(i+1)).length}));
+ return `<section class="future-alert-panel"><div class="future-alert-heading"><div><span class="future-alert-eyebrow">RADAR DE PROGRESSÃO</span><h2>Alertas de droids futuros</h2><p>Droids exigidos nos ciclos futuros dos seis caminhos que ainda não existem na sua base, em nenhuma raridade.</p></div><strong class="future-alert-total">${all.length}<small>droids ausentes</small></strong></div><div class="future-alert-tools"><label class="future-alert-search"><span>⌕</span><input class="input" data-input="missingSearch" value="${h(ui.missingSearch)}" placeholder="Buscar qualquer droid do jogo..." autocomplete="off"></label><div class="future-alert-path-filter"><button type="button" data-action="missingPathFilter" data-filter="all" class="${pathFilter==='all'?'on':''}">Todos os caminhos</button>${countByPath.map(x=>`<button type="button" data-action="missingPathFilter" data-filter="${x.path}" class="${pathFilter===String(x.path)?'on':''}">C${x.path} <small>${x.count}</small></button>`).join('')}</div></div><div class="future-alert-results-head"><strong>${matches.length} droid(s) para acompanhar</strong><small>Atualizado automaticamente conforme seu inventário muda</small></div>${matches.length?`<div class="future-alert-grid">${cards}</div>`:'<div class="missing-empty-state"><strong>Nenhum alerta correspondente.</strong><p>Experimente outra pesquisa ou consulte os resultados do catálogo abaixo.</p></div>'}${catalogSuggestions?`<div class="future-alert-catalog"><h3>Outros resultados do catálogo</h3><p>O jogo possui estes droids, mas eles não aparecem como pendências futuras nos requisitos cadastrados.</p><div class="future-alert-grid">${catalogSuggestions}</div></div>`:''}<p class="future-alert-note">A lista considera apenas droids sem nenhuma unidade cadastrada. Se você possuir o droid em qualquer raridade, ele deixa de aparecer aqui; necessidades de evolução continuam na lista do caminho ativo.</p></section>`;
+}
 function missingDroidsPage(){
+ if(!state.path)return setup();
+ const tabs=`<div class="future-alert-mode" role="tablist" aria-label="Escopo dos alertas"><button type="button" data-action="missingScope" data-scope="allPaths" class="${ui.missingScope!=='active'?'on':''}" aria-selected="${ui.missingScope!=='active'}">Radar dos 6 caminhos</button><button type="button" data-action="missingScope" data-scope="active" class="${ui.missingScope==='active'?'on':''}" aria-selected="${ui.missingScope==='active'}">Detalhes do caminho ativo</button></div>`;
+ if(ui.missingScope==='active')return titlePage('PLANEJAMENTO DO CAMINHO','Droids que ainda preciso',`Caminho ${state.path} · do ciclo ${state.cycle} ao 50. Veja o que falta conseguir ou evoluir.`,`${btn('Meu caminho','opendashboard',{kind:'secondary'})}${btn('Minha Base','gotoBase',{kind:'ghost'})}`)+tabs+activePathMissingPage().replace(/^<div class="page-heading[^>]*>[\s\S]*?<\/div>/,'');
+ return titlePage('CENTRAL DE ALERTAS','Droids que ainda preciso','Antecipe os droids que serão necessários nos próximos Rebirths, em qualquer um dos seis caminhos.',`${btn('Meu caminho','opendashboard',{kind:'secondary'})}${btn('Minha Base','gotoBase',{kind:'ghost'})}`)+tabs+allPathFutureAlertsPanel()+footer();
+}
+function activePathMissingPage(){
  if(!state.path)return setup();
  const all=missingBaseRequirements();
  const noOwned=all.filter(x=>!x.existing.length).length;
@@ -1257,7 +1299,7 @@ function renderModal(){const root=document.getElementById('modal-root');const m=
  case 'unitProfile':{
   const u=unitById(m.id);if(!u){ui.modal=null;root.innerHTML='';return}const d=byName[u.name];
   title=`${u.name} · ${variantLabel(u.tier)}`;subtitle='Cadastro individual de habilidade';
-  content=`${guideSummary(u)}${u.tier==='Kyber'?`<div class="field"><label>Cor desta unidade Kyber</label><select class="select" name="kyberColor">${selects([{value:'unknown',label:'Não verificada (unidade antiga)'},{value:'Inactive',label:'Inativo (ainda não ativado)'},{value:'Green',label:'Verde'},{value:'Blue',label:'Azul'},{value:'Purple',label:'Roxo'},{value:'Yellow',label:'Amarelo'}],u.kyberColor||'unknown')}</select><small>Somente unidades ativadas contam para requisitos Kyber. Cores superiores atendem exigências inferiores.</small></div>`:''}<div class="field"><label>Apelido (opcional)</label><input class="input" name="nickname" maxlength="60" placeholder="Ex.: C-3PO fabricação" value="${h(u.nickname)}"></div><label class="unit-favorite-check"><input type="checkbox" name="favorite" ${u.favorite?'checked':''}> ★ Marcar esta unidade como favorita</label>${traitFunctionsRow(u)}<div class="field"><label>Situação da habilidade</label><select class="select" name="traitStatus" data-input="traitStatus"><option value="unknown" ${u.traitStatus==='unknown'?'selected':''}>Não verificado</option><option value="none" ${u.traitStatus==='none'?'selected':''}>Sem habilidade (não escaneado)</option><option value="known" ${u.traitStatus==='known'?'selected':''}>Habilidade cadastrada</option></select></div><div data-trait-fields ${u.traitStatus==='known'?'':'hidden'}>${traitPicker(u.name,d.rarity,u.trait,u.grade,u.bonus)}</div>${recommendedTraits(u.name,u.uses)}<div class="trait-advice"><b>Vale trocar?</b><p>${h(unitAdvice(u))}</p></div><div class="unit-profile-actions">${btn('Registrar nova tentativa','unitRoll',{kind:'secondary',attrs:`data-id="${h(u.id)}"`})}${btn('Registrar teste','unitTest',{kind:'secondary',attrs:`data-id="${h(u.id)}"`})}</div>${u.history.length?`<div class="trait-history"><b>Histórico de tentativas</b>${u.history.slice(-20).reverse().map(e=>`<p class="mini-note">${h(e.date?.slice(0,10)||'')} · ${h(e.label||e.trait||'Habilidade alterada')} · ${e.cost==null?'Custo não informado':nf(e.cost)+' '+currencyLabel(e.currency||'nova')}</p>`).join('')}</div>`:''}${u.tests.length?`<div class="trait-history"><b>Testes pessoais</b>${u.tests.slice(-10).reverse().map(e=>`<p class="mini-note">${h(e.date?.slice(0,10)||'')} · ${h(e.function||'Função')} · ${h(e.before)} → ${h(e.after)}${e.note?' · '+h(e.note):''}</p>`).join('')}</div>`:''}`;
+  content=`${guideSummary(u)}${u.tier==='Kyber'?`<div class="field"><label>Cor desta unidade Kyber</label><select class="select" name="kyberColor">${selects([{value:'Inactive',label:'Sem cor (padrão / não ativado)'},{value:'unknown',label:'Não verificada (unidade antiga)'},{value:'Green',label:'Verde'},{value:'Blue',label:'Azul'},{value:'Purple',label:'Roxo'},{value:'Yellow',label:'Amarelo'}],u.kyberColor||'unknown')}</select><small>Por padrão, a unidade fica sem cor. Escolha Verde, Azul, Roxo ou Amarelo quando ativar o Kyber. Somente Kybers com cor ativa contam para requisitos; cores superiores atendem exigências inferiores.</small></div>`:''}<div class="field"><label>Apelido (opcional)</label><input class="input" name="nickname" maxlength="60" placeholder="Ex.: C-3PO fabricação" value="${h(u.nickname)}"></div><label class="unit-favorite-check"><input type="checkbox" name="favorite" ${u.favorite?'checked':''}> ★ Marcar esta unidade como favorita</label>${traitFunctionsRow(u)}<div class="field"><label>Situação da habilidade</label><select class="select" name="traitStatus" data-input="traitStatus"><option value="unknown" ${u.traitStatus==='unknown'?'selected':''}>Não verificado</option><option value="none" ${u.traitStatus==='none'?'selected':''}>Sem habilidade (não escaneado)</option><option value="known" ${u.traitStatus==='known'?'selected':''}>Habilidade cadastrada</option></select></div><div data-trait-fields ${u.traitStatus==='known'?'':'hidden'}>${traitPicker(u.name,d.rarity,u.trait,u.grade,u.bonus)}</div>${recommendedTraits(u.name,u.uses)}<div class="trait-advice"><b>Vale trocar?</b><p>${h(unitAdvice(u))}</p></div><div class="unit-profile-actions">${btn('Registrar nova tentativa','unitRoll',{kind:'secondary',attrs:`data-id="${h(u.id)}"`})}${btn('Registrar teste','unitTest',{kind:'secondary',attrs:`data-id="${h(u.id)}"`})}</div>${u.history.length?`<div class="trait-history"><b>Histórico de tentativas</b>${u.history.slice(-20).reverse().map(e=>`<p class="mini-note">${h(e.date?.slice(0,10)||'')} · ${h(e.label||e.trait||'Habilidade alterada')} · ${e.cost==null?'Custo não informado':nf(e.cost)+' '+currencyLabel(e.currency||'nova')}</p>`).join('')}</div>`:''}${u.tests.length?`<div class="trait-history"><b>Testes pessoais</b>${u.tests.slice(-10).reverse().map(e=>`<p class="mini-note">${h(e.date?.slice(0,10)||'')} · ${h(e.function||'Função')} · ${h(e.before)} → ${h(e.after)}${e.note?' · '+h(e.note):''}</p>`).join('')}</div>`:''}`;
   buttons='<button class="btn" type="submit">Salvar unidade</button>';break;
  }
  case 'unitRoll':{
@@ -1658,6 +1700,8 @@ function handleAction(button){const a=button.dataset.action,n=button.dataset.nam
  }
  case 'fusionFilter':ui.fusionFilter=button.dataset.filter;render();break;
  case 'missingFilter':ui.missingFilter=button.dataset.filter||'Todos pendentes';render();break;
+ case 'missingScope':ui.missingScope=button.dataset.scope==='active'?'active':'allPaths';ui.missingSearch='';ui.missingPathFilter='all';render();break;
+ case 'missingPathFilter':ui.missingPathFilter=button.dataset.filter||'all';render();break;
  case 'fusionPlan':{
   const id=button.dataset.id,r=FUSION_BY_ID[id],tiers=r&&fusionTiers(r);
   if(!r||!tiers||tiers.length!==3||!tiers.every(t=>T.includes(t)))return notify('Escolha variantes válidas.');
@@ -1676,7 +1720,7 @@ function handleAction(button){const a=button.dataset.action,n=button.dataset.nam
  case 'expand':{const id=button.dataset.id;ui.open=ui.open.has(id)?new Set():new Set([id]);render();break;}
  case 'baseJump':{const id=button.dataset.id;if(id!=='base-owned'&&id!=='basemissing'&&id!=='fusionideas')break;ui.open=id==='base-owned'?new Set():new Set([id]);render();requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start',behavior:'smooth'}));break;}
  case 'choosepath':ui.setupPath=Number(button.dataset.path);render();break;
- case 'start':{const p=nInt(ui.setupPath,1,6),c=nInt(ui.setupCycle,1,50);if(!p||!c)return notify('Escolha um caminho e ciclo válidos.');save(()=>{state.path=p;state.cycle=c},'Seu caminho está configurado.');ui.tab=ui.setupRegister?'pathlist':'inventory';ui.pathBatch={};ui.pathDraft={};ui.missingSearch='';ui.missingFilter='Todos pendentes';ui.mobileMoreOpen=false;render();if(ui.setupRegister)notify('Agora escolha as variantes e marque os droids que já possui.');break;}
+ case 'start':{const p=nInt(ui.setupPath,1,6),c=nInt(ui.setupCycle,1,50);if(!p||!c)return notify('Escolha um caminho e ciclo válidos.');save(()=>{state.path=p;state.cycle=c},'Seu caminho está configurado.');ui.tab=ui.setupRegister?'pathlist':'inventory';ui.pathBatch={};ui.pathDraft={};ui.missingSearch='';ui.missingFilter='Todos pendentes';ui.missingScope='allPaths';ui.missingPathFilter='all';ui.mobileMoreOpen=false;render();if(ui.setupRegister)notify('Agora escolha as variantes e marque os droids que já possui.');break;}
  case 'setup':ui.tab='dashboard';state.path?openModal('changePath'):render();break;
  case 'openpathlist':setTab('pathlist');break;case 'opensearch':openGlobalSearch();break;case 'opendashboard':setTab('dashboard');break;case 'openinventory':ui.inventoryScope='all';ui.catalogVisible=false;setTab('inventory');break;case 'addpick':ui.inventoryScope='all';ui.catalogVisible=false;setTab('inventory');break;
  case 'add':openModal('add',{name:n,tier:t});break;case 'edit':openModal('edit',{name:n,tier:t});break;
@@ -1780,7 +1824,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 document.addEventListener('load',e=>{if(e.target.matches?.('img[data-site-logo]'))e.target.parentElement.classList.add('logo-loaded')},true);
 document.querySelectorAll('img[data-site-logo]').forEach(img=>{if(img.complete&&img.naturalWidth)img.parentElement.classList.add('logo-loaded');else if(img.complete&&img.naturalWidth===0){img.hidden=true;img.parentElement.classList.add('logo-failed')}});
 document.addEventListener('error',e=>{if(e.target.matches('img[data-droid-img]')){e.target.hidden=true;e.target.parentElement.classList.add('img-failed')}if(e.target.matches('img[data-site-logo]')){e.target.hidden=true;e.target.parentElement.classList.add('logo-failed')}},true);
-if(!DB||CAT.length!==100||R.length!==720)alert('Erro: base de droids incompleta. Atualize os arquivos do site.');
+if(!DB||CAT.length!==DB.catalog.length||R.length!==900)alert('Erro: base de droids incompleta. Atualize os arquivos do site.');
 document.addEventListener('submit',e=>{if(e.target?.id!=='nova-wallet-form')return;e.preventDefault();const data=new FormData(e.target),type=String(data.get('type')),amount=Number(data.get('amount')),note=String(data.get('note')||'').trim();if(!['in','out'].includes(type)||!Number.isSafeInteger(amount)||amount<=0)return notify('Informe uma quantidade inteira maior que zero.');save(()=>novaAppend(type,amount,note|| (type==='in'?'Ganho Nova':'Gasto Nova')),'Cristais Nova atualizados e incluídos no backup.');});
 // A integração usa os mesmos backups schema 2 e a importação existente,
  // que pede confirmação antes de substituir contas com nomes coincidentes.
