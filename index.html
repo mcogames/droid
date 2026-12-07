@@ -7,7 +7,7 @@
   <!-- Client ID OAuth PUBLICO do Droid Tycoon (nao e Client Secret). -->
   <meta name="droid-google-client-id" content="82040051021-9laa59jolrvh9g8bi2hg11qdgo3eik72.apps.googleusercontent.com" />
   <meta name="description" content="Droid Tycoon: consulte os seis caminhos, acompanhe seus droids e descubra o que guardar ou vender." />
-  <title>Droid Tycoon — Guia de Progressão e Habilidades · v28.9</title>
+  <title>Droid Tycoon — Guia de Progressão e Habilidades · v29.0 preview 1</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css?v=28.8" />
   <link rel="stylesheet" href="theme-paths.css?v=28.4.1" />
@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="fusion-ingredient-cards.css?v=28.6.1" />
   <link rel="stylesheet" href="technical-droid-card.css?v=28.7" />
   <link rel="stylesheet" href="visual-refresh.css?v=28.9" />
+<link rel="stylesheet" href="central-droid.css?v=29.0-preview.1">
 </head>
 <body>
   <div class="layout">
@@ -25,7 +26,7 @@
       <nav class="nav-items" id="side-nav" aria-label="Navegação principal">
         <div class="nav-group">
           <div class="nav-group-label">PROGRESSÃO</div>
-          <button type="button" data-tab="dashboard" class="nav-item"><span class="nav-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 13.2 12 4l8.5 9.2M6.5 11v8.5h11V11M9.5 19.5v-5h5v5"/></svg></span><span>Meu caminho</span></button>
+          <button type="button" data-tab="dashboard" class="nav-item"><span class="nav-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 13.2 12 4l8.5 9.2M6.5 11v8.5h11V11M9.5 19.5v-5h5v5"/></svg></span><span>Início / Progressão</span></button>
           <button type="button" data-tab="missing" class="nav-item"><span class="nav-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M10.8 7.5v3.8m0 2.7h.01"/></svg></span><span>Droids que faltam</span><span class="nav-item-hint">NOVO</span></button>
         </div>
         <div class="nav-group">
@@ -36,8 +37,8 @@
         <div class="nav-group">
           <div class="nav-group-label">FERRAMENTAS</div>
           <button type="button" data-tab="simulator" class="nav-item"><span class="nav-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span>Simular caminho</span></button>
-          <button type="button" data-tab="traits" class="nav-item"><span class="nav-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2.8 2.3 6.9 6.9 2.3-6.9 2.3-2.3 6.9-2.3-6.9-6.9-2.3 6.9-2.3z"/></svg></span><span>Guia de habilidades</span></button>
-          <button type="button" data-tab="fusion" class="nav-item"><span class="nav-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v5l-5.5 9.5A2.3 2.3 0 0 0 6.5 21h11a2.3 2.3 0 0 0 2-3.5L14 8V3M8 14h8"/></svg></span><span>Fusões especiais</span></button>
+          <button type="button" data-tab="traits" class="nav-item"><span class="nav-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2.8 2.3 6.9 6.9 2.3-6.9 2.3-2.3 6.9-2.3-6.9-6.9-2.3 6.9-2.3z"/></svg></span><span>Catálogo e habilidades</span></button>
+          <button type="button" data-tab="fusion" class="nav-item"><span class="nav-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v5l-5.5 9.5A2.3 2.3 0 0 0 6.5 21h11a2.3 2.3 0 0 0 2-3.5L14 8V3M8 14h8"/></svg></span><span>Fusões</span></button>
         </div>
       </nav>
       <div class="side-spacer"></div>
@@ -55,8 +56,8 @@
     <div class="mobile-more-panel" role="menu" aria-label="Mais ferramentas">
       <div class="mobile-more-heading">Mais ferramentas</div>
       <button type="button" data-tab="pathlist" role="menuitem"><span>☷</span><span>Lista completa do caminho</span></button>
-      <button type="button" data-tab="traits" role="menuitem"><span>✧</span><span>Guia de habilidades</span></button>
-      <button type="button" data-tab="fusion" role="menuitem"><span>⚗</span><span>Fusões especiais</span></button>
+      <button type="button" data-tab="traits" role="menuitem"><span>✧</span><span>Catálogo e habilidades</span></button>
+      <button type="button" data-tab="fusion" role="menuitem"><span>⚗</span><span>Fusões</span></button>
       <button type="button" data-tab="settings" role="menuitem"><span>⚙</span><span>Configurações e backups</span></button>
     </div>
   </div>
@@ -77,7 +78,7 @@
   <script src="data.js?v=28.4.5"></script>
   <script src="drive-backup.js?v=28.4.5"></script>
   <script src="traits.js?v=28.0"></script>
-  <script src="app.js?v=28.9" defer></script>
+  <script src="app.js?v=29.0-preview.1" defer></script>
   <script src="theme-paths.js?v=28.4.1" defer></script>
   <script src="quick-add-droid.js?v=28.4.1" defer></script>
   
