@@ -1,5 +1,5 @@
 {
-  "version": "29.2",
+  "version": "29.3",
   "gameVersion": "1.42.0",
   "scope": [
     "RB50 em seis caminhos",
@@ -10,7 +10,8 @@
     "layout compacto aprovado",
     "Radar de droids futuros nos seis caminhos, com pesquisa por nome e filtro por caminho",
     "Inclusão de B2EMO (Iconic Worker) e Scourge Prime (Iconic Protocol) no catálogo",
-    "Kyber novo começa sem cor (Inativo), com seleção manual entre Verde, Azul, Roxo e Amarelo"
+    "Kyber novo começa sem cor (Inativo), com seleção manual entre Verde, Azul, Roxo e Amarelo",
+    "Avisos de necessidade futura nos ingredientes das fusões, com ciclo RB e caminho"
   ],
   "sourceFiles": [
     "index.html",
@@ -41,7 +42,8 @@
     "B2EMO e Scourge Prime são Iconic e usam a variante Única no inventário.",
     "Scourge também permanece disponível como variante especial para droids não Iconic.",
     "Novas unidades Kyber começam como Sem cor / Inativo; só passam a cumprir requisito quando uma cor ativa for selecionada.",
-    "Kybers antigos sem cor continuam preservados como Não verificada e podem ser editados individualmente."
+    "Kybers antigos sem cor continuam preservados como Não verificada e podem ser editados individualmente.",
+    "Nas receitas de fusão, cada ingrediente agora mostra o próximo RB em que será exigido no caminho ativo; sem caminho ativo, informa o próximo requisito encontrado nos seis caminhos. O aviso também aparece ao expandir os ingredientes."
   ],
   "source": "https://droidtycoon.app/rebirth/paths/"
 }

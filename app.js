@@ -984,6 +984,20 @@ function fusionRisks(recipe,tiers){
  return risk;
 }
 function fusionIngredientText(recipe){const count={};for(const n of recipe.parts)count[n]=(count[n]||0)+1;return Object.entries(count).map(([n,q])=>`${q>1?q+'× ':''}${n}`).join(' + ')}
+function futureIngredientNeed(name){
+ const rows=R.filter(r=>r.name===name&&r.c>=(state.cycle||1));
+ const selected=state.path?rows.filter(r=>r.p===state.path):rows;
+ const relevant=selected.length?selected:rows;
+ if(!relevant.length)return '';
+ const cycles=[...new Set(relevant.map(r=>r.c))].sort((a,b)=>a-b);
+ const path=state.path&&selected.length?state.path:null;
+ const first=cycles[0];
+ return `<span class="fusion-future-need" title="${path?`Caminho ${path} · `:''}necessário no RB ${cycles.join(', ')}"><span class="fusion-future-dot"></span>${path?`RB ${first}`:`C${relevant.filter(r=>r.c===first).map(r=>r.p).join('/')} · RB ${first}`}</span>`;
+}
+function fusionIngredientTextWithNeeds(recipe){
+ const count={};for(const n of recipe.parts)count[n]=(count[n]||0)+1;
+ return Object.entries(count).map(([n,q])=>`<span class="fusion-ingredient-with-need">${q>1?q+'× ':''}${h(n)}${futureIngredientNeed(n)}</span>`).join(' <span class="fusion-ingredient-plus">+</span> ');
+}
 function fusionHistoryCount(id){return state.fusions.history.filter(x=>x.id===id).length}
 function quickFusionTiers(recipe,name,tier){
  // Prioriza a variante selecionada na consulta; preserva, quando possível, as escolhas já feitas.
@@ -1017,7 +1031,7 @@ function fusionAlerts(name,selected){
    const other=fusionPlanNeeds(recipe.id);
    const canReserve=!!selected&&(qty>(other[nextId(name,selected)]||0)||reserved>0);
    const info=plan?`<span class="fusion-booked">Reserva ativa${reserved?` · ${Math.min(qty,reserved)} ${variantText(selected)}`:''}</span>`:'';
-   return `<div class="fusion-related"><div class="fusion-related-header"><strong>${h(recipe.id)}</strong>${info}</div><p>${h(fusionIngredientText(recipe))}</p><small>Usa ${necessary}× ${h(name)}${selected?' · sua variante: '+variantText(selected):''}</small><div class="fusion-related-buttons">${selected?btn(plan?'Atualizar reserva':'Guardar para fusão','quickFusionReserve',{kind:'outline-green',size:'small',attrs:`data-id="${h(recipe.id)}" data-name="${h(name)}" data-tier="${h(selected)}" ${canReserve?'':'disabled'}`}):''}${btn('Ver fusão','openFusionRecipe',{kind:'secondary',size:'small',attrs:`data-id="${h(recipe.id)}"`})}</div>${selected&&!canReserve?'<small class="fusion-unavailable">Esta variante já está comprometida com outras reservas.</small>':''}</div>`;
+   return `<div class="fusion-related"><div class="fusion-related-header"><strong>${h(recipe.id)}</strong>${info}</div><p>${fusionIngredientTextWithNeeds(recipe)}</p><small>Usa ${necessary}× ${h(name)}${selected?' · sua variante: '+variantText(selected):''}</small><div class="fusion-related-buttons">${selected?btn(plan?'Atualizar reserva':'Guardar para fusão','quickFusionReserve',{kind:'outline-green',size:'small',attrs:`data-id="${h(recipe.id)}" data-name="${h(name)}" data-tier="${h(selected)}" ${canReserve?'':'disabled'}`}):''}${btn('Ver fusão','openFusionRecipe',{kind:'secondary',size:'small',attrs:`data-id="${h(recipe.id)}"`})}</div>${selected&&!canReserve?'<small class="fusion-unavailable">Esta variante já está comprometida com outras reservas.</small>':''}</div>`;
   }).join('')}</div><p class="mini-note fusion-safety-note">Guardar para fusão protege as unidades disponíveis dos avisos de venda, mas não consome os droids. A reserva é independente em cada conta.</p>`;
 }
 
@@ -1028,7 +1042,7 @@ function fusionPricePanel(id,tiers){const saved=fusionPrice(id,tiers);return `<d
 function fusionCard(recipe){
  const plan=state.fusions.plans[recipe.id],tiers=fusionTiers(recipe),status=fusionAvailability(recipe,tiers),expanded=ui.fusionOpen===recipe.id,rarity=byName[recipe.id]?.rarity;
  const saved=fusionHistoryCount(recipe.id),present=countOwned(recipe.id);
- const slots=expanded?`<div class="fusion-slots">${status.slots.map((part,i)=>`<div class="fusion-slot ${part.have?'slot-ready':'slot-missing'}">${imageOf(part.name,false,part.tier)}<div class="fusion-slot-name"><button type="button" ${panelButton(part.name)}>${h(part.name)}</button><small>${part.have?'✓ Disponível':'Falta esta variante'} · ${part.stock} no inventário</small></div><label class="fusion-slot-choice"><span>Variante</span><select class="select variant-select" data-variant="${h(part.tier)}" data-input="fusionTier" data-id="${h(recipe.id)}" data-index="${i}" aria-label="Variante de ${h(part.name)}, ingrediente ${i+1}">${selects(FUSION_TIERS.map(value=>({value,label:variantLabel(value)})),part.tier)}</select></label></div>`).join('')}</div>`:'';
+ const slots=expanded?`<div class="fusion-slots">${status.slots.map((part,i)=>`<div class="fusion-slot ${part.have?'slot-ready':'slot-missing'}">${imageOf(part.name,false,part.tier)}<div class="fusion-slot-name"><button type="button" ${panelButton(part.name)}>${h(part.name)}</button><small>${part.have?'✓ Disponível':'Falta esta variante'} · ${part.stock} no inventário</small>${futureIngredientNeed(part.name)}</div><label class="fusion-slot-choice"><span>Variante</span><select class="select variant-select" data-variant="${h(part.tier)}" data-input="fusionTier" data-id="${h(recipe.id)}" data-index="${i}" aria-label="Variante de ${h(part.name)}, ingrediente ${i+1}">${selects(FUSION_TIERS.map(value=>({value,label:variantLabel(value)})),part.tier)}</select></label></div>`).join('')}</div>`:'';
  return `<article class="card fusion-card ${expanded?'fusion-expanded':''}" data-recipe="${h(recipe.id)}">
  <div class="fusion-card-head">${imageOf(recipe.id,true,status.tier)}<div class="fusion-card-title"><div class="fusion-name-line"><button type="button" ${panelButton(recipe.id)}>${h(recipe.id)}</button>${rarityTag(rarity)}</div><span class="muted small">${h(roleLabel(byName[recipe.id]?.role))} · Resultado ${variantText(status.tier)}</span><div class="fusion-tags">${plan?badge('Reservada','blue'):''}${status.ready?badge('Pronta','success'):badge(`Faltam ${3-status.owned} ingrediente(s)`,'warning')}${saved?badge(`${saved} feita(s)`,'success'):''}${present?badge(`${present} no inventário`,'blue'):''}</div></div></div>
  <div class="fusion-recipe-line"><span>Receita</span><b>${h(fusionIngredientText(recipe))}</b></div><div class="fusion-cost-summary">Custo: <strong>${h(fusionPrice(recipe.id,tiers)?.display||"Não verificado")}${fusionPrice(recipe.id,tiers)?" créditos":""}</strong></div>
@@ -1043,7 +1057,7 @@ function fusionPage(){
  const term=ui.fusionSearch.trim().toLocaleUpperCase('pt-BR');
  const shown=stats.filter(x=>(!term||x.r.id.includes(term)||x.r.parts.some(name=>name.includes(term)))&&(ui.fusionFilter==='Todas'||ui.fusionFilter==='Prontas'&&x.ready||ui.fusionFilter==='Faltando'&&!x.ready||ui.fusionFilter==='Reservadas'&&x.p||ui.fusionFilter==='Já realizadas'&&x.done));
  const groups=['Rare','Epic','Legendary','Mythic'];
- return titlePage('LABORATÓRIO DE FUSÃO','Fusões especiais','17 receitas exclusivas, ingredientes por conta e proteção dos droids reservados.')+
+ return titlePage('LABORATÓRIO DE FUSÃO','Fusões especiais','28 receitas especiais, ingredientes por conta e alertas dos próximos requisitos do caminho.')+
  `<div class="fusion-overview"><div class="card"><b>${ready}</b><span>Prontas agora</span></div><div class="card"><b>${reserved}</b><span>Reservadas</span></div><div class="card"><b>${done}</b><span>Fusões registradas</span></div></div>
  <div class="hint fusion-intro"><strong>Como funciona:</strong> cada fusão utiliza <strong>3 droids</strong> e cria 1. A variante final é a <strong>menor variante</strong> escolhida. Toque em uma receita para conferir as suas variantes. Reserve ingredientes para protegê-los das recomendações de venda; após realizar a fusão no jogo, confirme para atualizar o inventário. <strong>Reservar não consome droids.</strong></div>
  <div class="card card-pad" style="margin-bottom:14px"><h3>Escolher meus droids</h3><p class="mini-note">Monte uma combinação com três droids do seu inventário. A proteção do caminho é obrigatória.</p>${btn('＋ Escolher 3 droids','customFusion')}</div><section class="card card-pad fusion-toolbar"><div class="searchbox"><input class="input search-input" data-input="fusionSearch" value="${h(ui.fusionSearch)}" placeholder="Buscar fusão ou ingrediente..." aria-label="Buscar fusões"></div><div class="quick-filters">${['Todas','Prontas','Faltando','Reservadas','Já realizadas'].map(f=>`<button type="button" class="filter-pill ${ui.fusionFilter===f?'on':''}" data-action="fusionFilter" data-filter="${h(f)}">${h(f)}</button>`).join('')}</div></section>

@@ -55,3 +55,8 @@ V29.2 — CATÁLOGO E KYBER
 - Scourge também é uma variante especial disponível para droids não Iconic.
 - Novas unidades Kyber começam como Sem cor / Inativo. Abra a unidade para selecionar Verde, Azul, Roxo ou Amarelo.
 - Kybers sem cor não contam como requisitos ativos. Kybers antigos sem cor permanecem preservados como Não verificados.
+
+V29.3 — AVISOS DE REQUISITOS FUTUROS NAS FUSÕES
+- Cada ingrediente mostra o próximo RB em que será necessário no caminho ativo.
+- O aviso aparece na linha da receita e também na lista expandida de ingredientes.
+- Se nenhum caminho estiver selecionado, o aviso usa o próximo requisito encontrado nos seis caminhos.

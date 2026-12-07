@@ -44,3 +44,11 @@
 .future-alert-catalog h3{margin:0 0 4px;font-size:14px}
 .future-alert-catalog>p{margin:0 0 10px;color:var(--muted);font-size:11px}
 .future-alert-catalog-badge{flex:0 0 auto;padding:5px 7px;border-radius:999px;background:var(--panel-2);color:var(--muted);font-size:9px;font-weight:800}
+
+/* v29.3 — aviso de RB futuro nos ingredientes das fusões */
+.fusion-ingredient-with-need{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;margin:2px 5px 2px 0}
+.fusion-ingredient-plus{color:var(--muted);margin:0 3px}
+.fusion-future-need{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border:1px solid rgba(255,183,92,.28);border-radius:999px;background:rgba(255,183,92,.09);color:var(--warning,#ffc078);font-size:9px;font-weight:850;white-space:nowrap;line-height:1.2}
+.fusion-future-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.fusion-slot .fusion-future-need{margin-top:5px;width:max-content;max-width:100%}
+.fusion-recipe-line b{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
