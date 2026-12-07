@@ -1,0 +1,39 @@
+{
+  "version": "29.0",
+  "gameVersion": "1.42.0",
+  "scope": [
+    "RB50 em seis caminhos",
+    "180 novos requisitos",
+    "28 fusões fixas",
+    "Kyber por unidade individual",
+    "compatibilidade de inventários e backups",
+    "layout compacto aprovado"
+  ],
+  "sourceFiles": [
+    "index.html",
+    "data.js",
+    "app.js",
+    "drive-backup.js",
+    "styles.css",
+    "visual-refresh.css",
+    "central-droid.css",
+    "layout-density.css",
+    "sidebar-header.css",
+    "kyber-rb50.css"
+  ],
+  "dataChecks": {
+    "newRequirements": 180,
+    "newCatalogEntries": 11,
+    "catalogCount": 111,
+    "requirementsCount": 900,
+    "fixedFusionRecipes": 28,
+    "kyberMinimumsCrossChecked": 150
+  },
+  "notes": [
+    "Kyber de backups antigos sem cor são migrados como Não verificada; não são apagados.",
+    "Novos Kyber entram como Inativo até o usuário registrar a ativação/cor.",
+    "As cores mínimas dos requisitos RB41–50 foram transcritas do guia oficial de progressão Droid Tycoon e verificadas por caminho.",
+    "RB49 e RB50 usam os custos 1.30Qt e 2.10Qt, respectivamente."
+  ],
+  "source": "https://droidtycoon.app/rebirth/paths/"
+}

@@ -1,0 +1,133 @@
+/* v29.0 Preview 3 — integração visual do cabeçalho com o rodapé da sidebar.
+   Camada visual apenas; preserva lógica, dados e navegação. */
+@media (min-width: 761px) {
+  /* O trilho da marca e a coluna de navegação passam a ter a mesma medida. */
+  .sidebar {
+    width: 220px !important;
+    flex: 0 0 220px !important;
+    box-sizing: border-box;
+    padding: 14px 10px 12px !important;
+    display: flex;
+    flex-direction: column;
+  }
+  .sidebar .site-brand {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 54px !important;
+    margin: 0 0 13px !important;
+    padding: 3px 5px 9px !important;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .sidebar .site-logo {
+    display: block;
+    width: auto;
+    max-width: 158px !important;
+    max-height: 43px !important;
+    object-fit: contain;
+  }
+  .sidebar .site-brand small {
+    font-size: 8px;
+    letter-spacing: 1.4px;
+  }
+
+  /* Cabeçalho alinhado exatamente ao limite da sidebar. */
+  .topbar {
+    height: 60px !important;
+    min-height: 60px;
+    box-sizing: border-box;
+    padding: 0 18px !important;
+    gap: 12px;
+  }
+  .topbar-left {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .topbar-right {
+    min-width: 0;
+    gap: 6px !important;
+  }
+  .topbar-right > * { flex-shrink: 0; }
+  .account-switcher { min-width: 0; }
+  .account-select { max-width: 190px !important; }
+
+  /* Rodapé da sidebar: três elementos compactos, alinhados e sem quebra estranha. */
+  .sidebar .side-spacer {
+    flex: 1 1 auto;
+    min-height: 12px;
+  }
+  .sidebar .nav-settings {
+    width: 100%;
+    min-height: 38px !important;
+    margin: 0 0 8px !important;
+    padding: 5px 8px !important;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 7px !important;
+    white-space: nowrap;
+    font-size: 10.5px !important;
+    line-height: 1.1;
+  }
+  .sidebar .nav-settings .nav-symbol {
+    width: 28px !important;
+    height: 28px !important;
+    flex: 0 0 28px !important;
+  }
+  .sidebar .nav-settings > span:last-child {
+    min-width: 0;
+    white-space: nowrap;
+    letter-spacing: -.15px;
+  }
+  .sidebar .side-note {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 !important;
+    padding: 9px 10px !important;
+    border-radius: 11px;
+    font-size: 10.5px !important;
+    line-height: 1.3;
+  }
+  .sidebar .side-note small {
+    margin: 3px 0 0 14px !important;
+    font-size: 9px;
+    line-height: 1.25;
+  }
+  .sidebar .pulsedot {
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+  .sidebar .source-label {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 9px 0 0 !important;
+    padding: 0 2px;
+    display: grid !important;
+    grid-template-columns: 62px minmax(0,1fr);
+    align-items: center;
+    gap: 7px;
+    font-size: 8px !important;
+    line-height: 1.35 !important;
+    letter-spacing: .7px !important;
+  }
+  .sidebar .source-label b {
+    min-width: 0;
+    text-align: right;
+    font-size: 8px;
+    line-height: 1.35;
+    letter-spacing: .45px;
+  }
+}
+
+/* Em telas menores, deixa o rodapé voltar ao fluxo natural da navegação móvel. */
+@media (max-width: 760px) {
+  .sidebar .nav-settings {
+    white-space: normal;
+  }
+}
