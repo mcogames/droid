@@ -91,3 +91,10 @@ V29.7 — NAVEGAÇÃO E USABILIDADE PREMIUM
 - Cada aba lembra a posição de rolagem; transição curta ao trocar de aba; botão Voltar ao topo.
 - Atalhos Alt+1 a Alt+7 para as abas da lateral; foco visível e respeito a "reduzir movimento".
 - Arquivos antigos (LEIA_ME/changelogs v27–v28, nova-ledger.js, watchlist-ui.js) foram para docs-legado/ e não vão para o site.
+
+V29.7.1 — CORREÇÃO DO CABEÇALHO FIXO
+- universal-sticky-header.css foi reescrito: a Minha Base não usa mais colunas proporcionais (os botões não são mais espremidos nem cobertos pelo painel de filtros).
+- Minha Base: 1ª linha com título, atalhos e busca; 2ª linha com escopo, filtros e links (~96 px de altura no desktop, antes ~160 px).
+- Tablet: 3 linhas organizadas. Celular: título e atalho na mesma linha; o cabeçalho recolhe ao rolar para baixo e volta ao subir.
+- Fusões: busca e filtros em uma faixa só; sem campo estourando a tela no celular.
+- Versões de cache atualizadas (?v=29.7.1) para os navegadores baixarem os arquivos novos.

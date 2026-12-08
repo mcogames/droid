@@ -11,7 +11,6 @@ button:active:not(:disabled){transform:scale(.97)}
 /* Espaço: conteúdo mais largo, margens fluidas e topbar enxuta */
 body .main-content{width:min(1480px,100%);padding:14px var(--page-pad) 44px!important}
 body .topbar{height:var(--ux-topbar)!important;transition:transform .24s ease}
-body .app-sticky-header{top:var(--sticky-top)!important;margin:-14px calc(var(--page-pad)*-1) 10px!important;padding:9px var(--page-pad) 8px!important;transition:top .24s ease}
 
 /* Lateral fixa na rolagem (desktop) e modo ícones em telas médias */
 @media(min-width:901px){.sidebar{position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto;scrollbar-width:none}}
@@ -27,6 +26,7 @@ body .app-sticky-header{top:var(--sticky-top)!important;margin:-14px calc(var(--
  body .main-content{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
  body.ux-hide-bars{--sticky-top:0px}
  body.ux-hide-bars .topbar{transform:translateY(-100%)}
+ body.ux-hide-bars .app-sticky-header{transform:translateY(-130%)}
  .bottom-nav button{position:relative;min-height:50px;border-radius:14px;transition:color .15s,background-color .15s}
  .bottom-nav button.active{background:#5ff0c01f;color:var(--ux-accent)}
  input,select,textarea{font-size:16px!important}
