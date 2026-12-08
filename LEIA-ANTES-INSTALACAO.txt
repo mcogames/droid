@@ -60,3 +60,9 @@ V29.3 — AVISOS DE REQUISITOS FUTUROS NAS FUSÕES
 - Cada ingrediente mostra o próximo RB em que será necessário no caminho ativo.
 - O aviso aparece na linha da receita e também na lista expandida de ingredientes.
 - Se nenhum caminho estiver selecionado, o aviso usa o próximo requisito encontrado nos seis caminhos.
+
+V29.4 — OTIMIZAÇÃO GLOBAL DE ESPAÇO
+- Novo compact-global.css aplicado depois das demais folhas de estilo.
+- Reduz espaços verticais, margens, paddings e gaps em cabeçalhos, cartões, seções, indicadores, filtros e botões.
+- Mantém responsividade desktop/tablet/celular e áreas de toque confortáveis.
+- Alteração exclusivamente visual; não modifica dados, progressão, fusões, inventário ou backup.

@@ -1,0 +1,233 @@
+/* Droid Tycoon v29.4 — otimização global de espaço.
+   Camada visual global: preserva regras, dados, cálculos e interações.
+   Objetivo: reduzir áreas vazias, padronizar espaçamentos e manter legibilidade. */
+
+:root {
+  --ui-gap-xs: 5px;
+  --ui-gap-sm: 8px;
+  --ui-gap-md: 12px;
+  --ui-gap-lg: 16px;
+}
+
+/* Área principal: mais conteúdo útil por tela. */
+@media (min-width: 761px) {
+  .main-content {
+    padding-top: 16px !important;
+    padding-bottom: 76px !important;
+    padding-left: clamp(16px, 1.65vw, 24px) !important;
+    padding-right: clamp(16px, 1.65vw, 24px) !important;
+  }
+  .page-heading {
+    gap: 12px !important;
+    margin-bottom: 12px !important;
+  }
+  .page-heading h1 {
+    font-size: clamp(25px, 2.15vw, 32px) !important;
+    line-height: 1.12 !important;
+    margin: 1px 0 4px !important;
+  }
+  .page-heading .subtitle {
+    max-width: 760px;
+    line-height: 1.38 !important;
+  }
+  .page-heading:after { margin-top: 7px !important; }
+  .page-actions { gap: 6px !important; }
+  .page-actions .btn {
+    min-height: 35px !important;
+    padding: 7px 11px !important;
+    font-size: 11px !important;
+  }
+
+  /* Botões e campos com alturas consistentes, sem perder área de clique. */
+  .btn {
+    min-height: 36px;
+    padding: 8px 12px;
+    border-radius: 10px;
+  }
+  .input, input, select, textarea {
+    min-height: 36px;
+  }
+
+  /* Cartões, painéis e seções. */
+  .card-pad { padding: 15px !important; }
+  .section { margin-bottom: 10px !important; }
+  .section-toggle {
+    min-height: 56px !important;
+    padding: 11px 14px !important;
+    gap: 9px !important;
+  }
+  .section-icon {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 9px !important;
+  }
+  .section-body {
+    padding: 7px 14px 13px !important;
+  }
+  .section-caption { margin-top: 1px !important; }
+  .grid-2 { gap: 10px !important; }
+  .grid-3 { gap: 9px !important; }
+  .dashboard-columns {
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+  }
+  .dashboard-columns .section-body {
+    max-height: 560px;
+  }
+
+  /* Indicadores: compactos e alinhados. */
+  .stats-v2 {
+    gap: 8px !important;
+    margin: 9px 0 11px !important;
+  }
+  .stats-v2 .stat {
+    min-height: 76px !important;
+    padding: 9px 11px !important;
+  }
+  .stats-v2 .stat-value {
+    font-size: 22px !important;
+    line-height: 1.05 !important;
+    margin: 3px 0 !important;
+  }
+  .stats-v2 .stat-label,
+  .stats-v2 .stat-note { line-height: 1.25 !important; }
+
+  /* Listas e cartões de droids. */
+  .droid-card,
+  .base-own-card,
+  .fusion-card,
+  .future-alert-card {
+    min-width: 0;
+  }
+  .droid-card { margin-bottom: 8px !important; }
+  .base-own-card { margin-bottom: 8px !important; }
+  .future-alert-panel { padding: 14px !important; }
+  .future-alert-heading { margin-bottom: 10px !important; }
+  .future-alert-grid { gap: 7px !important; }
+
+  /* Filtros, abas e ferramentas. */
+  .filter-pill,
+  .tab-button,
+  .segmented-control button {
+    min-height: 30px;
+    padding: 5px 9px;
+  }
+  .base-floating-controls {
+    gap: 6px 10px !important;
+    padding: 8px 10px !important;
+    margin-bottom: 9px !important;
+  }
+}
+
+/* Cabeçalho: diminuir folgas e evitar que os controles se dispersem. */
+.topbar {
+  gap: 8px !important;
+}
+.topbar-right {
+  gap: 6px !important;
+}
+.topbar-right > * {
+  flex-shrink: 0;
+}
+.topbar .global-add-droid,
+.topbar .topbar-sim,
+.topbar .topbar-search,
+.topbar .account-add,
+.topbar .cloud-status-button,
+.topbar .icon-btn {
+  min-height: 35px !important;
+}
+.account-switcher label {
+  margin-bottom: 2px !important;
+}
+
+/* Reduz espaçamentos padrão de blocos sem alterar a ordem do conteúdo. */
+.page-content,
+.tab-content,
+.dashboard-content {
+  gap: 12px;
+}
+.empty-state,
+.notice,
+.info-banner {
+  padding: 11px 13px;
+}
+hr,
+.divider {
+  margin-top: 9px;
+  margin-bottom: 9px;
+}
+
+/* Tablets: reduzir ainda mais as folgas laterais, sem esmagar colunas. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .main-content {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  .page-heading { gap: 9px !important; }
+  .page-actions { flex-wrap: wrap; }
+  .dashboard-columns { gap: 8px !important; }
+  .stats-v2 .stat { padding: 8px !important; }
+}
+
+/* Celular: compacto, mas com áreas de toque confortáveis e leitura clara. */
+@media (max-width: 760px) {
+  .main-content {
+    padding-top: 13px !important;
+    padding-left: 11px !important;
+    padding-right: 11px !important;
+    padding-bottom: calc(135px + env(safe-area-inset-bottom)) !important;
+  }
+  .page-heading {
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+  }
+  .page-heading h1 {
+    font-size: clamp(22px, 6.2vw, 29px) !important;
+    line-height: 1.13 !important;
+  }
+  .page-heading .subtitle {
+    line-height: 1.4 !important;
+    margin-top: 2px !important;
+  }
+  .page-actions { gap: 6px !important; }
+  .page-actions .btn {
+    min-height: 35px !important;
+    padding: 7px 10px !important;
+  }
+  .card-pad { padding: 12px !important; }
+  .section { margin-bottom: 9px !important; }
+  .section-toggle {
+    min-height: 54px !important;
+    padding: 10px 11px !important;
+    gap: 8px !important;
+  }
+  .section-body { padding: 7px 11px 11px !important; }
+  .section-icon {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  .stats-v2 {
+    gap: 6px !important;
+    margin: 8px 0 10px !important;
+  }
+  .stats-v2 .stat {
+    min-height: 72px !important;
+    padding: 8px 7px !important;
+  }
+  .stats-v2 .stat-value { font-size: 20px !important; }
+  .grid-2, .grid-3 { gap: 8px !important; }
+  .dashboard-columns { gap: 9px !important; margin-bottom: 9px !important; }
+  .future-alert-panel { padding: 11px !important; }
+  .topbar { min-height: 56px !important; height: 56px !important; }
+}
+
+/* Respeita preferência por movimento reduzido e não remove foco acessível. */
+@media (prefers-reduced-motion: reduce) {
+  .section,
+  .card,
+  .btn,
+  .nav-item {
+    transition-duration: .01ms !important;
+  }
+}
