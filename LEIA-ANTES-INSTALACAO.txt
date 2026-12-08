@@ -213,3 +213,10 @@ DROID TYCOON v32.4 — CORREÇÃO DA CENTRAL DE SEGURANÇA
 - O histórico continua criando snapshots no intervalo de cinco minutos enquanto a página estiver visível.
 - Auditoria esclarece que a contagem inclui uma cópia ativa além das versões históricas.
 - Ajuste visual para evitar que o cabeçalho da Central de Segurança fique encoberto pelo cabeçalho fixo.
+
+DROID TYCOON v32.5 — CORREÇÃO DE INTERVALO E CONTAGEM
+- O painel agora carrega a contagem real de snapshots existentes no IndexedDB ao abrir, auditar e atualizar o histórico.
+- O agendador e a inicialização não criam snapshots automáticos se já houver um snapshot nos últimos cinco minutos.
+- A ação manual "Criar backup agora" continua criando uma versão imediatamente.
+- Checkpoints antes/depois da restauração continuam forçados.
+- A retenção histórica permanece limitada a cinco versões.

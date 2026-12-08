@@ -83,8 +83,19 @@
   d.lastSaved=record.createdAt;d.lastError='';
   return record;
  }
- async function createSnapshot(){
+ async function createSnapshot(force=false){
   if(d.busy){d.pending=true;return}
+  // Automatic snapshots must never be closer than five minutes.
+  // Explicit user-triggered backups/restoration checkpoints may bypass this guard.
+  if(!force){
+   const recent=(await all()).filter(x=>x.type==='snapshot').sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)))[0];
+   const recentAt=recent?.createdAt?Date.parse(recent.createdAt):0;
+   if(recentAt && Date.now()-recentAt<SNAPSHOT_INTERVAL){
+    d.count=Math.min(KEEP_SNAPSHOTS,(await all()).filter(x=>x.type==='snapshot').length);
+    d.lastSnapshot=recent.createdAt;
+    return;
+   }
+  }
   d.busy=true;
   try{
    const live=await saveLive();
@@ -125,6 +136,8 @@
    d.ready=true;
    // Ao abrir/recarregar, só cria histórico se não houver snapshot recente.
    const existing=(await all()).filter(x=>x.type==='snapshot').sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+   d.count=Math.min(KEEP_SNAPSHOTS,existing.length);
+   d.lastSnapshot=existing[0]?.createdAt||null;
    const last=existing[0]?.createdAt?Date.parse(existing[0].createdAt):0;
    if(d.host?.snapshot && (!last || Date.now()-last>=SNAPSHOT_INTERVAL))await createSnapshot();
    else { try{await saveLive()}catch(e){d.lastError=String(e?.message||e)} }
@@ -160,6 +173,8 @@
  function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  async function auditAll(){
   const rows=(await all()).filter(x=>x.type==='snapshot').sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+  d.count=Math.min(KEEP_SNAPSHOTS,rows.length);
+  d.lastSnapshot=rows[0]?.createdAt||null;
   const results=[];
   const live=await get('live');
   if(live){
@@ -185,17 +200,18 @@
   if(!row||row.type!=='snapshot')throw new Error('Versão histórica não encontrada.');
   await thisVerify(row);
   if(!confirm('Restaurar esta versão? Antes, o estado atual será preservado como um novo snapshot. A restauração substituirá os dados de todas as contas deste navegador.'))return {cancelled:true};
-  await createSnapshot();
+  await createSnapshot(true);
   if(d.lastError)throw new Error('Não foi possível preservar o estado atual antes da restauração: '+d.lastError);
   if(!d.host?.applySnapshot||!d.host.applySnapshot(clone(row.payload)))throw new Error('A aplicação não conseguiu restaurar esta versão.');
   await saveLive();
-  await createSnapshot();
+  await createSnapshot(true);
   return {restored:true,createdAt:row.createdAt};
  }
  async function renderHistory(){
   const target=document.getElementById('dt-security-history');if(!target)return;
   const rows=(await all()).filter(x=>x.type==='snapshot').sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
-  d.count=rows.length;
+  d.count=Math.min(KEEP_SNAPSHOTS,rows.length);
+  d.lastSnapshot=rows[0]?.createdAt||null;
   target.innerHTML=`<h4 class="subheading">Histórico local · ${rows.length}/5</h4>`+(rows.length?rows.map(row=>`<div class="details-line dt-security-history-row"><span><strong>${escapeHtml(new Date(row.createdAt).toLocaleString('pt-BR'))}</strong><small class="mini-note"> ${escapeHtml((row.size/1024).toFixed(1))} KB · SHA-256 ${escapeHtml(String(row.hash).slice(0,14))}…</small></span><button class="btn ghost small" type="button" data-local-backup-action="restore" data-backup-id="${escapeHtml(row.id)}">Restaurar</button></div>`).join(''):'<p class="mini-note">Nenhum snapshot histórico disponível ainda.</p>');
  }
  async function runAudit(){
@@ -210,7 +226,7 @@
   const action=b.dataset.localBackupAction;
   try{
    b.disabled=true;
-   if(action==='snapshot'){await createSnapshot();await renderHistory();if(d.lastError)throw new Error(d.lastError)}
+   if(action==='snapshot'){await createSnapshot(true);await renderHistory();if(d.lastError)throw new Error(d.lastError)}
    if(action==='audit')await runAudit();
    if(action==='history')await renderHistory();
    if(action==='remote-history'){
@@ -227,7 +243,7 @@
   init(host){d.host=host;void startup()},
   noteLocalChange,
   panelHtml,
-  async snapshotNow(){await createSnapshot();return this.status()},
+  async snapshotNow(){await createSnapshot(true);return this.status()},
   async history(){return (await all()).filter(x=>x.type==='snapshot').sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).map(({id,createdAt,hash,size})=>({id,createdAt,hash,size}))},
   async audit(){return auditAll()},
   async restore(id){return restore(id)},
