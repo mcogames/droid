@@ -1268,6 +1268,27 @@ function mountStickyPageHeader(){
    sticky.classList.add('missing-unified-sticky');
    root.insertBefore(sticky,root.firstChild);
    sticky.appendChild(unified);
+
+   if(ui.missingScope==='active'){
+    // Details view: keep the complete objective/path/metrics strip frozen.
+    const objective=root.querySelector(':scope > .missing-objective-strip');
+    if(objective){
+     sticky.classList.add('missing-active-freeze-sticky');
+     sticky.appendChild(objective);
+    }
+   }else{
+    // Radar view: freeze the radar title, search, path filters, count and result tally.
+    const panel=root.querySelector(':scope > .future-alert-panel');
+    if(panel){
+     const radarHead=panel.querySelector(':scope > .future-alert-compact-head');
+     const resultsHead=panel.querySelector(':scope > .future-alert-results-head');
+     if(radarHead){
+      sticky.classList.add('missing-radar-freeze-sticky');
+      sticky.appendChild(radarHead);
+     }
+     if(resultsHead)sticky.appendChild(resultsHead);
+    }
+   }
    return;
   }
  }
@@ -1276,6 +1297,17 @@ function mountStickyPageHeader(){
  if(!heading)return;
  root.insertBefore(sticky,root.firstChild);
  sticky.appendChild(heading);
+
+ // Freeze exactly the regions shown in the user's reference captures.
+ // Progression: global page heading + status/metrics overview; lists remain scrollable.
+ if(ui.tab==='dashboard'){
+  const overview=root.querySelector(':scope > .dashboard-overview');
+  if(overview){
+   sticky.classList.add('dashboard-freeze-sticky');
+   sticky.appendChild(overview);
+  }
+  return;
+ }
 
  // Preserve the corrected Minha Base composition exactly as supplied.
  if(ui.tab==='inventory'){

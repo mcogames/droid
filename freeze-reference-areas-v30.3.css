@@ -1,0 +1,122 @@
+/* Droid Tycoon v30.3 — freeze boundaries exactly as shown in the user's captures.
+   Only content below each captured boundary remains in the normal scroll flow. */
+
+/* Shared sticky surface sits immediately below the global sticky topbar. */
+.app-sticky-header{
+ position:sticky;
+ top:var(--sticky-top,54px);
+ z-index:25;
+ background:rgba(8,20,34,.97);
+ -webkit-backdrop-filter:blur(16px);
+ backdrop-filter:blur(16px);
+ box-shadow:0 8px 20px rgba(0,0,0,.20);
+ isolation:isolate;
+}
+.app-sticky-header.dashboard-freeze-sticky{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ gap:0!important;
+ padding:7px 10px 9px!important;
+ margin:-14px calc(var(--page-pad,16px)*-1) 10px!important;
+}
+.dashboard-freeze-sticky>.page-heading{
+ flex:0 0 auto!important;
+ width:100%;
+ margin:0 0 6px!important;
+ padding:0 2px!important;
+ align-items:center!important;
+}
+.dashboard-freeze-sticky>.dashboard-overview{
+ flex:0 0 auto;
+ width:100%;
+ margin:0!important;
+}
+.dashboard-freeze-sticky .dashboard-status .hero-v2{min-height:0!important}
+.dashboard-freeze-sticky .dashboard-metrics .stats-v2 .stat{min-height:0!important}
+
+.app-sticky-header.missing-unified-sticky{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ gap:7px!important;
+ padding:7px 12px 9px!important;
+ margin:-14px calc(var(--page-pad,16px)*-1) 10px!important;
+}
+.missing-unified-sticky>.missing-unified-toolbar{
+ flex:0 0 auto;
+ width:100%;
+}
+.missing-unified-sticky>.missing-objective-strip{
+ flex:0 0 auto;
+ width:100%;
+ margin:0!important;
+}
+.missing-unified-sticky>.future-alert-compact-head{
+ flex:0 0 auto;
+ width:100%;
+ margin:0!important;
+}
+.missing-unified-sticky>.future-alert-results-head{
+ flex:0 0 auto;
+ width:100%;
+ margin:0!important;
+ padding:0 2px 2px!important;
+}
+
+/* Keep the radar's frozen block visually continuous; only cards below it scroll. */
+.missing-radar-freeze-sticky{
+ gap:6px!important;
+}
+.missing-radar-freeze-sticky .future-alert-compact-head{
+ padding:0!important;
+}
+.missing-radar-freeze-sticky .future-alert-results-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ font-size:10px;
+}
+.missing-radar-freeze-sticky .future-alert-results-head small{font-size:9px}
+
+/* Active details: objective summary is part of the frozen area, list starts below. */
+.missing-active-freeze-sticky .missing-objective-strip{
+ grid-template-columns:minmax(0,1.2fr) 112px minmax(0,1fr)!important;
+}
+.missing-active-freeze-sticky .missing-hero{min-height:0!important}
+
+@media(min-width:761px) and (max-width:1120px){
+ .dashboard-freeze-sticky>.page-heading{gap:6px 10px!important}
+ .missing-active-freeze-sticky .missing-objective-strip{
+  grid-template-columns:minmax(0,1fr) 92px!important;
+ }
+}
+@media(max-width:760px){
+ .app-sticky-header.dashboard-freeze-sticky{
+  padding:6px 9px 8px!important;
+  margin:-12px calc(var(--page-pad,12px)*-1) 8px!important;
+ }
+ .dashboard-freeze-sticky>.page-heading{margin-bottom:5px!important}
+ .dashboard-freeze-sticky .dashboard-overview{gap:6px!important}
+ .dashboard-freeze-sticky .dashboard-status .hero-v2{padding:9px 10px!important}
+ .dashboard-freeze-sticky .dashboard-metrics .stats-v2{gap:5px!important}
+ .app-sticky-header.missing-unified-sticky{
+  padding:6px 9px 8px!important;
+  margin:-12px calc(var(--page-pad,12px)*-1) 8px!important;
+  gap:6px!important;
+ }
+ .missing-radar-freeze-sticky .future-alert-compact-head{
+  grid-template-columns:minmax(0,1fr) 58px!important;
+  grid-template-areas:"heading total" "tools tools"!important;
+ }
+ .missing-radar-freeze-sticky .future-alert-results-head{
+  align-items:flex-start;
+  flex-direction:column;
+  gap:2px;
+ }
+ .missing-active-freeze-sticky .missing-objective-strip{
+  grid-template-columns:minmax(0,1fr) 72px!important;
+  grid-template-areas:"objective path" "metrics metrics"!important;
+ }
+}

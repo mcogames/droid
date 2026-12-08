@@ -1,5 +1,5 @@
 {
-  "version": "30.2",
+  "version": "30.3",
   "gameVersion": "1.42.0",
   "scope": [
     "RB50 em seis caminhos",
@@ -22,7 +22,8 @@
     "Seleção automática do caminho ativo no filtro do Radar ao entrar na aba e ao trocar de conta",
     "Detalhes do caminho ativo: objetivo, caminho ativo e quatro indicadores integrados em um painel horizontal",
     "Progressão: painel de comando com situação e métricas no topo e área operacional em duas colunas",
-    "Dashboard de Progressão alinhado à referência: status à esquerda; indicadores Pendências/Conferir/Pode vender e acordeão Pode Vender à direita; Pendências do Ciclo à esquerda abaixo; Guardar para o futuro e Minha Base à direita"
+    "Dashboard de Progressão alinhado à referência: status à esquerda; indicadores Pendências/Conferir/Pode vender e acordeão Pode Vender à direita; Pendências do Ciclo à esquerda abaixo; Guardar para o futuro e Minha Base à direita",
+    "Congelamento das áreas exatas delimitadas pelas capturas: Progressão até o painel de indicadores; Droids que ainda preciso/Detalhes até o resumo de objetivo/caminho/indicadores; Radar até título, busca, filtros e contador/linha de resultados. Conteúdo abaixo permanece rolável."
   ],
   "sourceFiles": [
     "index.html",
@@ -62,7 +63,8 @@
     "A aba missing utiliza um cabeçalho unificado próprio. No modo de detalhes do caminho ativo, o heading interno foi removido para evitar duplicação. Layout responsivo com duas linhas em tablet e empilhamento organizado em celular. Demais abas e composição corrigida da Minha Base preservadas.",
     "v30.0 adiciona folha CSS específica para compactar o resumo do caminho, reduzir a altura dos quatro indicadores e colocar pesquisa/filtros na mesma linha em desktop. Em tablet e celular os controles reorganizam-se em linhas próprias. Não altera dados, cálculos, filtros, ações nem regras de progressão.",
     "v30.1 consolida os layouts aprovados em 08/12/2026. Preserva a Minha Base e a barra única da aba Droids que ainda preciso. A seleção inicial do Radar acompanha state.path; seleção manual continua disponível. Não altera cálculos, inventário, fusões, requisitos ou regras de progressão.",
-    "v30.2 corrige a composição da aba Progressão conforme a captura enviada: o acordeão Pode Vender passa para a grade superior de indicadores; a coluna inferior direita fica com Guardar para o futuro e Minha Base. Nenhuma regra ou cálculo foi alterado."
+    "v30.2 corrige a composição da aba Progressão conforme a captura enviada: o acordeão Pode Vender passa para a grade superior de indicadores; a coluna inferior direita fica com Guardar para o futuro e Minha Base. Nenhuma regra ou cálculo foi alterado.",
+    "v30.3 move as regiões de referência para dentro do cabeçalho sticky da página. O cabeçalho global continua fixo no topo; somente o conteúdo abaixo do limite da captura rola. Não altera dados, cálculos ou regras."
   ],
   "source": "https://droidtycoon.app/rebirth/paths/"
 }

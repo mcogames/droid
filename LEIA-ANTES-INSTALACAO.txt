@@ -136,3 +136,10 @@ V30.2 — AJUSTE DE FIDELIDADE DA ABA PROGRESSÃO
 - Linha superior: painel de progresso à esquerda; Pendências, Conferir, Pode vender e acordeão Pode Vender à direita (grade 2x2).
 - Linha inferior: Pendências do Ciclo à esquerda; Guardar para o futuro e Minha Base à direita.
 - Ajuste feito conforme a captura de referência enviada pelo usuário.
+
+V30.3 — ÁREAS CONGELADAS CONFORME AS CAPTURAS
+- Progressão: cabeçalho da página + painel de progresso e indicadores ficam congelados; listas abaixo rolam.
+- Droids que ainda preciso / Detalhes: barra superior unificada + resumo objetivo/caminho/indicadores ficam congelados; lista de pendências rola.
+- Droids que ainda preciso / Radar: barra superior unificada + título/descrição/pesquisa/filtros/contador/linha de resultados ficam congelados; cards e resultados abaixo rolam.
+- O limite congelado respeita a área inteira mostrada nas referências, sem escolher ou retirar elementos arbitrariamente.
+- Layout responsivo mantido; sem alterações nas regras ou nos dados do jogo.
