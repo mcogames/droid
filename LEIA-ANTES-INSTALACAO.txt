@@ -242,3 +242,12 @@ DROID TYCOON v32.7 — ENDURECIMENTO PREVENTIVO
    - O navegador não executa backups enquanto o site estiver totalmente fechado.
    - IndexedDB e localStorage pertencem ao mesmo perfil/dispositivo; Google Drive é a camada remota independente.
    - Falhas de rede devem ser verificadas no painel e não são consideradas sincronização concluída.
+
+DROID TYCOON v32.8 — NEON HOVER GLOBAL
+- Adicionado neon-hover-v32.8.css ao final da ordem de estilos.
+- Hover com halo, borda luminosa, elevação de 2px e reflexo sutil.
+- Ações primárias usam Mint; secundárias preservam Azul; fusões/especiais preservam Roxo; ações destrutivas preservam Vermelho.
+- Efeitos de hover limitados a dispositivos com ponteiro fino.
+- Em dispositivos touch não há hover artificial.
+- Respeita prefers-reduced-motion e não anima controles desabilitados.
+- Nenhum JavaScript ou fluxo de dados foi alterado nesta etapa.

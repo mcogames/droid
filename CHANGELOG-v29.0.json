@@ -1,5 +1,5 @@
 {
-  "version": "32.7-proactive-backup-hardening",
+  "version": "32.8-neon-hover",
   "gameVersion": "1.42.0",
   "scope": [
     "RB50 em seis caminhos",
@@ -36,7 +36,8 @@
     "Correção da Fase 3: reload/retorno à aba não gera snapshots históricos adicionais; ao iniciar, cria snapshot somente se não houver versão recente dentro do intervalo de cinco minutos. Auditoria explicita contagem da cópia ativa separada das versões históricas. Ajuste de espaçamento do cabeçalho da Central de Segurança.",
     "Correção: contador de snapshots é hidratado do IndexedDB na inicialização/auditoria; snapshots automáticos são bloqueados se já houver um registro nos últimos cinco minutos; backups manuais e checkpoints de restauração continuam imediatos.",
     "Correção de concorrência entre abas/janelas: Web Locks API serializa a checagem do intervalo e a criação do snapshot, evitando que vários temporizadores simultâneos criem cópias históricas no mesmo segundo. Chamadas concorrentes dentro da mesma instância deixam de enfileirar um segundo snapshot.",
-    "Endurecimento preventivo: snapshots separados por modo automático/manual/checkpoint; backup manual deduplicado por 15 segundos; checkpoints de restauração sempre forçados; sincronizações Google Drive serializadas entre abas por Web Locks; polling só ocorre com conexão/token válidos."
+    "Endurecimento preventivo: snapshots separados por modo automático/manual/checkpoint; backup manual deduplicado por 15 segundos; checkpoints de restauração sempre forçados; sincronizações Google Drive serializadas entre abas por Web Locks; polling só ocorre com conexão/token válidos.",
+    "Efeito Neon Hover global para botões e controles interativos, com elevação suave, brilho de borda e halo; mantém acentos semânticos azul, roxo e vermelho; limitado a dispositivos com ponteiro e respeita prefers-reduced-motion."
   ],
   "sourceFiles": [
     "index.html",

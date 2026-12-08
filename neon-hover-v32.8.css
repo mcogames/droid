@@ -1,0 +1,56 @@
+/* Droid Tycoon v32.8 — Global Neon Hover
+   Applies only to pointer hover devices. Preserves each button family's accent color. */
+:root{
+  --dt-hover-mint: rgba(72,240,191,.72);
+  --dt-hover-mint-glow: rgba(72,240,191,.24);
+  --dt-hover-blue: rgba(121,169,244,.72);
+  --dt-hover-purple: rgba(168,138,255,.76);
+  --dt-hover-red: rgba(244,125,141,.76);
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :is(button,.btn,[role="button"],input[type="button"],input[type="submit"],.global-add-droid,.mobile-add-droid,.account-add,.icon-btn,.tab-button,.filter-pill,.topbar-sim,.topbar-search,.cloud-status-button){
+    transition:
+      transform .2s cubic-bezier(.2,.8,.2,1),
+      box-shadow .24s ease,
+      border-color .2s ease,
+      filter .2s ease,
+      background-color .2s ease;
+  }
+  :is(button,.btn,[role="button"],input[type="button"],input[type="submit"],.global-add-droid,.mobile-add-droid,.account-add,.icon-btn,.tab-button,.filter-pill,.topbar-sim,.topbar-search,.cloud-status-button):not(:disabled):not([aria-disabled="true"]):not(.active):hover{
+    transform:translateY(-2px);
+    border-color:var(--dt-hover-mint)!important;
+    box-shadow:
+      0 0 0 1px rgba(72,240,191,.18),
+      0 0 10px rgba(72,240,191,.22),
+      0 0 22px rgba(72,240,191,.16),
+      inset 0 0 12px rgba(72,240,191,.055);
+    filter:brightness(1.09);
+  }
+  /* Keep semantic accent colors instead of recoloring every action mint. */
+  :is(.btn.secondary,.topbar-sim,.topbar-search):not(:disabled):hover{
+    border-color:var(--dt-hover-blue)!important;
+    box-shadow:0 0 0 1px rgba(121,169,244,.18),0 0 18px rgba(121,169,244,.2),inset 0 0 10px rgba(121,169,244,.06);
+  }
+  :is(.btn.special,.btn.fusion,.fusion-action-btn):not(:disabled):hover{
+    border-color:var(--dt-hover-purple)!important;
+    box-shadow:0 0 0 1px rgba(168,138,255,.2),0 0 19px rgba(168,138,255,.24),inset 0 0 10px rgba(168,138,255,.07);
+  }
+  :is(.btn.danger,.btn.delete,.btn.remove):not(:disabled):hover{
+    border-color:var(--dt-hover-red)!important;
+    box-shadow:0 0 0 1px rgba(244,125,141,.2),0 0 18px rgba(244,125,141,.22),inset 0 0 10px rgba(244,125,141,.06);
+  }
+  /* Subtle light sweep; use background layers, avoiding pseudo-elements already used by buttons. */
+  :is(button,.btn,[role="button"],.tab-button,.filter-pill):not(:disabled):not([aria-disabled="true"]):hover{
+    background-image:linear-gradient(110deg,transparent 0%,rgba(255,255,255,.045) 42%,rgba(255,255,255,.10) 50%,rgba(255,255,255,.035) 58%,transparent 100%),var(--dt-button-original-bg,none);
+  }
+  :is(button,.btn,[role="button"],.tab-button,.filter-pill):not(:disabled):active{
+    transform:translateY(0) scale(.985);
+    filter:brightness(1.04);
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  :is(button,.btn,[role="button"],input[type="button"],input[type="submit"],.global-add-droid,.mobile-add-droid,.account-add,.icon-btn,.tab-button,.filter-pill,.topbar-sim,.topbar-search,.cloud-status-button){
+    transition:none!important;
+    animation:none!important;
+  }
+}
