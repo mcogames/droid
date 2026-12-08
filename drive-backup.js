@@ -6,11 +6,13 @@
  const CLIENT_STORE='droidtycoon_google_oauth_client_id_v1';
  const TAB_TOKEN_STORE='droidtycoon_drive_tab_token_v24';
  const CLOUD_NAME='droid-tycoon-todas-contas.json';
+ const HISTORY_PREFIX='Droid Tycoon Histórico - ';
+ const KEEP_REMOTE_HISTORY=5;
  const BASE_PREFIX='droidtycoon_sync_baseline_v23_';
  const SCOPE='https://www.googleapis.com/auth/drive.appdata';
  const ROOT='https://www.googleapis.com/drive/v3/files';
  const UPLOAD_ROOT='https://www.googleapis.com/upload/drive/v3/files';
- const SAVE_DELAY=12000,POLL_DELAY=45000;
+ const SAVE_DELAY=5*60*1000,POLL_DELAY=5*60*1000;
  const d={clientId:'',token:'',expiresAt:0,tokenClient:null,connected:false,auto:false,busy:false,remote:null,base:null,conflicts:[],reason:'',lastSaved:'',lastError:'',pending:false,timer:null,interval:null,host:null,loadingCloud:null,suppress:false};
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const configured=()=>document.querySelector('meta[name="droid-google-client-id"]')?.content?.trim()||'';
@@ -92,7 +94,7 @@
        `<button type="button" class="btn" data-drive-action="remote" ${!d.remote||d.busy?'disabled':''}>Trazer dados do Drive</button><button type="button" class="btn secondary" data-drive-action="local" ${d.busy?'disabled':''}>Usar dados deste aparelho</button>${d.remote?`<button type="button" class="btn secondary" data-drive-action="merge" ${d.busy?'disabled':''}>Importar contas separadamente</button>`:''}`}
       <button type="button" class="btn ghost" data-drive-action="disconnect" ${d.busy?'disabled':''}>Desconectar</button>`}
    </div>
-   <p class="mini-note">A conexão é mantida ao atualizar esta aba (F5) enquanto a autorização temporária estiver válida. Quando expirar ou a sessão for encerrada, clique em Conectar ao Google novamente. Com o site aberto e autorizado, busca mudanças de outros aparelhos a cada 45 segundos e envia alterações locais após alguns segundos. Alterações simultâneas na <strong>mesma conta</strong> exigem sua escolha. Não apague seu backup JSON de segurança.</p>
+   <p class="mini-note">A conexão é mantida ao atualizar esta aba (F5) enquanto a autorização temporária estiver válida. Quando expirar ou a sessão for encerrada, clique em Conectar ao Google novamente. Com o site aberto e autorizado, confere alterações entre aparelhos e agenda sincronização automática a cada cinco minutos. Antes de substituir o backup principal, arquiva a versão anterior, valida a cópia remota por leitura e mantém cinco versões históricas. Qualquer alteração simultânea entre aparelhos preserva as duas versões e exige sua escolha. Não apague seu backup JSON de segurança.</p>
   </section>`;
  }
  function updatePanel(){
@@ -129,17 +131,65 @@
   return {conflicts,merged:{schema:2,activeId:merged.some(a=>a.id===local.activeId)?local.activeId:(merged.some(a=>a.id===remote.activeId)?remote.activeId:merged[0]?.id),accounts:merged,customTraits:catalog}};
  }
  function pause(reason,conflicts=[]){d.auto=false;d.reason=reason;d.conflicts=conflicts;cancelTimer();updatePanel()}
+ async function listHistory(){
+  const q="name contains '"+HISTORY_PREFIX.replace(/'/g,"\\'")+"' and trashed = false";
+  const p=new URLSearchParams({spaces:'appDataFolder',pageSize:'100',fields:'nextPageToken,files(id,name,modifiedTime,version,size)',q});
+  const r=await api(ROOT+'?'+p);
+  if(r.nextPageToken)throw new Error('Histórico remoto excedeu o limite de paginação; retenção pausada para evitar exclusões incompletas.');
+  return (r.files||[]).filter(x=>String(x.name||'').startsWith(HISTORY_PREFIX)).sort((a,b)=>String(b.modifiedTime||'').localeCompare(String(a.modifiedTime||'')));
+ }
+ async function createDriveJsonFile(name,text){
+  const boundary='droidtycoon'+Math.random().toString(36).slice(2);
+  const body=new Blob([`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n`,JSON.stringify({name,mimeType:'application/json',parents:['appDataFolder']}),`\r\n--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n`,text,`\r\n--${boundary}--\r\n`],{type:'multipart/related; boundary='+boundary});
+  return api(UPLOAD_ROOT+'?uploadType=multipart&fields=id,name,modifiedTime,version,size',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body});
+ }
+ async function hashText(text){
+  if(!crypto?.subtle)throw new Error('SHA-256 indisponível; upload não pode ser validado.');
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
+ }
+ async function verifyRemoteFile(meta,expectedText){
+  const saved=await readFile(meta);
+  const expected=await hashText(JSON.stringify(JSON.parse(expectedText)));
+  const actual=await hashText(JSON.stringify(saved));
+  if(actual!==expected)throw new Error('O Google Drive recebeu o arquivo, mas a leitura de conferência divergiu. A sincronização foi pausada.');
+  return saved;
+ }
+ async function archiveCurrent(meta){
+  if(!meta)return null;
+  const remote=await readFile(meta);
+  const text=JSON.stringify(remote);
+  const stamp=new Date().toISOString().replace(/[:.]/g,'-');
+  const name=HISTORY_PREFIX+stamp+' - v'+String(meta.version||'0')+'.json';
+  const archived=await createDriveJsonFile(name,text);
+  await verifyRemoteFile(archived,text);
+  return archived;
+ }
+ async function trimRemoteHistory(){
+  const rows=await listHistory();
+  for(const row of rows.slice(KEEP_REMOTE_HISTORY)){
+   const response=await fetch(ROOT+'/'+encodeURIComponent(row.id),{method:'DELETE',headers:{Authorization:'Bearer '+token()},cache:'no-store'});
+   if(!response.ok)throw new Error('Não foi possível concluir a rotação do histórico remoto. As cópias excedentes foram preservadas.');
+  }
+ }
  async function createOrUpload(payload,meta){
   const text=JSON.stringify({...payload,exportedAt:new Date().toISOString(),app:'Droid Tycoon'});
   if(new Blob([text]).size>4800000)throw new Error('Backup acima de 4,8 MB. Exporte o JSON local e reduza históricos antes de sincronizar.');
-  // Verificação otimista da revisão antes de cada gravação. Não garante transações simultâneas perfeitas.
   const current=await listFile();
-  if(meta && (!current||current.id!==meta.id||rev(current)!==rev(meta)))throw new Error('O backup mudou durante a sincronização. Tente novamente antes de substituir.');
+  if(meta && (!current||current.id!==meta.id||rev(current)!==rev(meta)))throw new Error('O backup mudou durante a sincronização. As duas versões foram preservadas; confira antes de tentar novamente.');
   if(!meta&&current)throw new Error('Foi criado um backup remoto neste intervalo. Confira antes de enviar dados locais.');
-  if(meta)return api(UPLOAD_ROOT+'/'+encodeURIComponent(meta.id)+'?uploadType=media&fields=id,name,modifiedTime,version,size',{method:'PATCH',headers:{'Content-Type':'application/json; charset=UTF-8'},body:text});
-  const boundary='droidtycoon'+Math.random().toString(36).slice(2);
-  const body=new Blob([`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n`,JSON.stringify({name:CLOUD_NAME,mimeType:'application/json',parents:['appDataFolder']}),`\r\n--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n`,text,`\r\n--${boundary}--\r\n`],{type:'multipart/related; boundary='+boundary});
-  return api(UPLOAD_ROOT+'?uploadType=multipart&fields=id,name,modifiedTime,version,size',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body});
+  // Antes de substituir o arquivo principal, arquiva e verifica a versão anterior.
+  if(meta)await archiveCurrent(meta);
+  let saved;
+  if(meta){
+   saved=await api(UPLOAD_ROOT+'/'+encodeURIComponent(meta.id)+'?uploadType=media&fields=id,name,modifiedTime,version,size',{method:'PATCH',headers:{'Content-Type':'application/json; charset=UTF-8'},body:text});
+  }else{
+   saved=await createDriveJsonFile(CLOUD_NAME,text);
+  }
+  // O sucesso HTTP não basta: ler o arquivo novamente e comparar seu conteúdo.
+  await verifyRemoteFile(saved,text);
+  await trimRemoteHistory();
+  return saved;
  }
  async function sync(){
   if(!d.connected||!activeToken()){d.auto=false;forgetTabToken();updatePanel();return}
@@ -168,11 +218,15 @@
     keepBase(meta,ri);d.auto=true;d.reason='';d.lastSaved=new Date().toISOString();d.host.toast('Dados atualizados a partir do Google Drive.');return;
    }
    if(lc&&rc){
-    const result=threeWay(d.base,local,remote,li,ri);
-    if(result.conflicts.length){pause('conflict',result.conflicts);return}
-    if(!d.host.canAutoApply()){d.lastError='Há um formulário aberto. Termine a edição para combinar as contas.';return}
-    d.suppress=true;
-    try{if(!d.host.applyCloud(result.merged))throw new Error('Não foi possível salvar a combinação das contas.')}finally{d.suppress=false}
+    const changedIds=[...new Set([...Object.keys(d.base||{}),...Object.keys(li||{}),...Object.keys(ri||{})])]
+      .filter(id=>id!=='@habilidades'&&((d.base||{})[id]!==li[id])&&((d.base||{})[id]!==ri[id]));
+    const localNames=new Map(local.accounts.map(a=>[a.id,a.name]));
+    const remoteNames=new Map(remote.accounts.map(a=>[a.id,a.name]));
+    const labels=changedIds.map(id=>localNames.get(id)||remoteNames.get(id)||id);
+    if(li['@habilidades']!==d.base['@habilidades']&&ri['@habilidades']!==d.base['@habilidades'])labels.push('Catálogo de habilidades personalizadas');
+    pause('conflict',labels.length?labels:['Alterações simultâneas neste aparelho e no Google Drive']);
+    d.lastError='As duas versões foram preservadas. Escolha explicitamente como continuar; nenhuma combinação automática foi aplicada.';
+    return;
    }
    const fresh=snapshot();const saved=await createOrUpload(fresh,meta);
    d.remote=saved;keepBase(saved,await index(fresh));d.auto=true;d.reason='';d.lastSaved=new Date().toISOString();
@@ -231,5 +285,6 @@
  document.addEventListener('click',e=>{const b=e.target.closest('[data-drive-action]');if(b){e.preventDefault();void action(b.dataset.driveAction)}});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&d.connected&&d.auto)void sync()});
  window.DroidDrive={init(host){d.host=host;if(restoreTabToken()){startPoll();Promise.resolve().then(()=>{updatePanel();void sync()})}},panelHtml,noteLocalChange,onCloudImportComplete:cloudImportDone,
-  debugState:()=>({connected:d.connected,auto:d.auto,busy:d.busy,reason:d.reason,conflicts:[...d.conflicts],remote:d.remote?{...d.remote}:null,lastError:d.lastError,lastSaved:d.lastSaved})};
+  debugState:()=>({connected:d.connected,auto:d.auto,busy:d.busy,reason:d.reason,conflicts:[...d.conflicts],remote:d.remote?{...d.remote}:null,lastError:d.lastError,lastSaved:d.lastSaved}),
+  async history(){return await listHistory()}};
 })();

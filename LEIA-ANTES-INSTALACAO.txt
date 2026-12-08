@@ -184,3 +184,14 @@ DROID TYCOON v32.0 — FASE 1/2: PROTEÇÃO LOCAL
 - A sincronização remota Google Drive ainda depende da autorização OAuth existente; histórico remoto versionado será implementado na fase seguinte.
 - O navegador pode suspender tarefas em segundo plano; o sistema recupera e executa a verificação ao retomar.
 - Não apagar o armazenamento do navegador e manter exportação JSON externa até concluir as fases seguintes.
+
+DROID TYCOON v32.0 — FASE 2: HISTÓRICO REMOTO GOOGLE DRIVE
+- O arquivo principal no appDataFolder continua sendo o ponto de sincronização entre dispositivos.
+- Antes de atualizar o arquivo principal, o conteúdo remoto atual é copiado para um arquivo histórico independente.
+- Cada arquivo histórico é lido novamente e verificado por hash SHA-256 antes de ser considerado arquivado.
+- Após cada criação/atualização, o arquivo principal é relido e seu conteúdo comparado por hash.
+- São mantidas cinco versões históricas remotas; a rotação exclui versões excedentes somente após a nova versão ter sido gravada e verificada.
+- Agendamento de sincronização e polling alterado para cinco minutos.
+- Qualquer alteração simultânea local/remota pausa a sincronização e preserva as duas versões; não há mesclagem automática.
+- OAuth continua usando token temporário em sessionStorage; reconexão manual pode ser necessária após expiração.
+- A validação final exige teste real com duas sessões/dispositivos e conta Google autorizada.

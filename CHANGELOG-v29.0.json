@@ -1,5 +1,5 @@
 {
-  "version": "32.0-phase1",
+  "version": "32.0-phase2",
   "gameVersion": "1.42.0",
   "scope": [
     "RB50 em seis caminhos",
@@ -30,7 +30,8 @@
     "Fusões especiais: congelar somente título, pesquisa e filtros; indicadores, ferramenta de fusão e receitas permanecem na área rolável; eliminar grandes espaços verticais",
     "Fusões especiais: barra congelada compacta com título, pesquisa e filtros; indicadores compactos na área rolável; instruções recolhíveis; escolha de três droids compactada; receitas aparecem logo abaixo.",
     "Sistema visual centralizado de botões Mint Neon: primários, secundários, glass, destrutivos, especiais, filtros, navegação, controles do cabeçalho, foco acessível, estados desativados e animações com suporte a prefers-reduced-motion.",
-    "Fase 1/2 inicial: motor local IndexedDB independente, espelho local imediato após gravação canônica, snapshots históricos a cada cinco minutos, retenção de cinco snapshots, hash SHA-256, leitura posterior e teste de restauração isolado."
+    "Fase 1/2 inicial: motor local IndexedDB independente, espelho local imediato após gravação canônica, snapshots históricos a cada cinco minutos, retenção de cinco snapshots, hash SHA-256, leitura posterior e teste de restauração isolado.",
+    "Fase 2: histórico remoto Google Drive com cinco versões independentes em appDataFolder, arquivamento da versão principal antes de sobrescrita, leitura posterior com comparação SHA-256, rotação conservadora e pausa com preservação das duas versões em alterações simultâneas."
   ],
   "sourceFiles": [
     "index.html",
@@ -76,7 +77,8 @@
     "v30.5 consolida correções visuais e de rolagem para Lista do caminho, Simulador, Guia de habilidades e Fusões. A aba Fusões não congela mais blocos de conteúdo ou a página inteira. Em fusões, apenas título/pesquisa/filtros ficam fixos; receitas e indicadores rolam. Regras de jogo, dados, cálculos e ações de negócio não foram alterados.",
     "v30.6 reorganiza apenas a interface da aba Fusões especiais. A ordem visual foi ajustada para título/pesquisa/filtros fixos e, abaixo, indicadores, instruções recolhíveis, escolha de três droids e receitas. Nenhuma regra, cálculo, dado, ingrediente ou ação de fusão foi alterada.",
     "v31.0 adiciona design-system-v31.css carregado por último. Mantém os seletores e classes existentes e não altera lógica JavaScript, dados, regras de jogo, rotas ou ações dos controles. Efeitos fortes com glow e light sweep em hover, pulso lento apenas nos atalhos principais, sem animação contínua generalizada.",
-    "A v32.0 fase 1 mantém localStorage como fonte canônica durante a migração. IndexedDB recebe cópia redundante validada; não há migração destrutiva nem remoção dos dados existentes. A sincronização Google Drive e seu histórico remoto de cinco versões permanecem para a fase seguinte."
+    "A v32.0 fase 1 mantém localStorage como fonte canônica durante a migração. IndexedDB recebe cópia redundante validada; não há migração destrutiva nem remoção dos dados existentes. A sincronização Google Drive e seu histórico remoto de cinco versões permanecem para a fase seguinte.",
+    "A sincronização e a verificação remotas são agendadas em intervalos de cinco minutos. O token OAuth continua efêmero e exige reconexão quando expirar. Em conflito, não há mesclagem automática; as versões local e remota permanecem preservadas para decisão do usuário."
   ],
   "source": "https://droidtycoon.app/rebirth/paths/"
 }
