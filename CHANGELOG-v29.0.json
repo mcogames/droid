@@ -1,5 +1,5 @@
 {
-  "version": "29.5",
+  "version": "29.6",
   "gameVersion": "1.42.0",
   "scope": [
     "RB50 em seis caminhos",
@@ -13,7 +13,8 @@
     "Kyber novo começa sem cor (Inativo), com seleção manual entre Verde, Azul, Roxo e Amarelo",
     "Avisos de necessidade futura nos ingredientes das fusões, com ciclo RB e caminho",
     "Otimização global de espaço em todas as telas: cabeçalhos, cartões, indicadores, seções, filtros, botões e layouts responsivos",
-    "Ajuste específico de densidade da tela Meu Caminho: cabeçalho, hero de progresso, indicadores e painéis de pendências/venda"
+    "Ajuste específico de densidade da tela Meu Caminho: cabeçalho, hero de progresso, indicadores e painéis de pendências/venda",
+    "Cabeçalho de página universal fixo durante a rolagem, com composição compacta inspirada na referência da Minha Base aplicada às abas"
   ],
   "sourceFiles": [
     "index.html",
@@ -47,7 +48,8 @@
     "Kybers antigos sem cor continuam preservados como Não verificada e podem ser editados individualmente.",
     "Nas receitas de fusão, cada ingrediente agora mostra o próximo RB em que será exigido no caminho ativo; sem caminho ativo, informa o próximo requisito encontrado nos seis caminhos. O aviso também aparece ao expandir os ingredientes.",
     "Camada compacta global exclusivamente visual; não altera dados, regras de progressão, fórmulas, inventário, fusões ou sincronização.",
-    "Correção complementar à v29.4 após validação visual: compacta explicitamente hero-v2, stats-v2 e dashboard-columns usando seletores específicos e precedência de carregamento. Não altera dados ou regras."
+    "Correção complementar à v29.4 após validação visual: compacta explicitamente hero-v2, stats-v2 e dashboard-columns usando seletores específicos e precedência de carregamento. Não altera dados ou regras.",
+    "O título da aba permanece fixo durante a rolagem. Na Minha Base, o cabeçalho agrupa título, atalhos, escopo, pesquisa, filtros e links em composição horizontal compacta. Em Droids que faltam e Fusões, os seletores principais acompanham o título. Outras abas recebem cabeçalho fixo compacto. Alteração visual e de montagem DOM, sem alterar dados."
   ],
   "source": "https://droidtycoon.app/rebirth/paths/"
 }

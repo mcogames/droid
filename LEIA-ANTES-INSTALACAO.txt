@@ -72,3 +72,12 @@ V29.5 — AJUSTE DE DENSIDADE DO MEU CAMINHO
 - Reorganiza os botões de ação do cabeçalho em uma faixa compacta no desktop.
 - Mantém fluxo responsivo no celular.
 - Alteração exclusivamente visual.
+
+V29.6 — CABEÇALHO UNIVERSAL FIXO
+- Cabeçalho da aba permanece visível durante a rolagem.
+- Minha Base: título, atalhos, escopo, busca, filtros e links agrupados em faixa compacta.
+- Droids que faltam: seletor de radar/detalhes acompanha o título.
+- Fusões: busca e filtros acompanham o título.
+- Demais abas: título e ações permanecem visíveis.
+- Em telas móveis, o cabeçalho reorganiza os controles em linhas compactas.
+- O conteúdo principal continua rolando abaixo do cabeçalho.

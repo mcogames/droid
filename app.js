@@ -1249,7 +1249,31 @@ function ingredientSelection(vals,parts){
 // ===== Fim do módulo de guia =====
 
 function renderMobileMoreMenu(){const root=document.getElementById('mobile-more-menu');if(!root)return;root.hidden=!ui.mobileMoreOpen;const button=document.querySelector('[data-mobile-more]');if(button)button.setAttribute('aria-expanded',String(ui.mobileMoreOpen));}
-function render(){requireCountsCache=null;if(!state.path&&['missing','pathlist'].includes(ui.tab))ui.tab='dashboard';if(storageError){app.innerHTML=`<div class="card card-pad"><h2>Armazenamento indisponível</h2><p>Não foi possível abrir suas contas: ${h(storageError)}. Seus dados antigos não foram apagados. Não faça novos cadastros neste momento; abra o site no navegador habitual ou restaure um backup em uma instalação funcional.</p></div>`;return}app.innerHTML=ui.tab==='dashboard'?dashboard():ui.tab==='simulator'?simulatorPage():ui.tab==='inventory'?inventory():ui.tab==='missing'?missingDroidsPage():ui.tab==='pathlist'?fullPathChecklist():ui.tab==='fusion'?fusionPage():ui.tab==='traits'?guidePage():settings();accountHeader();document.querySelectorAll('[data-tab]').forEach(el=>{el.classList.toggle('active',el.dataset.tab===ui.tab);if(el.dataset.tab===ui.tab)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.getElementById('top-breadcrumb').textContent={dashboard:'Meu caminho',missing:'Droids que faltam',simulator:'Simular caminho e ciclo',inventory:'Minha Base',pathlist:'Lista do caminho',fusion:'Fusões especiais',traits:'Guia de Habilidades',settings:'Configurações'}[ui.tab];renderMobileMoreMenu();const moreButton=document.querySelector('[data-mobile-more]');if(moreButton)moreButton.classList.toggle('active',['pathlist','traits','fusion','settings'].includes(ui.tab));renderModal();renderDetail();}
+function mountStickyPageHeader(){
+ const root=document.getElementById('app');
+ if(!root||root.querySelector(':scope > .app-sticky-header'))return;
+ const heading=root.querySelector(':scope > .page-heading');
+ if(!heading)return;
+ const sticky=document.createElement('div');
+ sticky.className='app-sticky-header';
+ sticky.dataset.stickyTab=ui.tab;
+ root.insertBefore(sticky,root.firstChild);
+ sticky.appendChild(heading);
+
+ // Keep the primary controls attached to the page title while scrolling.
+ let control=null;
+ if(ui.tab==='inventory')control=root.querySelector(':scope > .base-floating-controls');
+ else if(ui.tab==='missing')control=root.querySelector(':scope > .future-alert-mode');
+ else if(ui.tab==='fusion')control=root.querySelector(':scope > .fusion-toolbar');
+ if(control)sticky.appendChild(control);
+
+ if(ui.tab==='inventory'){
+  sticky.classList.add('inventory-sticky');
+  const subtitle=heading.querySelector('.subtitle');
+  if(subtitle)subtitle.remove();
+ }
+}
+function render(){requireCountsCache=null;if(!state.path&&['missing','pathlist'].includes(ui.tab))ui.tab='dashboard';if(storageError){app.innerHTML=`<div class="card card-pad"><h2>Armazenamento indisponível</h2><p>Não foi possível abrir suas contas: ${h(storageError)}. Seus dados antigos não foram apagados. Não faça novos cadastros neste momento; abra o site no navegador habitual ou restaure um backup em uma instalação funcional.</p></div>`;return}app.innerHTML=ui.tab==='dashboard'?dashboard():ui.tab==='simulator'?simulatorPage():ui.tab==='inventory'?inventory():ui.tab==='missing'?missingDroidsPage():ui.tab==='pathlist'?fullPathChecklist():ui.tab==='fusion'?fusionPage():ui.tab==='traits'?guidePage():settings();mountStickyPageHeader();accountHeader();document.querySelectorAll('[data-tab]').forEach(el=>{el.classList.toggle('active',el.dataset.tab===ui.tab);if(el.dataset.tab===ui.tab)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.getElementById('top-breadcrumb').textContent={dashboard:'Meu caminho',missing:'Droids que faltam',simulator:'Simular caminho e ciclo',inventory:'Minha Base',pathlist:'Lista do caminho',fusion:'Fusões especiais',traits:'Guia de Habilidades',settings:'Configurações'}[ui.tab];renderMobileMoreMenu();const moreButton=document.querySelector('[data-mobile-more]');if(moreButton)moreButton.classList.toggle('active',['pathlist','traits','fusion','settings'].includes(ui.tab));renderModal();renderDetail();}
 function restoreInputFocus(id,position){const q=document.querySelector(`[data-input="${id}"]`);if(q){q.focus();if(q.setSelectionRange&&position!=null)try{q.setSelectionRange(position,position)}catch(e){}}}
 function openModal(kind,props={}){ui.modal={kind,...props};renderModal()}
 function modalWrap(title,subtitle,content,buttons){return `<div class="modal-backdrop" data-action="closeBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-label="${h(title)}"><div class="modal-header"><div><h3>${h(title)}</h3><small>${h(subtitle||'')}</small></div><button class="close-btn" type="button" aria-label="Fechar" data-action="close">×</button></div><form id="modal-form" data-form="${h(ui.modal.kind)}"><div class="modal-body">${content}</div><div class="modal-footer">${btn('Cancelar','close',{kind:'ghost'})}${buttons}</div></form></div></div>`}

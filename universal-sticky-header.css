@@ -1,0 +1,179 @@
+/* Droid Tycoon v29.6 — cabeçalho universal fixo durante a rolagem.
+   Agrupa título e controles principais; o conteúdo abaixo continua rolando normalmente. */
+.app-sticky-header{
+  position:sticky;
+  top:0;
+  z-index:40;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  margin: -16px -16px 12px;
+  padding: 12px 16px 9px;
+  background:rgba(8,20,34,.96);
+  border-bottom:1px solid rgba(105,145,169,.22);
+  box-shadow:0 9px 22px rgba(0,0,0,.20);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+}
+.app-sticky-header .page-heading{
+  margin:0 !important;
+  padding:0 !important;
+  gap:12px !important;
+  align-items:center !important;
+}
+.app-sticky-header .page-heading .kicker{
+  margin-bottom:4px !important;
+  font-size:9px !important;
+  letter-spacing:1.6px !important;
+}
+.app-sticky-header .page-heading h1{
+  margin:0 !important;
+  font-size:clamp(23px,2.5vw,32px) !important;
+  line-height:1.05 !important;
+}
+.app-sticky-header .page-heading .subtitle{display:none !important}
+.app-sticky-header .page-actions{
+  gap:5px !important;
+  justify-content:flex-end;
+  align-items:center;
+}
+.app-sticky-header .page-actions .btn{
+  min-height:32px !important;
+  padding:6px 10px !important;
+  font-size:10px !important;
+}
+.app-sticky-header .base-floating-controls{
+  position:static !important;
+  top:auto !important;
+  margin:0 !important;
+  padding:7px 9px !important;
+  display:grid !important;
+  grid-template-columns:minmax(190px,.95fr) minmax(260px,1.45fr) auto;
+  grid-template-areas:
+    "scope search links"
+    "filters filters links";
+  align-items:center;
+  gap:5px 9px !important;
+  border-radius:12px !important;
+  box-shadow:none !important;
+  background:rgba(15,32,50,.82) !important;
+}
+.app-sticky-header .base-scope-switch{grid-area:scope;margin:0 !important}
+.app-sticky-header .base-search-row{grid-area:search;min-width:0;gap:8px !important}
+.app-sticky-header .base-search-row .base-search-label{font-size:9px !important}
+.app-sticky-header .base-unified-search .input{min-height:34px !important}
+.app-sticky-header .base-scope-switch button{min-height:33px !important;padding:6px 8px !important;font-size:10px !important}
+.app-sticky-header .base-filter-pills{grid-area:filters;padding:1px 0 0 !important;gap:5px !important}
+.app-sticky-header .base-filter-pills .filter-pill{padding:5px 9px !important;font-size:10px !important}
+.app-sticky-header .base-view-links{
+  grid-area:links;
+  margin:0 !important;
+  justify-content:flex-end;
+  align-self:center;
+  flex-wrap:wrap;
+  gap:5px !important;
+}
+.app-sticky-header .base-view-links button{min-height:29px !important;padding:5px 8px !important;font-size:9px !important}
+.app-sticky-header .future-alert-mode,
+.app-sticky-header .fusion-toolbar{
+  margin:0 !important;
+  padding:5px !important;
+  box-shadow:none !important;
+}
+.app-sticky-header .future-alert-mode button{min-height:32px !important}
+.app-sticky-header + *{scroll-margin-top:12px}
+
+/* On the inventory tab, use the reference composition: title on the left,
+   compact shortcuts beside it, and inventory controls on the right. */
+.app-sticky-header.inventory-sticky{
+  display:grid;
+  grid-template-columns:minmax(190px, .55fr) minmax(0,1.75fr);
+  align-items:stretch;
+  gap:8px 12px;
+  padding:9px 13px 8px;
+}
+.app-sticky-header.inventory-sticky .page-heading{
+  grid-column:1;
+  grid-row:1;
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:5px !important;
+  align-items:center !important;
+}
+.app-sticky-header.inventory-sticky .page-heading > div:first-child{min-width:0}
+.app-sticky-header.inventory-sticky .page-heading h1{
+  font-size:clamp(27px,3vw,38px) !important;
+  white-space:normal;
+}
+.app-sticky-header.inventory-sticky .page-actions{
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:center;
+}
+.app-sticky-header.inventory-sticky .page-actions .btn{
+  white-space:normal;
+  text-align:center;
+  min-height:29px !important;
+  padding:5px 7px !important;
+  font-size:9px !important;
+}
+.app-sticky-header.inventory-sticky .base-floating-controls{
+  grid-column:2;
+  grid-row:1;
+  grid-template-columns:minmax(175px,.9fr) minmax(210px,1.35fr);
+  grid-template-areas:
+    "scope search"
+    "filters links";
+  align-content:center;
+}
+.app-sticky-header.inventory-sticky .base-view-links{justify-content:flex-end}
+
+/* Keep the sticky region compact on tablets. */
+@media (min-width:761px) and (max-width:1050px){
+ .app-sticky-header.inventory-sticky{grid-template-columns:minmax(165px,.48fr) minmax(0,1.7fr);gap:7px}
+ .app-sticky-header.inventory-sticky .base-floating-controls{grid-template-columns:1fr;grid-template-areas:"scope" "search" "filters" "links"}
+ .app-sticky-header.inventory-sticky .page-heading{grid-template-columns:1fr}
+ .app-sticky-header.inventory-sticky .page-actions{flex-direction:row;flex-wrap:wrap;justify-content:flex-start}
+}
+
+/* Mobile: compact pinned title; controls may wrap and remain reachable. */
+@media(max-width:760px){
+ .app-sticky-header{
+  top:0;
+  margin:-13px -11px 10px;
+  padding:9px 11px 8px;
+  gap:6px;
+ }
+ .app-sticky-header .page-heading{align-items:flex-start !important}
+ .app-sticky-header .page-heading h1{font-size:22px !important}
+ .app-sticky-header .page-actions{justify-content:flex-start;flex-wrap:wrap}
+ .app-sticky-header .page-actions .btn{min-height:32px !important}
+ .app-sticky-header.inventory-sticky{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+ }
+ .app-sticky-header.inventory-sticky .page-heading{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+ }
+ .app-sticky-header.inventory-sticky .page-heading h1{font-size:25px !important}
+ .app-sticky-header.inventory-sticky .page-actions{
+  flex-direction:row;
+  flex-wrap:wrap;
+ }
+ .app-sticky-header.inventory-sticky .base-floating-controls{
+  display:grid !important;
+  grid-template-columns:1fr !important;
+  grid-template-areas:"scope" "search" "filters" "links" !important;
+  gap:5px !important;
+ }
+ .app-sticky-header.inventory-sticky .base-search-row{display:flex}
+ .app-sticky-header.inventory-sticky .base-search-row .base-search-label{display:none}
+ .app-sticky-header.inventory-sticky .base-view-links{justify-content:flex-start}
+ .app-sticky-header .future-alert-mode button{font-size:10px;padding:5px}
+}
+
+/* Prevent focus targets from being hidden behind the sticky header. */
+#app [id]{scroll-margin-top:190px}
