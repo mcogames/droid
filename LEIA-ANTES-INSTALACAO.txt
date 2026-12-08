@@ -114,3 +114,11 @@ V29.9 — BARRA ÚNICA EM DROID QUE AINDA PRECISO
 - Mantém os dados, filtros, indicadores e funcionalidades existentes.
 - Responsivo: uma linha no desktop quando houver espaço; duas linhas em tablet; organização empilhada no celular.
 - Preserva a Minha Base corrigida e as demais abas da v29.8.
+
+V30.0 — DETALHES DO CAMINHO ATIVO COMPACTOS
+- Banner de objetivo reduzido.
+- Indicadores compactos em quatro colunas no desktop e duas no celular.
+- Pesquisa e filtros na mesma linha em desktop.
+- Lista de droids com cartões e espaçamentos reduzidos.
+- Em telas médias/pequenas, controles quebram em linhas sem cortar conteúdo.
+- Mantém dados, cálculos e funcionalidades existentes.

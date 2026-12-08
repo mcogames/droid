@@ -1,5 +1,5 @@
 {
-  "version": "29.9",
+  "version": "30.0",
   "gameVersion": "1.42.0",
   "scope": [
     "RB50 em seis caminhos",
@@ -16,7 +16,8 @@
     "Ajuste específico de densidade da tela Meu Caminho: cabeçalho, hero de progresso, indicadores e painéis de pendências/venda",
     "Cabeçalho de página universal fixo durante a rolagem, com composição compacta inspirada na referência da Minha Base aplicada às abas",
     "Extensão do cabeçalho fixo compacto corrigido da Minha Base para Meu Caminho, Droids que faltam, Lista do caminho, Simulador, Catálogo e habilidades, Fusões e Configurações",
-    "Aba Droids que ainda preciso: barra única fixa com título, atalhos Meu caminho/Minha Base e seletor Radar dos 6 caminhos/Detalhes do caminho ativo; remoção do título e atalhos duplicados no conteúdo"
+    "Aba Droids que ainda preciso: barra única fixa com título, atalhos Meu caminho/Minha Base e seletor Radar dos 6 caminhos/Detalhes do caminho ativo; remoção do título e atalhos duplicados no conteúdo",
+    "Compactação visual de Droids que ainda preciso > Detalhes do caminho ativo: banner, indicadores, lista, pesquisa e filtros"
   ],
   "sourceFiles": [
     "index.html",
@@ -53,7 +54,8 @@
     "Correção complementar à v29.4 após validação visual: compacta explicitamente hero-v2, stats-v2 e dashboard-columns usando seletores específicos e precedência de carregamento. Não altera dados ou regras.",
     "O título da aba permanece fixo durante a rolagem. Na Minha Base, o cabeçalho agrupa título, atalhos, escopo, pesquisa, filtros e links em composição horizontal compacta. Em Droids que faltam e Fusões, os seletores principais acompanham o título. Outras abas recebem cabeçalho fixo compacto. Alteração visual e de montagem DOM, sem alterar dados.",
     "A composição inventory-sticky da v29.7.1 foi preservada sem alteração. As demais abas passam a fixar título e ações; Droids que faltam fixa também o seletor de radar; Fusões fixa busca e filtros. Formulários e conteúdo específico das outras abas permanecem no fluxo normal.",
-    "A aba missing utiliza um cabeçalho unificado próprio. No modo de detalhes do caminho ativo, o heading interno foi removido para evitar duplicação. Layout responsivo com duas linhas em tablet e empilhamento organizado em celular. Demais abas e composição corrigida da Minha Base preservadas."
+    "A aba missing utiliza um cabeçalho unificado próprio. No modo de detalhes do caminho ativo, o heading interno foi removido para evitar duplicação. Layout responsivo com duas linhas em tablet e empilhamento organizado em celular. Demais abas e composição corrigida da Minha Base preservadas.",
+    "v30.0 adiciona folha CSS específica para compactar o resumo do caminho, reduzir a altura dos quatro indicadores e colocar pesquisa/filtros na mesma linha em desktop. Em tablet e celular os controles reorganizam-se em linhas próprias. Não altera dados, cálculos, filtros, ações nem regras de progressão."
   ],
   "source": "https://droidtycoon.app/rebirth/paths/"
 }

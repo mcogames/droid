@@ -1,0 +1,151 @@
+/* Droid Tycoon v30.0 — compactação da tela Detalhes do caminho ativo.
+   Mantém dados, filtros e ações; reorganiza apenas a apresentação. */
+
+/* Objetivo: faixa curta em vez de um banner alto. */
+.missing-hero{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 112px;
+ align-items:center;
+ gap:12px;
+ min-height:0;
+ padding:12px 16px;
+ margin:0 0 9px;
+ border-radius:14px;
+}
+.missing-hero-copy{display:flex;flex-direction:column;gap:2px}
+.missing-eyebrow{font-size:8px;letter-spacing:1.4px}
+.missing-hero h2{margin:1px 0;font-size:clamp(18px,2vw,23px);line-height:1.12}
+.missing-hero p{max-width:900px;font-size:10px;line-height:1.35;margin:0}
+.missing-hero-path{
+ display:grid;
+ grid-template-columns:auto auto;
+ grid-template-rows:auto auto;
+ justify-items:center;
+ align-items:center;
+ column-gap:5px;
+ row-gap:0;
+ padding:6px 9px;
+ border-radius:10px;
+}
+.missing-hero-path span{grid-column:1/-1;font-size:8px}
+.missing-hero-path strong{font-size:25px;line-height:1.05}
+.missing-hero-path small{font-size:8px;align-self:center}
+
+/* Indicadores: quatro cartões baixos e alinhados. */
+.missing-summary-grid{
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:7px;
+ margin-bottom:9px;
+}
+.missing-summary-card{
+ grid-template-columns:minmax(0,1fr) auto;
+ grid-template-rows:auto auto;
+ align-items:center;
+ column-gap:8px;
+ row-gap:1px;
+ padding:8px 11px;
+ border-radius:11px;
+ min-height:0;
+}
+.missing-summary-card span{font-size:9px;line-height:1.2}
+.missing-summary-card strong{grid-column:2;grid-row:1/3;font-size:22px;line-height:1}
+.missing-summary-card small{font-size:8px;line-height:1.15}
+
+/* Lista: título compacto; pesquisa e filtros dividem a mesma linha. */
+.missing-workspace{
+ padding:12px 14px;
+ border-radius:14px;
+}
+.missing-workspace-head{
+ margin-bottom:8px;
+ gap:8px;
+}
+.missing-workspace-head h2{font-size:15px;line-height:1.15}
+.missing-workspace-head p{font-size:9px;margin:2px 0 0;line-height:1.25}
+.missing-toolbar{
+ display:grid;
+ grid-template-columns:minmax(190px,1fr) auto;
+ align-items:center;
+ gap:8px;
+ margin-bottom:8px;
+}
+.missing-search{
+ min-width:0;
+ min-height:36px;
+ height:36px;
+ padding:0 10px;
+ border-radius:9px;
+ font-size:18px;
+}
+.missing-search input{font-size:11px}
+.missing-filters{
+ display:flex;
+ flex-wrap:nowrap;
+ align-items:center;
+ justify-content:flex-end;
+ gap:4px;
+ min-width:0;
+ overflow-x:auto;
+ padding:2px 0;
+ scrollbar-width:thin;
+}
+.missing-filters .filter-pill{
+ flex:0 0 auto;
+ padding:6px 8px;
+ min-height:29px;
+ font-size:9px;
+ white-space:nowrap;
+}
+.missing-droid-card{
+ margin-top:7px;
+ padding:10px 11px;
+ border-radius:12px;
+}
+.missing-card-head{gap:8px}
+.missing-droid-copy strong{font-size:12px}
+.missing-droid-copy{gap:2px}
+.missing-droid-open{gap:9px}
+.missing-droid-card .droid-thumb{width:42px;height:42px;flex-basis:42px}
+.missing-owned-line{margin-top:5px;font-size:10px}
+.missing-cycle-list{margin-top:5px}
+.missing-section-label{font-size:8px}
+.missing-cycle-chips{gap:4px}
+.missing-cycle-chip{padding:3px 6px}
+.missing-need-block{margin-top:7px;padding-top:6px}
+.missing-need-title{font-size:9px;margin-bottom:4px}
+.missing-need-row{padding:4px 0;gap:6px;font-size:10px}
+.missing-need-row .btn{min-height:27px;padding:4px 8px;font-size:9px}
+.missing-footnote{margin-top:8px;font-size:9px;line-height:1.35}
+
+/* Medium screens: preserve legibility by moving filters below the search. */
+@media(min-width:761px) and (max-width:1050px){
+ .missing-toolbar{grid-template-columns:minmax(0,1fr);gap:6px}
+ .missing-filters{justify-content:flex-start;flex-wrap:wrap;overflow:visible}
+}
+
+/* Mobile: stacked, touch-friendly controls without horizontal clipping. */
+@media(max-width:760px){
+ .missing-hero{
+  grid-template-columns:minmax(0,1fr) 78px;
+  gap:7px;
+  padding:10px;
+  margin-bottom:7px;
+ }
+ .missing-hero h2{font-size:17px}
+ .missing-hero p{font-size:9px}
+ .missing-hero-path{padding:5px}
+ .missing-hero-path strong{font-size:22px}
+ .missing-hero-path small{font-size:7px}
+ .missing-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:7px}
+ .missing-summary-card{padding:8px 9px}
+ .missing-summary-card strong{font-size:20px}
+ .missing-workspace{padding:10px}
+ .missing-workspace-head{margin-bottom:7px}
+ .missing-toolbar{grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:7px}
+ .missing-search{height:36px;min-height:36px}
+ .missing-filters{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}
+ .missing-filters .filter-pill{font-size:9px;padding:6px 8px}
+ .missing-droid-card{padding:9px}
+ .missing-droid-card .droid-thumb{width:38px;height:38px;flex-basis:38px}
+ .missing-need-row{align-items:center}
+}
