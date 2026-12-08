@@ -172,3 +172,15 @@ V31.0 — SISTEMA VISUAL MINT NEON PARA BOTÕES
 - Pulso lento limitado aos atalhos principais de adicionar droid; não há piscadas generalizadas.
 - Foco de teclado visível, estados desativados preservados e respeito a prefers-reduced-motion.
 - Classes antigas preservadas; sem alterações em app.js, dados, progressão, inventário ou fusões.
+
+DROID TYCOON v32.0 — FASE 1/2: PROTEÇÃO LOCAL
+- Novo módulo local-protection-v32.js.
+- localStorage permanece como fonte canônica; nenhuma migração destrutiva foi realizada.
+- Após cada gravação confirmada, o módulo cria/atualiza uma cópia redundante no IndexedDB.
+- Snapshots históricos automáticos a cada cinco minutos, com retenção de cinco versões.
+- Cada gravação/snapshot é relida e conferida por SHA-256.
+- Cada snapshot passa por validação do schema da aplicação e teste de desserialização/restauração isolada, sem alterar a conta ativa.
+- Ao retornar à aba ou reabrir o aplicativo, a cópia viva é atualizada e um snapshot de recuperação é tentado.
+- A sincronização remota Google Drive ainda depende da autorização OAuth existente; histórico remoto versionado será implementado na fase seguinte.
+- O navegador pode suspender tarefas em segundo plano; o sistema recupera e executa a verificação ao retomar.
+- Não apagar o armazenamento do navegador e manter exportação JSON externa até concluir as fases seguintes.

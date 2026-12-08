@@ -231,7 +231,7 @@ if(!storageError)importLegacyNova();
 let ui={tab:'inventory',open:new Set(['pending']),baseAccordionKey:'',search:'',pathFilter:0,detail:'',detailTier:'',browsePath:1,browseCycle:1,simPath:1,simCycle:1,simReady:false,globalSearchOpen:false,globalSearch:'',catalogSearch:'',catalogRarity:'Todos',catalogAll:false,batch:{},batchMode:true,setupPath:1,setupCycle:1,setupRegister:true,pathSearch:'',pathChecklistFilter:'Todos',pathBatch:{},pathDraft:{},missingSearch:'',missingFilter:'Todos pendentes',missingScope:'allPaths',missingPathFilter:(state.path?String(state.path):'all'),mobileMoreOpen:false,fusionFilter:'Todas',fusionSearch:'',fusionOpen:'',fusionDraft:{},inventorySearch:'',inventoryScope:'mine',inventoryFilter:'Todos',fusionIdeaFilter:'Todas',fusionIdeaExpanded:false,catalogVisible:false,lastQuickSale:false,guideSearch:'',guideOnlyFavorites:false,modal:null},undo=null,toastTimer=null;
 function saveAccountsBlob(){
  if(storageError){notify('Salvamento bloqueado: '+storageError);return false}
- try{localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accountsDb));window.DroidDrive?.noteLocalChange();return true}
+ try{localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accountsDb));window.DroidLocalBackup?.noteLocalChange();window.DroidDrive?.noteLocalChange();return true}
  catch(e){notify('Não foi possível salvar as contas. Exporte seu backup e libere espaço no navegador.');return false}
 }
 function writeAccounts(){const a=currentAccount();a.data=state;a.notices=unreadNotices;return saveAccountsBlob()}
@@ -1961,6 +1961,10 @@ if(!DB||CAT.length!==DB.catalog.length||R.length!==900)alert('Erro: base de droi
 document.addEventListener('submit',e=>{if(e.target?.id!=='nova-wallet-form')return;e.preventDefault();const data=new FormData(e.target),type=String(data.get('type')),amount=Number(data.get('amount')),note=String(data.get('note')||'').trim();if(!['in','out'].includes(type)||!Number.isSafeInteger(amount)||amount<=0)return notify('Informe uma quantidade inteira maior que zero.');save(()=>novaAppend(type,amount,note|| (type==='in'?'Ganho Nova':'Gasto Nova')),'Cristais Nova atualizados e incluídos no backup.');});
 // A integração usa os mesmos backups schema 2 e a importação existente,
  // que pede confirmação antes de substituir contas com nomes coincidentes.
+ window.DroidLocalBackup?.init({
+  snapshot(){const a=currentAccount();a.data=state;a.notices=unreadNotices;return JSON.parse(JSON.stringify(accountsDb))},
+  validate(raw){try{sanitizeAccounts(raw);return true}catch(e){return false}}
+ });
  window.DroidDrive?.init({
   snapshot(){const a=currentAccount();a.data=state;a.notices=unreadNotices;return JSON.parse(JSON.stringify(accountsDb))},
   validate(raw){try{sanitizeAccounts(raw);return true}catch(e){return false}},
