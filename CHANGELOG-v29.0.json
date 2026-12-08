@@ -1,5 +1,5 @@
 {
-  "version": "30.3",
+  "version": "30.5",
   "gameVersion": "1.42.0",
   "scope": [
     "RB50 em seis caminhos",
@@ -23,7 +23,11 @@
     "Detalhes do caminho ativo: objetivo, caminho ativo e quatro indicadores integrados em um painel horizontal",
     "Progressão: painel de comando com situação e métricas no topo e área operacional em duas colunas",
     "Dashboard de Progressão alinhado à referência: status à esquerda; indicadores Pendências/Conferir/Pode vender e acordeão Pode Vender à direita; Pendências do Ciclo à esquerda abaixo; Guardar para o futuro e Minha Base à direita",
-    "Congelamento das áreas exatas delimitadas pelas capturas: Progressão até o painel de indicadores; Droids que ainda preciso/Detalhes até o resumo de objetivo/caminho/indicadores; Radar até título, busca, filtros e contador/linha de resultados. Conteúdo abaixo permanece rolável."
+    "Congelamento das áreas exatas delimitadas pelas capturas: Progressão até o painel de indicadores; Droids que ainda preciso/Detalhes até o resumo de objetivo/caminho/indicadores; Radar até título, busca, filtros e contador/linha de resultados. Conteúdo abaixo permanece rolável.",
+    "Lista completa do caminho: congelar título, indicadores compactos, pesquisa, filtros e contador; conteúdo explicativo e lista rolam",
+    "Simulador: congelar título, seleção de caminho/ciclo, navegação de ciclos e indicadores compactos; resultados rolam",
+    "Guia de habilidades: congelar título e indicadores; compactar recomendações e seções",
+    "Fusões especiais: congelar somente título, pesquisa e filtros; indicadores, ferramenta de fusão e receitas permanecem na área rolável; eliminar grandes espaços verticais"
   ],
   "sourceFiles": [
     "index.html",
@@ -64,7 +68,9 @@
     "v30.0 adiciona folha CSS específica para compactar o resumo do caminho, reduzir a altura dos quatro indicadores e colocar pesquisa/filtros na mesma linha em desktop. Em tablet e celular os controles reorganizam-se em linhas próprias. Não altera dados, cálculos, filtros, ações nem regras de progressão.",
     "v30.1 consolida os layouts aprovados em 08/12/2026. Preserva a Minha Base e a barra única da aba Droids que ainda preciso. A seleção inicial do Radar acompanha state.path; seleção manual continua disponível. Não altera cálculos, inventário, fusões, requisitos ou regras de progressão.",
     "v30.2 corrige a composição da aba Progressão conforme a captura enviada: o acordeão Pode Vender passa para a grade superior de indicadores; a coluna inferior direita fica com Guardar para o futuro e Minha Base. Nenhuma regra ou cálculo foi alterado.",
-    "v30.3 move as regiões de referência para dentro do cabeçalho sticky da página. O cabeçalho global continua fixo no topo; somente o conteúdo abaixo do limite da captura rola. Não altera dados, cálculos ou regras."
+    "v30.3 move as regiões de referência para dentro do cabeçalho sticky da página. O cabeçalho global continua fixo no topo; somente o conteúdo abaixo do limite da captura rola. Não altera dados, cálculos ou regras.",
+    "v30.4 corrige o congelamento de Droids que ainda preciso > Detalhes do caminho ativo: busca o painel de objetivo em qualquer nível da árvore DOM e o move explicitamente para dentro do cabeçalho sticky; força position:sticky e preserva a faixa inteira como limite fixo. Sem mudanças em dados, cálculos ou layout aprovado.",
+    "v30.5 consolida correções visuais e de rolagem para Lista do caminho, Simulador, Guia de habilidades e Fusões. A aba Fusões não congela mais blocos de conteúdo ou a página inteira. Em fusões, apenas título/pesquisa/filtros ficam fixos; receitas e indicadores rolam. Regras de jogo, dados, cálculos e ações de negócio não foram alterados."
   ],
   "source": "https://droidtycoon.app/rebirth/paths/"
 }

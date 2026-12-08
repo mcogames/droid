@@ -1271,8 +1271,8 @@ function mountStickyPageHeader(){
 
    if(ui.missingScope==='active'){
     // Details view: keep the complete objective/path/metrics strip frozen.
-    const objective=root.querySelector(':scope > .missing-objective-strip');
-    if(objective){
+    const objective=root.querySelector('.missing-objective-strip');
+    if(objective && objective.parentElement!==sticky){
      sticky.classList.add('missing-active-freeze-sticky');
      sticky.appendChild(objective);
     }
@@ -1309,6 +1309,47 @@ function mountStickyPageHeader(){
   return;
  }
 
+ // Full path checklist: freeze title, compact summary, search/filter row and count.
+ if(ui.tab==='pathlist'){
+  sticky.classList.add('pathlist-freeze-sticky');
+  const summary=root.querySelector(':scope > .path-summary');
+  const helper=root.querySelector(':scope > .path-helper');
+  const checklist=root.querySelector(':scope > .path-checklist');
+  const tools=checklist?.querySelector(':scope > .path-tools');
+  const count=checklist?.querySelector(':scope > .path-count');
+  if(summary)sticky.appendChild(summary);
+  if(tools)sticky.appendChild(tools);
+  if(count)sticky.appendChild(count);
+  return;
+ }
+
+ // Simulator: freeze scenario selectors and the three summary metrics.
+ if(ui.tab==='simulator'){
+  sticky.classList.add('simulator-freeze-sticky');
+  const hero=root.querySelector(':scope > .sim-hero');
+  const metrics=root.querySelector(':scope > .sim-metrics');
+  if(hero)sticky.appendChild(hero);
+  if(metrics)sticky.appendChild(metrics);
+  return;
+ }
+
+ // Skills guide: freeze title and the four compact account metrics.
+ if(ui.tab==='traits'){
+  sticky.classList.add('traits-freeze-sticky');
+  const overview=root.querySelector(':scope > .trait-overview');
+  if(overview)sticky.appendChild(overview);
+  return;
+ }
+
+ // Fusion laboratory: only title + compact search/filter toolbar are sticky.
+ // Counters, custom-fusion tools and recipe cards stay in the scrollable content.
+ if(ui.tab==='fusion'){
+  sticky.classList.add('fusion-freeze-sticky');
+  const toolbar=root.querySelector(':scope > .fusion-toolbar');
+  if(toolbar)sticky.appendChild(toolbar);
+  return;
+ }
+
  // Preserve the corrected Minha Base composition exactly as supplied.
  if(ui.tab==='inventory'){
   sticky.classList.add('inventory-sticky');
@@ -1321,7 +1362,7 @@ function mountStickyPageHeader(){
 
  let control=null;
  if(ui.tab==='missing')control=root.querySelector(':scope > .future-alert-mode');
- else if(ui.tab==='fusion')control=root.querySelector(':scope > .fusion-toolbar');
+
  if(control){
   sticky.classList.add('has-sticky-tools');
   sticky.appendChild(control);

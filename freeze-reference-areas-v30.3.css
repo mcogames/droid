@@ -120,3 +120,30 @@
   grid-template-areas:"objective path" "metrics metrics"!important;
  }
 }
+
+
+/* v30.4 — harden active-path freeze boundary.
+   The objective strip is explicitly kept inside the sticky wrapper even if
+   the page renderer adds an intermediate wrapper in a future revision. */
+#app>.app-sticky-header.missing-active-freeze-sticky{
+ position:-webkit-sticky!important;
+ position:sticky!important;
+ top:var(--sticky-top,var(--ux-topbar,54px))!important;
+ z-index:30!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-self:stretch!important;
+ height:auto!important;
+ max-height:none!important;
+ overflow:visible!important;
+}
+#app>.app-sticky-header.missing-active-freeze-sticky>.missing-unified-toolbar,
+#app>.app-sticky-header.missing-active-freeze-sticky>.missing-objective-strip{
+ position:relative!important;
+ flex:0 0 auto!important;
+ width:100%!important;
+}
+#app>.app-sticky-header.missing-active-freeze-sticky>.missing-objective-strip{
+ display:grid!important;
+ margin:0!important;
+}

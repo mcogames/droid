@@ -1,0 +1,184 @@
+/* Droid Tycoon v30.5 — consolidated page layouts and scroll boundaries */
+
+/* Shared compact sticky wrapper for the newly standardized pages. */
+.app-sticky-header.pathlist-freeze-sticky,
+.app-sticky-header.simulator-freeze-sticky,
+.app-sticky-header.traits-freeze-sticky,
+.app-sticky-header.fusion-freeze-sticky{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ gap:7px!important;
+ padding:7px 12px 9px!important;
+ margin:-14px calc(var(--page-pad,16px)*-1) 9px!important;
+ min-width:0;
+}
+.app-sticky-header.pathlist-freeze-sticky>.page-heading,
+.app-sticky-header.simulator-freeze-sticky>.page-heading,
+.app-sticky-header.traits-freeze-sticky>.page-heading,
+.app-sticky-header.fusion-freeze-sticky>.page-heading{
+ flex:0 0 auto!important;
+ width:100%;
+ min-height:0!important;
+ margin:0!important;
+ padding:0 2px!important;
+}
+.app-sticky-header.pathlist-freeze-sticky>.path-summary,
+.app-sticky-header.pathlist-freeze-sticky>.path-tools,
+.app-sticky-header.pathlist-freeze-sticky>.path-count,
+.app-sticky-header.simulator-freeze-sticky>.sim-hero,
+.app-sticky-header.simulator-freeze-sticky>.sim-metrics,
+.app-sticky-header.traits-freeze-sticky>.trait-overview,
+.app-sticky-header.fusion-freeze-sticky>.fusion-toolbar{
+ flex:0 0 auto!important;
+ width:100%;
+ min-width:0;
+ margin:0!important;
+}
+
+/* Full path: metrics and search/filter remain fixed; helper text and droid rows scroll. */
+.pathlist-freeze-sticky>.path-summary{
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:8px!important;
+ padding:8px 12px!important;
+}
+.pathlist-freeze-sticky .path-summary>div{
+ gap:1px!important;
+ padding-right:8px!important;
+}
+.pathlist-freeze-sticky .path-summary b{font-size:17px!important;line-height:1.1}
+.pathlist-freeze-sticky .path-summary span{font-size:9px!important;line-height:1.2}
+.pathlist-freeze-sticky>.path-tools{
+ display:flex!important;
+ align-items:center;
+ flex-wrap:nowrap!important;
+ gap:8px!important;
+}
+.pathlist-freeze-sticky .path-tools .searchbox{min-width:0!important;flex:1 1 auto!important}
+.pathlist-freeze-sticky .path-tools .quick-filters{display:flex;flex-wrap:nowrap;gap:5px;white-space:nowrap}
+.pathlist-freeze-sticky .path-tools .filter-pill{padding:6px 9px!important;font-size:10px!important}
+.pathlist-freeze-sticky>.path-count{
+ display:flex!important;
+ justify-content:space-between;
+ margin:0!important;
+ font-size:10px!important;
+}
+
+/* Simulator: one compact frozen control panel, with results below it. */
+.simulator-freeze-sticky>.sim-hero{
+ padding:11px 14px!important;
+ margin:0!important;
+}
+.simulator-freeze-sticky .sim-head{gap:9px!important;margin-bottom:8px!important}
+.simulator-freeze-sticky .sim-dot{width:34px;height:34px;flex-basis:34px;border-radius:10px;font-size:19px}
+.simulator-freeze-sticky .sim-head h2{font-size:16px!important}
+.simulator-freeze-sticky .sim-head p{font-size:10px!important;margin-top:1px!important}
+.simulator-freeze-sticky .sim-controls{gap:8px!important}
+.simulator-freeze-sticky .sim-controls label{gap:4px!important;font-size:10px!important}
+.simulator-freeze-sticky .sim-controls .select{min-height:36px!important;padding:7px 10px!important}
+.simulator-freeze-sticky .sim-steps{margin-top:7px!important;gap:6px!important}
+.simulator-freeze-sticky .sim-steps button{min-height:30px!important;padding:5px 10px!important;font-size:10px!important}
+.simulator-freeze-sticky>.sim-metrics{
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:7px!important;
+}
+.simulator-freeze-sticky .sim-metrics .card{padding:8px 10px!important;gap:2px!important}
+.simulator-freeze-sticky .sim-metrics .card span{font-size:9px!important}
+.simulator-freeze-sticky .sim-metrics .card strong{font-size:14px!important}
+
+/* Skills: freeze the header and compact metrics; recommendations/catalog remain scrollable. */
+.traits-freeze-sticky>.trait-overview{
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:7px!important;
+ margin:0!important;
+}
+.traits-freeze-sticky .trait-overview .card{padding:8px 10px!important;gap:2px!important}
+.traits-freeze-sticky .trait-overview span{font-size:9px!important}
+.traits-freeze-sticky .trait-overview strong{font-size:18px!important;line-height:1.1!important}
+#app>.trait-guide-card{margin-bottom:8px!important;padding:12px 14px!important}
+#app>.trait-guide-card h3{font-size:14px!important;margin-bottom:5px!important}
+#app>.trait-guide-card .mini-note{font-size:10px!important;line-height:1.35!important}
+#app>.trait-guide-card .trait-guide-section{margin-top:9px!important;padding-top:8px!important}
+#app>.trait-guide-card .trait-guide-section h3{font-size:13px!important;margin-bottom:4px!important}
+
+/* Fusion: avoid freezing the page body or large blank blocks. Only title/search/filters stay fixed. */
+.app-sticky-header.fusion-freeze-sticky{
+ gap:6px!important;
+ padding:6px 10px 8px!important;
+}
+.fusion-freeze-sticky>.page-heading{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ min-height:0!important;
+}
+.fusion-freeze-sticky .page-heading h1{font-size:18px!important;line-height:1.1!important}
+.fusion-freeze-sticky>.fusion-toolbar{
+ display:grid!important;
+ grid-template-columns:minmax(180px,1fr) auto!important;
+ align-items:center!important;
+ gap:7px!important;
+ padding:0!important;
+ border:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+}
+.fusion-freeze-sticky .fusion-toolbar .searchbox{min-width:0!important;width:100%}
+.fusion-freeze-sticky .fusion-toolbar .search-input{min-height:36px!important;padding:7px 10px!important;font-size:11px!important}
+.fusion-freeze-sticky .fusion-toolbar .quick-filters{
+ display:flex!important;
+ flex-wrap:nowrap!important;
+ justify-content:flex-end;
+ gap:4px!important;
+ margin:0!important;
+ white-space:nowrap;
+}
+.fusion-freeze-sticky .fusion-toolbar .filter-pill{min-height:30px!important;padding:5px 8px!important;font-size:9px!important}
+#app>.fusion-overview{
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:7px!important;
+ margin:8px 0!important;
+}
+#app>.fusion-overview>.card{padding:8px 10px!important;gap:1px!important}
+#app>.fusion-overview b{font-size:19px!important}
+#app>.fusion-overview span{font-size:9px!important}
+#app>.fusion-intro{margin:7px 0!important;padding:8px 11px!important;font-size:10px!important;line-height:1.4!important}
+#app>.card.card-pad:has(>h3:first-child){margin-bottom:8px!important;padding:9px 12px!important}
+#app>.fusion-group{margin-top:10px!important}
+#app>.fusion-group h2{margin-bottom:7px!important;font-size:14px!important}
+#app>.fusion-group .fusion-grid{gap:8px!important}
+#app>.fusion-group .fusion-card{padding:11px!important}
+#app>.hint[style*="margin-top:20px"]{margin-top:10px!important}
+
+@media(max-width:760px){
+ .app-sticky-header.pathlist-freeze-sticky,
+ .app-sticky-header.simulator-freeze-sticky,
+ .app-sticky-header.traits-freeze-sticky,
+ .app-sticky-header.fusion-freeze-sticky{
+  padding:6px 9px 8px!important;
+  margin:-12px calc(var(--page-pad,12px)*-1) 8px!important;
+  gap:6px!important;
+ }
+ .pathlist-freeze-sticky>.path-summary{padding:7px 8px!important;gap:5px!important}
+ .pathlist-freeze-sticky .path-summary b{font-size:14px!important}
+ .pathlist-freeze-sticky .path-summary span{font-size:8px!important}
+ .pathlist-freeze-sticky>.path-tools{flex-wrap:wrap!important}
+ .pathlist-freeze-sticky .path-tools .quick-filters{width:100%;justify-content:flex-start;overflow-x:auto}
+ .pathlist-freeze-sticky .path-tools .filter-pill{flex:0 0 auto}
+ .simulator-freeze-sticky>.sim-hero{padding:9px!important}
+ .simulator-freeze-sticky .sim-head{margin-bottom:6px!important}
+ .simulator-freeze-sticky .sim-head p{display:none}
+ .simulator-freeze-sticky .sim-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .simulator-freeze-sticky .sim-steps button{flex:1 1 auto}
+ .simulator-freeze-sticky>.sim-metrics{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important}
+ .simulator-freeze-sticky .sim-metrics .card{padding:6px!important}
+ .simulator-freeze-sticky .sim-metrics .card strong{font-size:11px!important;overflow-wrap:anywhere}
+ .traits-freeze-sticky>.trait-overview{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .fusion-freeze-sticky>.fusion-toolbar{grid-template-columns:minmax(0,1fr)!important}
+ .fusion-freeze-sticky .fusion-toolbar .quick-filters{justify-content:flex-start;overflow-x:auto;padding-bottom:2px}
+ #app>.fusion-overview{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #app>.fusion-overview>.card{padding:7px!important}
+ #app>.fusion-overview b{font-size:16px!important}
+ #app>.fusion-overview span{font-size:8px!important}
+ #app>.fusion-group .fusion-grid{grid-template-columns:minmax(0,1fr)!important}
+}

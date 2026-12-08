@@ -143,3 +143,16 @@ V30.3 — ÁREAS CONGELADAS CONFORME AS CAPTURAS
 - Droids que ainda preciso / Radar: barra superior unificada + título/descrição/pesquisa/filtros/contador/linha de resultados ficam congelados; cards e resultados abaixo rolam.
 - O limite congelado respeita a área inteira mostrada nas referências, sem escolher ou retirar elementos arbitrariamente.
 - Layout responsivo mantido; sem alterações nas regras ou nos dados do jogo.
+
+V30.4 — CORREÇÃO DO CONGELAMENTO EM DETALHES DO CAMINHO ATIVO
+- O painel 'Seu próximo objetivo' com caminho e quatro indicadores é movido explicitamente para dentro da área sticky.
+- Busca do painel não depende mais de ser filho direto do #app.
+- position: sticky reforçado no desktop e no celular; a lista de pendências abaixo permanece rolável.
+
+V30.5 — PACOTE CONSOLIDADO DE LAYOUT E ROLAGEM
+- Lista completa do caminho: congelados título, resumo de três indicadores, pesquisa, filtros e contador; instruções e lista ficam na área rolável.
+- Simulador: congelados título, seletores de caminho/ciclo, botões de navegação e três indicadores; resultados ficam na área rolável.
+- Guia de habilidades: congelados título e indicadores compactos; recomendações, ranking e catálogo ficam abaixo, com espaçamento reduzido.
+- Fusões especiais: congelados somente título, pesquisa e filtros. Indicadores, instruções, escolha de droids e receitas permanecem roláveis; espaçamentos verticais reduzidos.
+- Mantidas as correções e os layouts aprovados nas versões anteriores, incluindo Progressão v30.2 e congelamento das telas de alertas.
+- Sem alteração em dados, cálculos, regras de progressão, receitas ou lógica de inventário.
