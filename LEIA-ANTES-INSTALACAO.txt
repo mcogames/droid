@@ -156,3 +156,10 @@ V30.5 — PACOTE CONSOLIDADO DE LAYOUT E ROLAGEM
 - Fusões especiais: congelados somente título, pesquisa e filtros. Indicadores, instruções, escolha de droids e receitas permanecem roláveis; espaçamentos verticais reduzidos.
 - Mantidas as correções e os layouts aprovados nas versões anteriores, incluindo Progressão v30.2 e congelamento das telas de alertas.
 - Sem alteração em dados, cálculos, regras de progressão, receitas ou lógica de inventário.
+
+V30.6 — FUSÕES ESPECIAIS REORGANIZADAS
+- Congelado: título, pesquisa e filtros em uma faixa compacta.
+- Rolável: indicadores, ajuda recolhível, escolha de três droids e receitas.
+- Instruções mantidas acessíveis em bloco expansível.
+- Pesquisa e filtros na mesma linha em desktop; filtros com rolagem horizontal em telas estreitas.
+- Regras e dados das fusões preservados.
