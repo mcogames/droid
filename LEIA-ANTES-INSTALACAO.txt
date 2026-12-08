@@ -206,3 +206,10 @@ DROID TYCOON v32.3 — FASE 3: CENTRAL DE SEGURANÇA E AUDITORIA
 - Removido o write assíncrono em pagehide que poderia gravar um marcador de hash pendente sobre a cópia ativa.
 - A área Google Drive continua separada e conserva o motor OAuth e o histórico remoto da Fase 2.
 - O teste de restauração desta fase valida desserialização e schema em memória; teste completo de runtime isolado e comparação visual das versões ainda são melhorias futuras.
+
+DROID TYCOON v32.4 — CORREÇÃO DA CENTRAL DE SEGURANÇA
+- Corrigido: eventos pageshow e visibilitychange não criam mais snapshots históricos extras; apenas atualizam a cópia ativa.
+- Na inicialização, só cria novo snapshot se não existir histórico recente com menos de cinco minutos.
+- O histórico continua criando snapshots no intervalo de cinco minutos enquanto a página estiver visível.
+- Auditoria esclarece que a contagem inclui uma cópia ativa além das versões históricas.
+- Ajuste visual para evitar que o cabeçalho da Central de Segurança fique encoberto pelo cabeçalho fixo.

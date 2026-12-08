@@ -1,5 +1,5 @@
 {
-  "version": "32.3-phase3",
+  "version": "32.4-phase3-fix",
   "gameVersion": "1.42.0",
   "scope": [
     "RB50 em seis caminhos",
@@ -32,7 +32,8 @@
     "Sistema visual centralizado de botões Mint Neon: primários, secundários, glass, destrutivos, especiais, filtros, navegação, controles do cabeçalho, foco acessível, estados desativados e animações com suporte a prefers-reduced-motion.",
     "Fase 1/2 inicial: motor local IndexedDB independente, espelho local imediato após gravação canônica, snapshots históricos a cada cinco minutos, retenção de cinco snapshots, hash SHA-256, leitura posterior e teste de restauração isolado.",
     "Fase 2: histórico remoto Google Drive com cinco versões independentes em appDataFolder, arquivamento da versão principal antes de sobrescrita, leitura posterior com comparação SHA-256, rotação conservadora e pausa com preservação das duas versões em alterações simultâneas.",
-    "Fase 3: Central de Segurança com status das camadas, auditoria de hash e estrutura, histórico local e restauração protegida com snapshot prévio; removida gravação assíncrona insegura em pagehide."
+    "Fase 3: Central de Segurança com status das camadas, auditoria de hash e estrutura, histórico local e restauração protegida com snapshot prévio; removida gravação assíncrona insegura em pagehide.",
+    "Correção da Fase 3: reload/retorno à aba não gera snapshots históricos adicionais; ao iniciar, cria snapshot somente se não houver versão recente dentro do intervalo de cinco minutos. Auditoria explicita contagem da cópia ativa separada das versões históricas. Ajuste de espaçamento do cabeçalho da Central de Segurança."
   ],
   "sourceFiles": [
     "index.html",

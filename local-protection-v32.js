@@ -123,13 +123,17 @@
    d.db=await openDb();
    try{await navigator.storage?.persist?.()}catch(e){}
    d.ready=true;
-   if(d.host?.snapshot)await createSnapshot();
+   // Ao abrir/recarregar, só cria histórico se não houver snapshot recente.
+   const existing=(await all()).filter(x=>x.type==='snapshot').sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+   const last=existing[0]?.createdAt?Date.parse(existing[0].createdAt):0;
+   if(d.host?.snapshot && (!last || Date.now()-last>=SNAPSHOT_INTERVAL))await createSnapshot();
+   else { try{await saveLive()}catch(e){d.lastError=String(e?.message||e)} }
    d.interval=setInterval(()=>{if(!document.hidden)void createSnapshot()},SNAPSHOT_INTERVAL);
-   // Revalidar e atualizar a cópia viva ao retornar ao aplicativo.
+   // Ao voltar à aba, atualiza somente a cópia ativa; não cria histórico extra.
    document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden){noteLocalChange();void createSnapshot()}
+    if(!document.hidden)noteLocalChange();
    });
-   window.addEventListener('pageshow',()=>{noteLocalChange();void createSnapshot()});
+   window.addEventListener('pageshow',()=>noteLocalChange());
    // Não iniciar gravações assíncronas no pagehide: o navegador pode encerrar a página antes do commit.
   }catch(e){d.lastError=String(e?.message||e);d.ready=false}
  }
@@ -198,7 +202,7 @@
   const target=document.getElementById('dt-security-audit');if(!target)return;
   target.innerHTML='<p class="mini-note">Verificando cópia ativa e histórico local…</p>';
   const results=await auditAll();
-  target.innerHTML=`<div class="dt-audit-summary"><strong>Resultado da auditoria local</strong><span>${results.filter(x=>x.valid).length}/${results.length} cópias válidas</span></div>`+results.map(x=>`<div class="details-line"><span>${escapeHtml(x.name)}</span><b class="${x.valid?'dt-audit-ok':'dt-audit-fail'}">${x.valid?'Íntegra':'Falha'}</b></div>${x.error?`<p class="mini-note">${escapeHtml(x.error)}</p>`:''}`).join('');
+  target.innerHTML=`<div class="dt-audit-summary"><strong>Resultado da auditoria local</strong><span>${results.filter(x=>x.valid).length}/${results.length} verificações válidas · 1 ativa + ${Math.max(0,results.length-1)} históricas</span></div>`+results.map(x=>`<div class="details-line"><span>${escapeHtml(x.name)}</span><b class="${x.valid?'dt-audit-ok':'dt-audit-fail'}">${x.valid?'Íntegra':'Falha'}</b></div>${x.error?`<p class="mini-note">${escapeHtml(x.error)}</p>`:''}`).join('');
   await renderHistory();
  }
  document.addEventListener('click',async e=>{

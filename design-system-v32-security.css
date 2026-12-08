@@ -15,3 +15,8 @@
  .dt-security-actions>*{flex:1 1 100%}
  .dt-security-history-row{align-items:flex-start}
 }
+
+/* v32.4 — keep security center heading clear of the sticky page header */
+#dt-security-panel{scroll-margin-top:112px;position:relative}
+#dt-security-panel>.drive-heading{padding-top:4px;min-height:42px;align-items:flex-start}
+#dt-security-panel>.drive-heading>div{padding-top:2px}
