@@ -66,3 +66,9 @@ V29.4 — OTIMIZAÇÃO GLOBAL DE ESPAÇO
 - Reduz espaços verticais, margens, paddings e gaps em cabeçalhos, cartões, seções, indicadores, filtros e botões.
 - Mantém responsividade desktop/tablet/celular e áreas de toque confortáveis.
 - Alteração exclusivamente visual; não modifica dados, progressão, fusões, inventário ou backup.
+
+V29.5 — AJUSTE DE DENSIDADE DO MEU CAMINHO
+- Reduz a altura do painel de progresso, indicadores e cabeçalhos das seções.
+- Reorganiza os botões de ação do cabeçalho em uma faixa compacta no desktop.
+- Mantém fluxo responsivo no celular.
+- Alteração exclusivamente visual.

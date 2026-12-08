@@ -1,0 +1,173 @@
+/* Droid Tycoon v29.5 — ajuste específico do Meu Caminho.
+   Complementa a compactação global da v29.4; não altera lógica nem dados. */
+
+/* Cabeçalho do caminho: agrupa ações e evita duas faixas altas de botões. */
+@media (min-width: 761px) {
+  #app .page-heading {
+    display: grid !important;
+    grid-template-columns: minmax(235px, .8fr) minmax(0, 1.7fr) !important;
+    align-items: center !important;
+    column-gap: 14px !important;
+    row-gap: 5px !important;
+    margin-bottom: 9px !important;
+  }
+  #app .page-heading > :first-child { min-width: 0; }
+  #app .page-heading .page-actions {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-content: center !important;
+    gap: 5px !important;
+  }
+  #app .page-heading .page-actions .btn {
+    min-height: 32px !important;
+    padding: 6px 9px !important;
+    font-size: 10px !important;
+    border-radius: 9px !important;
+  }
+
+  /* Hero de progresso: reduz a altura sem esconder informação ou ação. */
+  #app .hero.hero-v2 {
+    min-height: 0 !important;
+    padding: 13px 18px !important;
+    gap: 12px !important;
+    border-radius: 14px !important;
+  }
+  #app .hero.hero-v2 .kicker {
+    margin-bottom: 4px !important;
+    font-size: 9px !important;
+  }
+  #app .hero.hero-v2 h2 {
+    font-size: clamp(19px, 1.8vw, 24px) !important;
+    line-height: 1.12 !important;
+    margin: 2px 0 4px !important;
+  }
+  #app .hero.hero-v2 p {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    margin: 0 0 8px !important;
+  }
+  #app .hero.hero-v2 .btn {
+    min-height: 33px !important;
+    padding: 6px 12px !important;
+    font-size: 11px !important;
+    margin-top: 0 !important;
+  }
+  #app .hero.hero-v2:after {
+    width: 190px !important;
+    height: 190px !important;
+    border-width: 32px !important;
+    top: -45px !important;
+    right: -25px !important;
+  }
+
+  /* Indicadores: altura baseada no conteúdo real. */
+  #app .stats.stats-v2 {
+    gap: 8px !important;
+    margin: 8px 0 9px !important;
+  }
+  #app .stats.stats-v2 .stat {
+    min-height: 70px !important;
+    padding: 8px 11px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  #app .stats.stats-v2 .stat-label { font-size: 10px !important; }
+  #app .stats.stats-v2 .stat-value {
+    font-size: 21px !important;
+    line-height: 1 !important;
+    margin: 3px 0 !important;
+  }
+  #app .stats.stats-v2 .stat-note { font-size: 9px !important; }
+
+  /* Pendências e Pode Vender: cabeçalhos menores e linhas mais densas. */
+  #app .dashboard-columns {
+    gap: 9px !important;
+    margin-bottom: 9px !important;
+  }
+  #app .dashboard-columns .section-toggle {
+    min-height: 54px !important;
+    padding: 8px 11px !important;
+    gap: 8px !important;
+  }
+  #app .dashboard-columns .section-icon {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  #app .dashboard-columns .section-body {
+    padding: 5px 12px 10px !important;
+    max-height: 500px !important;
+  }
+  #app .dashboard-columns .entry {
+    padding: 9px 0 !important;
+    gap: 8px !important;
+  }
+  #app .dashboard-columns .entry-sub {
+    margin-top: 1px !important;
+    line-height: 1.35 !important;
+  }
+}
+
+/* Telas intermediárias: ações quebram de forma controlada, sem ocupar área excessiva. */
+@media (min-width: 761px) and (max-width: 1050px) {
+  #app .page-heading {
+    grid-template-columns: minmax(190px, .65fr) minmax(0, 1.35fr) !important;
+  }
+  #app .page-heading .page-actions { flex-wrap: wrap !important; }
+  #app .page-heading .page-actions .btn {
+    min-height: 30px !important;
+    padding: 5px 7px !important;
+  }
+}
+
+/* Celular: mantém fluxo vertical, mas reduz o hero e os indicadores. */
+@media (max-width: 760px) {
+  #app .page-heading {
+    display: flex !important;
+    gap: 7px !important;
+    margin-bottom: 9px !important;
+  }
+  #app .page-heading .page-actions {
+    gap: 5px !important;
+    margin-top: 2px !important;
+  }
+  #app .page-heading .page-actions .btn {
+    min-height: 34px !important;
+    padding: 6px 8px !important;
+    font-size: 10px !important;
+  }
+  #app .hero.hero-v2 {
+    padding: 12px 13px !important;
+    gap: 8px !important;
+  }
+  #app .hero.hero-v2 h2 {
+    font-size: 19px !important;
+    line-height: 1.15 !important;
+    margin: 3px 0 !important;
+  }
+  #app .hero.hero-v2 p {
+    font-size: 11px !important;
+    margin-bottom: 7px !important;
+  }
+  #app .hero.hero-v2 .btn {
+    min-height: 34px !important;
+    margin-top: 0 !important;
+  }
+  #app .stats.stats-v2 {
+    gap: 5px !important;
+    margin: 7px 0 8px !important;
+  }
+  #app .stats.stats-v2 .stat {
+    min-height: 65px !important;
+    padding: 7px 6px !important;
+  }
+  #app .stats.stats-v2 .stat-value { font-size: 19px !important; }
+  #app .dashboard-columns { gap: 7px !important; }
+  #app .dashboard-columns .section-toggle {
+    min-height: 49px !important;
+    padding: 8px 9px !important;
+  }
+  #app .dashboard-columns .section-body {
+    padding: 5px 9px 9px !important;
+  }
+}
