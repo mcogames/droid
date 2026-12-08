@@ -122,3 +122,17 @@ V30.0 — DETALHES DO CAMINHO ATIVO COMPACTOS
 - Lista de droids com cartões e espaçamentos reduzidos.
 - Em telas médias/pequenas, controles quebram em linhas sem cortar conteúdo.
 - Mantém dados, cálculos e funcionalidades existentes.
+
+V30.1 — CONSOLIDAÇÃO DOS LAYOUTS APROVADOS
+- Radar: título/descrição à esquerda, busca e filtros dos caminhos ao centro, contador à direita.
+- Radar inicia com o caminho ativo selecionado ao entrar na aba; seleção manual permanece disponível.
+- Detalhes do caminho: objetivo, caminho/ciclo e quatro indicadores em uma faixa horizontal; fontes preservam legibilidade.
+- Progressão: status e métricas em painel compacto; pendências à esquerda e Pode Vender, Guardar para o futuro e Minha Base à direita.
+- Minha Base e barra única de Droids que ainda preciso preservadas.
+- Ajustes responsivos para desktop, tablet e celular.
+- Dados, cálculos, filtros e regras do jogo preservados.
+
+V30.2 — AJUSTE DE FIDELIDADE DA ABA PROGRESSÃO
+- Linha superior: painel de progresso à esquerda; Pendências, Conferir, Pode vender e acordeão Pode Vender à direita (grade 2x2).
+- Linha inferior: Pendências do Ciclo à esquerda; Guardar para o futuro e Minha Base à direita.
+- Ajuste feito conforme a captura de referência enviada pelo usuário.
