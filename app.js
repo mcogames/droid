@@ -736,8 +736,13 @@ function allPathFutureAlertsPanel(){
 function missingDroidsPage(){
  if(!state.path)return setup();
  const tabs=`<div class="future-alert-mode" role="tablist" aria-label="Escopo dos alertas"><button type="button" data-action="missingScope" data-scope="allPaths" class="${ui.missingScope!=='active'?'on':''}" aria-selected="${ui.missingScope!=='active'}">Radar dos 6 caminhos</button><button type="button" data-action="missingScope" data-scope="active" class="${ui.missingScope==='active'?'on':''}" aria-selected="${ui.missingScope==='active'}">Detalhes do caminho ativo</button></div>`;
- if(ui.missingScope==='active')return titlePage('PLANEJAMENTO DO CAMINHO','Droids que ainda preciso',`Caminho ${state.path} · do ciclo ${state.cycle} ao 50. Veja o que falta conseguir ou evoluir.`,`${btn('Meu caminho','opendashboard',{kind:'secondary'})}${btn('Minha Base','gotoBase',{kind:'ghost'})}`)+tabs+activePathMissingPage().replace(/^<div class="page-heading[^>]*>[\s\S]*?<\/div>/,'');
- return titlePage('CENTRAL DE ALERTAS','Droids que ainda preciso','Antecipe os droids que serão necessários nos próximos Rebirths, em qualquer um dos seis caminhos.',`${btn('Meu caminho','opendashboard',{kind:'secondary'})}${btn('Minha Base','gotoBase',{kind:'ghost'})}`)+tabs+allPathFutureAlertsPanel()+footer();
+ const shortcuts=`<div class="missing-unified-shortcuts">${btn('Meu caminho','opendashboard',{kind:'secondary'})}${btn('Minha Base','gotoBase',{kind:'ghost'})}</div>`;
+ const header=`<div class="missing-unified-toolbar"><div class="missing-unified-title"><span class="missing-unified-eyebrow">CENTRAL DE ALERTAS</span><h1>Droids que ainda preciso</h1></div>${shortcuts}${tabs}</div>`;
+ if(ui.missingScope==='active'){
+  const content=activePathMissingPage().replace(/^<div class="page-heading[^>]*>[\s\S]*?<\/div>/,'');
+  return header+content;
+ }
+ return header+allPathFutureAlertsPanel()+footer();
 }
 function activePathMissingPage(){
  if(!state.path)return setup();
@@ -770,8 +775,7 @@ function activePathMissingPage(){
  }).join('');
  const filters=['Todos pendentes','Não tenho','Falta quantidade','Preciso evoluir'];
  const ready=!all.length;
- return titlePage('PLANEJAMENTO DO CAMINHO','Droids que ainda preciso',`Caminho ${state.path} · do ciclo ${state.cycle} ao 50. Veja o que falta conseguir ou evoluir.`,`${btn('Meu caminho','opendashboard',{kind:'secondary'})}${btn('Minha Base','gotoBase',{kind:'ghost'})}`)+
- `<section class="missing-hero"><div class="missing-hero-copy"><span class="missing-eyebrow">SEU PRÓXIMO OBJETIVO</span><h2>${ready?'Sua coleção está preparada!':`${nf(all.length)} droid(s) ainda precisam de atenção`}</h2><p>${ready?'Sua base atende às variantes e quantidades calculadas para os ciclos restantes.':'A lista considera seu inventário atual, as variantes que podem ser evoluídas e as unidades reservadas para fusões.'}</p></div><div class="missing-hero-path"><span>Caminho ativo</span><strong>${state.path}</strong><small>Ciclo ${state.cycle} de 50</small></div></section>
+ return `<section class="missing-hero"><div class="missing-hero-copy"><span class="missing-eyebrow">SEU PRÓXIMO OBJETIVO</span><h2>${ready?'Sua coleção está preparada!':`${nf(all.length)} droid(s) ainda precisam de atenção`}</h2><p>${ready?'Sua base atende às variantes e quantidades calculadas para os ciclos restantes.':'A lista considera seu inventário atual, as variantes que podem ser evoluídas e as unidades reservadas para fusões.'}</p></div><div class="missing-hero-path"><span>Caminho ativo</span><strong>${state.path}</strong><small>Ciclo ${state.cycle} de 50</small></div></section>
  <div class="missing-summary-grid"><div class="missing-summary-card"><span>Droids pendentes</span><strong>${nf(all.length)}</strong><small>Modelos diferentes</small></div><div class="missing-summary-card"><span>Ainda não tenho</span><strong>${nf(noOwned)}</strong><small>Sem nenhuma unidade</small></div><div class="missing-summary-card"><span>Unidades para conseguir</span><strong>${nf(missingUnits)}</strong><small>Novas unidades necessárias</small></div><div class="missing-summary-card"><span>Unidades para evoluir</span><strong>${nf(upgradeUnits)}</strong><small>Variantes inferiores</small></div></div>
  <section class="missing-workspace"><div class="missing-workspace-head"><div><h2>Minha lista de pendências</h2><p>Filtre por situação ou pesquise um droid específico.</p></div>${badge(`${visible.length} de ${all.length}`,'blue')}</div><div class="missing-toolbar"><label class="missing-search"><span aria-hidden="true">⌕</span><input class="input" data-input="missingSearch" value="${h(ui.missingSearch)}" placeholder="Buscar droid pelo nome..." autocomplete="off"></label><div class="missing-filters" role="group" aria-label="Filtrar droids pendentes">${filters.map(f=>`<button type="button" class="filter-pill ${ui.missingFilter===f?'on':''}" data-action="missingFilter" data-filter="${h(f)}" aria-pressed="${ui.missingFilter===f}">${h(f)}</button>`).join('')}</div></div>
  ${ready?'<div class="missing-empty-state"><span>✦</span><strong>Nenhum droid pendente!</strong><p>Você já tem tudo o que precisa para os ciclos restantes deste caminho.</p></div>':cards||'<div class="missing-empty-state"><strong>Nenhum resultado encontrado.</strong><p>Altere o filtro ou tente outra pesquisa.</p></div>'}</section>
@@ -1252,25 +1256,43 @@ function renderMobileMoreMenu(){const root=document.getElementById('mobile-more-
 function mountStickyPageHeader(){
  const root=document.getElementById('app');
  if(!root||root.querySelector(':scope > .app-sticky-header'))return;
- const heading=root.querySelector(':scope > .page-heading');
- if(!heading)return;
+
  const sticky=document.createElement('div');
  sticky.className='app-sticky-header';
  sticky.dataset.stickyTab=ui.tab;
+
+ // The Missing Droids tab has one unified bar: title, shortcuts and scope tabs.
+ if(ui.tab==='missing'){
+  const unified=root.querySelector(':scope > .missing-unified-toolbar');
+  if(unified){
+   sticky.classList.add('missing-unified-sticky');
+   root.insertBefore(sticky,root.firstChild);
+   sticky.appendChild(unified);
+   return;
+  }
+ }
+
+ const heading=root.querySelector(':scope > .page-heading');
+ if(!heading)return;
  root.insertBefore(sticky,root.firstChild);
  sticky.appendChild(heading);
 
- // Keep the primary controls attached to the page title while scrolling.
- let control=null;
- if(ui.tab==='inventory')control=root.querySelector(':scope > .base-floating-controls');
- else if(ui.tab==='missing')control=root.querySelector(':scope > .future-alert-mode');
- else if(ui.tab==='fusion')control=root.querySelector(':scope > .fusion-toolbar');
- if(control)sticky.appendChild(control);
-
+ // Preserve the corrected Minha Base composition exactly as supplied.
  if(ui.tab==='inventory'){
   sticky.classList.add('inventory-sticky');
   const subtitle=heading.querySelector('.subtitle');
   if(subtitle)subtitle.remove();
+  const control=root.querySelector(':scope > .base-floating-controls');
+  if(control)sticky.appendChild(control);
+  return;
+ }
+
+ let control=null;
+ if(ui.tab==='missing')control=root.querySelector(':scope > .future-alert-mode');
+ else if(ui.tab==='fusion')control=root.querySelector(':scope > .fusion-toolbar');
+ if(control){
+  sticky.classList.add('has-sticky-tools');
+  sticky.appendChild(control);
  }
 }
 function render(){requireCountsCache=null;if(!state.path&&['missing','pathlist'].includes(ui.tab))ui.tab='dashboard';if(storageError){app.innerHTML=`<div class="card card-pad"><h2>Armazenamento indisponível</h2><p>Não foi possível abrir suas contas: ${h(storageError)}. Seus dados antigos não foram apagados. Não faça novos cadastros neste momento; abra o site no navegador habitual ou restaure um backup em uma instalação funcional.</p></div>`;return}app.innerHTML=ui.tab==='dashboard'?dashboard():ui.tab==='simulator'?simulatorPage():ui.tab==='inventory'?inventory():ui.tab==='missing'?missingDroidsPage():ui.tab==='pathlist'?fullPathChecklist():ui.tab==='fusion'?fusionPage():ui.tab==='traits'?guidePage():settings();mountStickyPageHeader();accountHeader();document.querySelectorAll('[data-tab]').forEach(el=>{el.classList.toggle('active',el.dataset.tab===ui.tab);if(el.dataset.tab===ui.tab)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.getElementById('top-breadcrumb').textContent={dashboard:'Meu caminho',missing:'Droids que faltam',simulator:'Simular caminho e ciclo',inventory:'Minha Base',pathlist:'Lista do caminho',fusion:'Fusões especiais',traits:'Guia de Habilidades',settings:'Configurações'}[ui.tab];renderMobileMoreMenu();const moreButton=document.querySelector('[data-mobile-more]');if(moreButton)moreButton.classList.toggle('active',['pathlist','traits','fusion','settings'].includes(ui.tab));renderModal();renderDetail();}

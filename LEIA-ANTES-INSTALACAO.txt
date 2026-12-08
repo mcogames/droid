@@ -98,3 +98,19 @@ V29.7.1 — CORREÇÃO DO CABEÇALHO FIXO
 - Tablet: 3 linhas organizadas. Celular: título e atalho na mesma linha; o cabeçalho recolhe ao rolar para baixo e volta ao subir.
 - Fusões: busca e filtros em uma faixa só; sem campo estourando a tela no celular.
 - Versões de cache atualizadas (?v=29.7.1) para os navegadores baixarem os arquivos novos.
+
+V29.8 — CABEÇALHO COMPACTO NAS DEMAIS ABAS
+- Parte da v29.7.1 enviada pelo usuário, preservando integralmente a composição corrigida da Minha Base.
+- Meu Caminho: título e ações fixos.
+- Droids que faltam: título, ações e seletor Radar/Detalhes fixos.
+- Lista do caminho, Simulador, Catálogo e habilidades e Configurações: título e ações fixos.
+- Fusões: título, pesquisa e filtros fixos.
+- Formulários e conteúdo específico continuam rolando no fluxo da página.
+- CSS responsivo para desktop, tablet e celular.
+
+V29.9 — BARRA ÚNICA EM DROID QUE AINDA PRECISO
+- Consolida título, atalhos Meu caminho/Minha Base e seletor Radar/Detalhes em uma barra fixa.
+- Remove o título interno e os atalhos duplicados no modo Detalhes do caminho ativo.
+- Mantém os dados, filtros, indicadores e funcionalidades existentes.
+- Responsivo: uma linha no desktop quando houver espaço; duas linhas em tablet; organização empilhada no celular.
+- Preserva a Minha Base corrigida e as demais abas da v29.8.

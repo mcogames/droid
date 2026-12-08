@@ -1,5 +1,5 @@
 {
-  "version": "29.7.1",
+  "version": "29.9",
   "gameVersion": "1.42.0",
   "scope": [
     "RB50 em seis caminhos",
@@ -14,7 +14,9 @@
     "Avisos de necessidade futura nos ingredientes das fusões, com ciclo RB e caminho",
     "Otimização global de espaço em todas as telas: cabeçalhos, cartões, indicadores, seções, filtros, botões e layouts responsivos",
     "Ajuste específico de densidade da tela Meu Caminho: cabeçalho, hero de progresso, indicadores e painéis de pendências/venda",
-    "Cabeçalho de página universal fixo durante a rolagem, com composição compacta inspirada na referência da Minha Base aplicada às abas"
+    "Cabeçalho de página universal fixo durante a rolagem, com composição compacta inspirada na referência da Minha Base aplicada às abas",
+    "Extensão do cabeçalho fixo compacto corrigido da Minha Base para Meu Caminho, Droids que faltam, Lista do caminho, Simulador, Catálogo e habilidades, Fusões e Configurações",
+    "Aba Droids que ainda preciso: barra única fixa com título, atalhos Meu caminho/Minha Base e seletor Radar dos 6 caminhos/Detalhes do caminho ativo; remoção do título e atalhos duplicados no conteúdo"
   ],
   "sourceFiles": [
     "index.html",
@@ -49,7 +51,9 @@
     "Nas receitas de fusão, cada ingrediente agora mostra o próximo RB em que será exigido no caminho ativo; sem caminho ativo, informa o próximo requisito encontrado nos seis caminhos. O aviso também aparece ao expandir os ingredientes.",
     "Camada compacta global exclusivamente visual; não altera dados, regras de progressão, fórmulas, inventário, fusões ou sincronização.",
     "Correção complementar à v29.4 após validação visual: compacta explicitamente hero-v2, stats-v2 e dashboard-columns usando seletores específicos e precedência de carregamento. Não altera dados ou regras.",
-    "O título da aba permanece fixo durante a rolagem. Na Minha Base, o cabeçalho agrupa título, atalhos, escopo, pesquisa, filtros e links em composição horizontal compacta. Em Droids que faltam e Fusões, os seletores principais acompanham o título. Outras abas recebem cabeçalho fixo compacto. Alteração visual e de montagem DOM, sem alterar dados."
+    "O título da aba permanece fixo durante a rolagem. Na Minha Base, o cabeçalho agrupa título, atalhos, escopo, pesquisa, filtros e links em composição horizontal compacta. Em Droids que faltam e Fusões, os seletores principais acompanham o título. Outras abas recebem cabeçalho fixo compacto. Alteração visual e de montagem DOM, sem alterar dados.",
+    "A composição inventory-sticky da v29.7.1 foi preservada sem alteração. As demais abas passam a fixar título e ações; Droids que faltam fixa também o seletor de radar; Fusões fixa busca e filtros. Formulários e conteúdo específico das outras abas permanecem no fluxo normal.",
+    "A aba missing utiliza um cabeçalho unificado próprio. No modo de detalhes do caminho ativo, o heading interno foi removido para evitar duplicação. Layout responsivo com duas linhas em tablet e empilhamento organizado em celular. Demais abas e composição corrigida da Minha Base preservadas."
   ],
   "source": "https://droidtycoon.app/rebirth/paths/"
 }

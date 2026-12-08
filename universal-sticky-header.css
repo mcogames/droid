@@ -57,3 +57,276 @@
  .app-sticky-header .fusion-toolbar .searchbox{flex:0 0 auto;width:100%}
 }
 @media(max-width:760px){.app-sticky-header .page-heading>div:first-child{flex:0 1 auto!important;width:auto!important;min-width:0}}
+
+
+/* v29.8 — mesmo padrão de cabeçalho fixo nas demais abas.
+   A composição corrigida da Minha Base acima permanece intocada. */
+
+/* Cabeçalho comum: título e ações ficam juntos, sem forçar colunas estreitas. */
+.app-sticky-header:not(.inventory-sticky){
+ display:flex;
+ flex-direction:column;
+ align-items:stretch;
+ gap:7px;
+}
+.app-sticky-header:not(.inventory-sticky) .page-heading{
+ flex:0 0 auto;
+ width:100%;
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:wrap;
+ align-items:center!important;
+ justify-content:space-between!important;
+ gap:8px 14px!important;
+}
+.app-sticky-header:not(.inventory-sticky) .page-heading>div:first-child{
+ flex:1 1 230px;
+ min-width:180px;
+}
+.app-sticky-header:not(.inventory-sticky) .page-heading h1{
+ white-space:normal;
+ overflow-wrap:normal;
+}
+.app-sticky-header:not(.inventory-sticky) .page-actions{
+ flex:0 1 auto;
+ display:flex;
+ flex-direction:row;
+ flex-wrap:wrap;
+ align-items:center;
+ justify-content:flex-end;
+ gap:5px!important;
+ max-width:100%;
+}
+.app-sticky-header:not(.inventory-sticky) .page-actions .btn{
+ flex:0 0 auto;
+ width:auto;
+ min-width:max-content;
+ min-height:32px!important;
+ padding:6px 10px!important;
+ white-space:nowrap!important;
+}
+
+/* Droids que faltam: abas de radar e caminho ativo ficam no cabeçalho. */
+.app-sticky-header[data-sticky-tab="missing"] .future-alert-mode{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ width:100%;
+ max-width:none;
+ min-width:0;
+ gap:6px!important;
+ margin:0!important;
+ padding:5px!important;
+ border-radius:11px;
+}
+.app-sticky-header[data-sticky-tab="missing"] .future-alert-mode button{
+ min-width:0;
+ min-height:34px!important;
+ padding:6px 10px!important;
+ white-space:normal;
+ line-height:1.2;
+}
+
+/* Fusões: pesquisa e filtros permanecem acessíveis ao rolar. */
+.app-sticky-header[data-sticky-tab="fusion"] .fusion-toolbar{
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:wrap;
+ align-items:center;
+ width:100%;
+ max-width:none;
+ min-width:0;
+ gap:6px 10px!important;
+ margin:0!important;
+ padding:5px 7px!important;
+}
+.app-sticky-header[data-sticky-tab="fusion"] .fusion-toolbar .searchbox{
+ flex:1 1 240px;
+ min-width:180px;
+}
+.app-sticky-header[data-sticky-tab="fusion"] .fusion-toolbar .quick-filters{
+ flex:1 1 100%;
+ display:flex;
+ flex-wrap:wrap;
+ gap:5px!important;
+ margin:0!important;
+ padding:0!important;
+}
+
+/* Demais abas: título e ações fixos; os formulários específicos continuam no fluxo. */
+.app-sticky-header[data-sticky-tab="dashboard"] .page-actions{
+ flex:1 1 520px;
+ justify-content:flex-end;
+}
+.app-sticky-header[data-sticky-tab="dashboard"] .page-actions .btn{
+ min-height:31px!important;
+}
+.app-sticky-header[data-sticky-tab="pathlist"] .page-actions,
+.app-sticky-header[data-sticky-tab="traits"] .page-actions{
+ justify-content:flex-end;
+}
+.app-sticky-header[data-sticky-tab="simulator"],
+.app-sticky-header[data-sticky-tab="settings"],
+.app-sticky-header[data-sticky-tab="traits"],
+.app-sticky-header[data-sticky-tab="pathlist"]{
+ min-height:46px;
+}
+
+/* Tablet: wrap ações para outra linha sem comprimir o título. */
+@media(min-width:761px) and (max-width:1100px){
+ .app-sticky-header:not(.inventory-sticky) .page-heading>div:first-child{flex-basis:100%}
+ .app-sticky-header:not(.inventory-sticky) .page-actions{justify-content:flex-start}
+ .app-sticky-header[data-sticky-tab="dashboard"] .page-actions{flex-basis:100%}
+}
+
+/* Mobile: título primeiro, ações e filtros em faixas roláveis/empilhadas. */
+@media(max-width:760px){
+ .app-sticky-header:not(.inventory-sticky){gap:6px}
+ .app-sticky-header:not(.inventory-sticky) .page-heading{
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:6px!important;
+ }
+ .app-sticky-header:not(.inventory-sticky) .page-heading>div:first-child{
+  flex:0 0 auto;
+  min-width:0;
+  width:100%;
+ }
+ .app-sticky-header:not(.inventory-sticky) .page-heading h1{
+  font-size:20px!important;
+  line-height:1.12!important;
+ }
+ .app-sticky-header:not(.inventory-sticky) .page-actions{
+  flex-wrap:nowrap;
+  justify-content:flex-start;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  padding-bottom:2px;
+ }
+ .app-sticky-header:not(.inventory-sticky) .page-actions .btn{
+  flex:0 0 auto;
+  min-height:34px!important;
+ }
+ .app-sticky-header[data-sticky-tab="missing"] .future-alert-mode{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+ .app-sticky-header[data-sticky-tab="missing"] .future-alert-mode button{
+  min-height:36px!important;
+  font-size:10px;
+ }
+ .app-sticky-header[data-sticky-tab="fusion"] .fusion-toolbar{
+  flex-direction:column!important;
+  align-items:stretch!important;
+ }
+ .app-sticky-header[data-sticky-tab="fusion"] .fusion-toolbar .searchbox{
+  flex:0 0 auto;
+  width:100%;
+  min-width:0;
+ }
+ .app-sticky-header[data-sticky-tab="fusion"] .fusion-toolbar .quick-filters{
+  flex-wrap:nowrap;
+  overflow-x:auto;
+  padding-bottom:2px!important;
+ }
+}
+
+
+/* Droid Tycoon v29.9 — barra única para Droids que ainda preciso.
+   Título, atalhos e seletor de escopo ficam juntos; não há heading duplicado. */
+.app-sticky-header.missing-unified-sticky{
+ display:block;
+ padding:8px 13px;
+ margin:-16px -16px 12px;
+}
+.missing-unified-toolbar{
+ display:grid;
+ grid-template-columns:minmax(230px,1.05fr) auto minmax(350px,1.45fr);
+ align-items:center;
+ gap:9px 12px;
+ width:100%;
+ min-width:0;
+}
+.missing-unified-title{min-width:0}
+.missing-unified-eyebrow{
+ display:block;
+ margin:0 0 3px;
+ color:var(--accent,#80e6c5);
+ font-size:8px;
+ font-weight:800;
+ letter-spacing:1.35px;
+ line-height:1.2;
+}
+.missing-unified-title h1{
+ margin:0;
+ font-size:clamp(19px,1.8vw,25px);
+ line-height:1.12;
+ white-space:nowrap;
+}
+.missing-unified-shortcuts{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ min-width:0;
+}
+.missing-unified-shortcuts .btn{
+ min-height:32px!important;
+ padding:6px 9px!important;
+ font-size:9px!important;
+ white-space:nowrap!important;
+}
+.missing-unified-toolbar .future-alert-mode{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ align-items:center;
+ gap:4px!important;
+ min-width:0;
+ width:100%;
+ margin:0!important;
+ padding:4px!important;
+ border-radius:11px;
+}
+.missing-unified-toolbar .future-alert-mode button{
+ min-width:0;
+ min-height:33px!important;
+ padding:5px 8px!important;
+ font-size:9px!important;
+ line-height:1.15;
+ white-space:normal;
+}
+.app-sticky-header.missing-unified-sticky + *{scroll-margin-top:100px}
+
+/* Mid-size screens: use two tidy rows instead of compressing labels. */
+@media(min-width:761px) and (max-width:1120px){
+ .missing-unified-toolbar{
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"title shortcuts" "scope scope";
+  gap:7px 10px;
+ }
+ .missing-unified-title{grid-area:title}
+ .missing-unified-shortcuts{grid-area:shortcuts}
+ .missing-unified-toolbar .future-alert-mode{grid-area:scope}
+}
+
+/* Mobile: title first, then shortcuts and scope controls in comfortable rows. */
+@media(max-width:760px){
+ .app-sticky-header.missing-unified-sticky{
+  margin:-13px -11px 10px;
+  padding:8px 11px;
+ }
+ .missing-unified-toolbar{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:6px;
+ }
+ .missing-unified-title h1{
+  font-size:20px;
+  white-space:normal;
+ }
+ .missing-unified-shortcuts{justify-content:flex-start}
+ .missing-unified-shortcuts .btn{flex:1 1 0}
+ .missing-unified-toolbar .future-alert-mode button{
+  min-height:36px!important;
+  font-size:10px!important;
+ }
+}
