@@ -1,5 +1,5 @@
 {
-  "version": "32.5-snapshot-interval-fix",
+  "version": "32.7-proactive-backup-hardening",
   "gameVersion": "1.42.0",
   "scope": [
     "RB50 em seis caminhos",
@@ -34,7 +34,9 @@
     "Fase 2: histórico remoto Google Drive com cinco versões independentes em appDataFolder, arquivamento da versão principal antes de sobrescrita, leitura posterior com comparação SHA-256, rotação conservadora e pausa com preservação das duas versões em alterações simultâneas.",
     "Fase 3: Central de Segurança com status das camadas, auditoria de hash e estrutura, histórico local e restauração protegida com snapshot prévio; removida gravação assíncrona insegura em pagehide.",
     "Correção da Fase 3: reload/retorno à aba não gera snapshots históricos adicionais; ao iniciar, cria snapshot somente se não houver versão recente dentro do intervalo de cinco minutos. Auditoria explicita contagem da cópia ativa separada das versões históricas. Ajuste de espaçamento do cabeçalho da Central de Segurança.",
-    "Correção: contador de snapshots é hidratado do IndexedDB na inicialização/auditoria; snapshots automáticos são bloqueados se já houver um registro nos últimos cinco minutos; backups manuais e checkpoints de restauração continuam imediatos."
+    "Correção: contador de snapshots é hidratado do IndexedDB na inicialização/auditoria; snapshots automáticos são bloqueados se já houver um registro nos últimos cinco minutos; backups manuais e checkpoints de restauração continuam imediatos.",
+    "Correção de concorrência entre abas/janelas: Web Locks API serializa a checagem do intervalo e a criação do snapshot, evitando que vários temporizadores simultâneos criem cópias históricas no mesmo segundo. Chamadas concorrentes dentro da mesma instância deixam de enfileirar um segundo snapshot.",
+    "Endurecimento preventivo: snapshots separados por modo automático/manual/checkpoint; backup manual deduplicado por 15 segundos; checkpoints de restauração sempre forçados; sincronizações Google Drive serializadas entre abas por Web Locks; polling só ocorre com conexão/token válidos."
   ],
   "sourceFiles": [
     "index.html",

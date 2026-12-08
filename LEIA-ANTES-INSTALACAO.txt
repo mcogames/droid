@@ -220,3 +220,25 @@ DROID TYCOON v32.5 — CORREÇÃO DE INTERVALO E CONTAGEM
 - A ação manual "Criar backup agora" continua criando uma versão imediatamente.
 - Checkpoints antes/depois da restauração continuam forçados.
 - A retenção histórica permanece limitada a cinco versões.
+
+DROID TYCOON v32.6 — BLOQUEIO DE SNAPSHOTS ENTRE ABAS
+- A criação automática e manual de snapshots passa por Web Locks API quando disponível.
+- O bloqueio é compartilhado entre abas/janelas da mesma origem, serializando a checagem do intervalo e a gravação.
+- Isso evita corridas em que várias abas leem o mesmo snapshot antigo e gravam cópias simultâneas.
+- Em navegadores sem Web Locks, permanece o bloqueio por instância e a checagem do IndexedDB; proteção concorrente completa depende do suporte à API.
+- Não apaga snapshots antigos automaticamente além da retenção já existente.
+
+DROID TYCOON v32.7 — ENDURECIMENTO PREVENTIVO
+1. Snapshots:
+   - Automáticos: intervalo mínimo de cinco minutos.
+   - Manuais: imediatos, com deduplicação de 15 segundos para evitar cliques repetidos e corridas entre abas.
+   - Checkpoints de restauração: sempre forçados antes/depois de ação destrutiva.
+   - Todos os modos usam o mesmo bloqueio Web Locks entre abas quando suportado.
+2. Google Drive:
+   - Ciclos de sincronização serializados entre abas com Web Locks.
+   - Polling condicionado a conexão e token ainda válidos.
+   - A expiração de OAuth interrompe a sincronização sem apagar dados locais; reconectar continua sendo necessário.
+3. Limites operacionais:
+   - O navegador não executa backups enquanto o site estiver totalmente fechado.
+   - IndexedDB e localStorage pertencem ao mesmo perfil/dispositivo; Google Drive é a camada remota independente.
+   - Falhas de rede devem ser verificadas no painel e não são consideradas sincronização concluída.

@@ -83,17 +83,19 @@
   d.lastSaved=record.createdAt;d.lastError='';
   return record;
  }
- async function createSnapshot(force=false){
-  if(d.busy){d.pending=true;return}
-  // Automatic snapshots must never be closer than five minutes.
-  // Explicit user-triggered backups/restoration checkpoints may bypass this guard.
-  if(!force){
-   const recent=(await all()).filter(x=>x.type==='snapshot').sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)))[0];
-   const recentAt=recent?.createdAt?Date.parse(recent.createdAt):0;
-   if(recentAt && Date.now()-recentAt<SNAPSHOT_INTERVAL){
-    d.count=Math.min(KEEP_SNAPSHOTS,(await all()).filter(x=>x.type==='snapshot').length);
+ async function createSnapshotUnlocked(mode='auto'){
+  if(d.busy){d.pending=false;return}
+  // One shared policy for every tab: automatic snapshots respect 5 minutes;
+  // manual clicks are immediate but de-duplicated for 15 seconds;
+  // restore checkpoints are always forced because they protect destructive actions.
+  if(mode!=='checkpoint'){
+   const rows=(await all()).filter(x=>x.type==='snapshot').sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+   const recent=rows[0],recentAt=recent?.createdAt?Date.parse(recent.createdAt):0;
+   const minGap=mode==='manual'?15*1000:SNAPSHOT_INTERVAL;
+   if(recentAt && Date.now()-recentAt<minGap){
+    d.count=Math.min(KEEP_SNAPSHOTS,rows.length);
     d.lastSnapshot=recent.createdAt;
-    return;
+    return {skipped:true,reason:'recent-snapshot',createdAt:recent.createdAt};
    }
   }
   d.busy=true;
@@ -117,6 +119,15 @@
    d.busy=false;
    if(d.pending){d.pending=false;queueLiveSave()}
   }
+ }
+ async function createSnapshot(mode='auto'){
+  const run=()=>createSnapshotUnlocked(mode);
+  if(navigator.locks?.request){
+   return navigator.locks.request('droidtycoon-v32-snapshot', {mode:'exclusive'}, run);
+  }
+  // Fallback for browsers without Web Locks: use the per-tab guard and DB-level
+  // recent-snapshot check. Modern Chromium/Firefox/Safari use the lock above.
+  return run();
  }
  let liveTimer=null;
  function queueLiveSave(){
@@ -200,11 +211,11 @@
   if(!row||row.type!=='snapshot')throw new Error('Versão histórica não encontrada.');
   await thisVerify(row);
   if(!confirm('Restaurar esta versão? Antes, o estado atual será preservado como um novo snapshot. A restauração substituirá os dados de todas as contas deste navegador.'))return {cancelled:true};
-  await createSnapshot(true);
+  await createSnapshot('checkpoint');
   if(d.lastError)throw new Error('Não foi possível preservar o estado atual antes da restauração: '+d.lastError);
   if(!d.host?.applySnapshot||!d.host.applySnapshot(clone(row.payload)))throw new Error('A aplicação não conseguiu restaurar esta versão.');
   await saveLive();
-  await createSnapshot(true);
+  await createSnapshot('checkpoint');
   return {restored:true,createdAt:row.createdAt};
  }
  async function renderHistory(){
@@ -226,7 +237,7 @@
   const action=b.dataset.localBackupAction;
   try{
    b.disabled=true;
-   if(action==='snapshot'){await createSnapshot(true);await renderHistory();if(d.lastError)throw new Error(d.lastError)}
+   if(action==='snapshot'){await createSnapshot('manual');await renderHistory();if(d.lastError)throw new Error(d.lastError)}
    if(action==='audit')await runAudit();
    if(action==='history')await renderHistory();
    if(action==='remote-history'){
@@ -243,7 +254,7 @@
   init(host){d.host=host;void startup()},
   noteLocalChange,
   panelHtml,
-  async snapshotNow(){await createSnapshot(true);return this.status()},
+  async snapshotNow(){await createSnapshot('manual');return this.status()},
   async history(){return (await all()).filter(x=>x.type==='snapshot').sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).map(({id,createdAt,hash,size})=>({id,createdAt,hash,size}))},
   async audit(){return auditAll()},
   async restore(id){return restore(id)},

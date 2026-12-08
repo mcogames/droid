@@ -110,7 +110,7 @@
  function report(e){d.auto=false;d.lastError=String(e?.message||e);updatePanel()}
  function cancelTimer(){if(d.timer){clearTimeout(d.timer);d.timer=null}}
  function stopPoll(){if(d.interval){clearInterval(d.interval);d.interval=null}}
- function startPoll(){stopPoll();d.interval=setInterval(()=>{if(d.auto&&!document.hidden)void sync()},POLL_DELAY)}
+ function startPoll(){stopPoll();d.interval=setInterval(()=>{if(d.auto&&d.connected&&activeToken()&&!document.hidden)void sync()},POLL_DELAY)}
  function changed(base,idx){const all=new Set([...Object.keys(base||{}),...Object.keys(idx||{})]);return [...all].some(id=>(base||{})[id]!==idx[id]);}
  function threeWay(base,local,remote,li,ri){
   const l=new Map(local.accounts.map(a=>[a.id,a])),r=new Map(remote.accounts.map(a=>[a.id,a]));
@@ -191,7 +191,7 @@
   await trimRemoteHistory();
   return saved;
  }
- async function sync(){
+ async function syncUnlocked(){
   if(!d.connected||!activeToken()){d.auto=false;forgetTabToken();updatePanel();return}
   if(d.busy){d.pending=true;return}
   if(!d.auto&&d.reason)return;
@@ -234,6 +234,14 @@
    d.busy=false;updatePanel();
    if(d.auto&&d.pending){d.pending=false;noteLocalChange()}
   }
+ }
+ async function sync(){
+  const run=()=>syncUnlocked();
+  if(navigator.locks?.request){
+   try{return await navigator.locks.request('droidtycoon-v32-drive-sync',{mode:'exclusive'},run)}
+   catch(e){report(e);return}
+  }
+  return syncUnlocked();
  }
  function noteLocalChange(){if(d.suppress||!d.connected||!d.auto)return;d.pending=true;cancelTimer();d.timer=setTimeout(()=>{d.timer=null;void sync()},SAVE_DELAY)}
  async function connect(){
