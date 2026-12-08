@@ -1,4 +1,4 @@
-/* Droid Tycoon — v29.0: RB50, 28 fusões e Kyber individual. */
+/* Droid Tycoon — v29.7: RB50, 28 fusões e Kyber individual. */
 (()=>{'use strict';
 const DB=window.DROID_DB, TRAITS=window.DROID_TRAITS;
 const STORE='droidtycoon_local_v1', RESTORE='droidtycoon_restore_undo_v1', NOTICE_KEY='droidtycoon_sale_notices_v2';

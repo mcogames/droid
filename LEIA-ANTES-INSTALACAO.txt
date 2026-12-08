@@ -81,3 +81,13 @@ V29.6 — CABEÇALHO UNIVERSAL FIXO
 - Demais abas: título e ações permanecem visíveis.
 - Em telas móveis, o cabeçalho reorganiza os controles em linhas compactas.
 - O conteúdo principal continua rolando abaixo do cabeçalho.
+
+V29.7 — NAVEGAÇÃO E USABILIDADE PREMIUM
+- Novos premium-ux.css e premium-ux.js (carregam por último); dados, progressão, fusões, inventário e backups não mudam.
+- Cache corrigido: app.js agora usa ?v=29.7, então o cabeçalho fixo da v29.6 chega junto com o JS novo.
+- Barra superior e cabeçalho da aba empilhados sem sobreposição, margens fluidas e conteúdo até 1480 px.
+- Desktop: lateral fixa na rolagem; telas médias usam lateral só com ícones.
+- Celular: barras recolhem ao rolar para baixo e voltam ao subir; navegação inferior com destaque; campos sem zoom no iOS.
+- Cada aba lembra a posição de rolagem; transição curta ao trocar de aba; botão Voltar ao topo.
+- Atalhos Alt+1 a Alt+7 para as abas da lateral; foco visível e respeito a "reduzir movimento".
+- Arquivos antigos (LEIA_ME/changelogs v27–v28, nova-ledger.js, watchlist-ui.js) foram para docs-legado/ e não vão para o site.
