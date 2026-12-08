@@ -1,0 +1,217 @@
+/* Droid Tycoon v31.0 — centralized Mint Neon button design system.
+   Loaded last intentionally: consolidates visual treatment without changing behavior. */
+:root{
+ --dt-mint:#48f0bf;
+ --dt-mint-light:#b4ffe3;
+ --dt-mint-deep:#123e36;
+ --dt-mint-glow:0 0 0 1px rgba(72,240,191,.34),0 0 14px rgba(72,240,191,.28),0 0 30px rgba(72,240,191,.13);
+ --dt-blue:#79a9f4;
+ --dt-blue-deep:#1b3555;
+ --dt-purple:#a88aff;
+ --dt-purple-deep:#35294e;
+ --dt-danger:#f47d8d;
+ --dt-danger-deep:#482831;
+ --dt-glass:rgba(25,45,65,.88);
+ --dt-glass-border:rgba(125,163,190,.38);
+ --dt-btn-radius:12px;
+ --dt-btn-transition:transform .18s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease,color .18s ease,filter .22s ease;
+}
+
+/* Shared foundation. Preserve each control's existing dimensions and layout. */
+#app button,
+.topbar button,
+.sidebar button,
+.bottom-nav button,
+.mobile-more-panel button,
+.modal button,
+.detail-drawer button,
+#global-search-root button,
+#detail-root button,
+#modal-root button{
+ font-family:inherit;
+ -webkit-tap-highlight-color:transparent;
+}
+.btn,
+.global-add-droid,.mobile-add-droid,
+.topbar-sim,.topbar-search,.account-add,.cloud-status-button,.icon-btn,
+.filter-pill,.tab-button,.segmented-control button,
+.future-alert-mode button,.future-alert-path-filter button,
+.watchlist-tabs button,.base-scope-switch button,.base-view-links button,
+.bottom-nav button,.mobile-more-panel button{
+ transition:var(--dt-btn-transition);
+}
+
+/* Primary actions: mint gradient, layered edge and controlled energy pulse. */
+.btn:not(.secondary):not(.ghost):not(.danger):not(.linklike):not(.outline-green),
+.global-add-droid,.mobile-add-droid{
+ color:#06251e!important;
+ border:1px solid rgba(190,255,230,.82)!important;
+ border-radius:var(--dt-btn-radius)!important;
+ background:linear-gradient(135deg,#baffdf 0%,#62f2c4 42%,#2bd9ae 100%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.62),inset 0 -2px 0 rgba(0,91,69,.16),0 4px 13px rgba(21,191,143,.22),0 0 0 1px rgba(72,240,191,.16)!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.28);
+ position:relative;
+ isolation:isolate;
+}
+.btn:not(.secondary):not(.ghost):not(.danger):not(.linklike):not(.outline-green):hover:not(:disabled),
+.global-add-droid:hover:not(:disabled),.mobile-add-droid:hover:not(:disabled){
+ color:#031b16!important;
+ border-color:#d4ffed!important;
+ background:linear-gradient(135deg,#d1ffec 0%,#79ffd0 42%,#43e9bc 100%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.78),0 0 0 1px rgba(116,255,213,.48),0 0 17px rgba(72,240,191,.55),0 0 36px rgba(72,240,191,.24),0 8px 20px rgba(0,0,0,.28)!important;
+ transform:translateY(-2px);
+ filter:saturate(1.08);
+}
+.btn:not(.secondary):not(.ghost):not(.danger):not(.linklike):not(.outline-green):active:not(:disabled),
+.global-add-droid:active:not(:disabled),.mobile-add-droid:active:not(:disabled){
+ transform:translateY(1px) scale(.975)!important;
+ box-shadow:inset 0 2px 5px rgba(0,45,34,.28),0 0 10px rgba(72,240,191,.24)!important;
+}
+
+/* Secondary actions: blue glass with a visible luminous edge on interaction. */
+.btn.secondary,.topbar-sim,.topbar-search{
+ color:#dcecff!important;
+ border:1px solid rgba(121,169,244,.48)!important;
+ border-radius:var(--dt-btn-radius)!important;
+ background:linear-gradient(145deg,rgba(38,69,105,.88),rgba(20,39,64,.96))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 3px 10px rgba(0,0,0,.19)!important;
+}
+.btn.secondary:hover:not(:disabled),.topbar-sim:hover:not(:disabled),.topbar-search:hover:not(:disabled){
+ color:#fff!important;border-color:rgba(151,194,255,.92)!important;
+ background:linear-gradient(145deg,rgba(53,91,139,.96),rgba(25,51,83,.98))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 0 0 1px rgba(121,169,244,.24),0 0 17px rgba(87,151,240,.30),0 7px 18px rgba(0,0,0,.25)!important;
+ transform:translateY(-2px);
+}
+
+/* Glass/quiet actions: understated at rest, crisp on hover. */
+.btn.ghost,.btn.linklike,.btn.outline-green,
+.icon-btn,.cloud-status-button,.account-add{
+ color:#c6d9e8!important;
+ border:1px solid var(--dt-glass-border)!important;
+ border-radius:11px!important;
+ background:linear-gradient(145deg,rgba(34,56,77,.78),rgba(15,31,48,.92))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 8px rgba(0,0,0,.16)!important;
+}
+.btn.ghost:hover:not(:disabled),.btn.linklike:hover:not(:disabled),
+.icon-btn:hover:not(:disabled),.cloud-status-button:hover:not(:disabled),.account-add:hover:not(:disabled){
+ color:#edfff8!important;border-color:rgba(72,240,191,.68)!important;
+ background:linear-gradient(145deg,rgba(28,75,69,.9),rgba(17,43,53,.96))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(72,240,191,.15),0 0 15px rgba(72,240,191,.18)!important;
+ transform:translateY(-1px);
+}
+.btn.outline-green{color:var(--dt-mint-light)!important;border-color:rgba(72,240,191,.62)!important}
+
+/* Destructive actions: red is reserved for irreversible or risky operations. */
+.btn.danger{
+ color:#ffe4e8!important;border:1px solid rgba(244,125,141,.72)!important;
+ border-radius:11px!important;
+ background:linear-gradient(145deg,rgba(112,47,62,.94),rgba(66,34,46,.98))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 10px rgba(0,0,0,.2)!important;
+}
+.btn.danger:hover:not(:disabled){
+ border-color:#ffabb7!important;background:linear-gradient(145deg,#9c4358,#582b3c)!important;
+ box-shadow:0 0 0 1px rgba(244,125,141,.2),0 0 18px rgba(244,92,119,.32)!important;
+ transform:translateY(-1px);
+}
+
+/* Special fusion/rare operations: apply only where the code marks the action. */
+.btn.special,.btn.fusion,.fusion-action-btn{
+ color:#eee5ff!important;border:1px solid rgba(168,138,255,.72)!important;
+ border-radius:11px!important;
+ background:linear-gradient(145deg,rgba(83,61,125,.96),rgba(48,39,76,.98))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 12px rgba(0,0,0,.2)!important;
+}
+.btn.special:hover:not(:disabled),.btn.fusion:hover:not(:disabled),.fusion-action-btn:hover:not(:disabled){
+ border-color:#d0bcff!important;box-shadow:0 0 0 1px rgba(168,138,255,.25),0 0 20px rgba(168,138,255,.38)!important;
+ transform:translateY(-2px);
+}
+
+/* Pills, tabs and compact filters: active state uses mint, not the primary button fill. */
+.filter-pill,.tab-button,.segmented-control button,
+.future-alert-mode button,.future-alert-path-filter button,
+.watchlist-tabs button,.base-scope-switch button,.base-view-links button{
+ border:1px solid rgba(112,145,172,.34)!important;
+ border-radius:999px!important;
+ color:#b9cadd!important;
+ background:linear-gradient(145deg,rgba(30,49,70,.84),rgba(15,29,46,.94))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+.filter-pill:hover,.tab-button:hover,.segmented-control button:hover,
+.future-alert-mode button:hover,.future-alert-path-filter button:hover,
+.watchlist-tabs button:hover,.base-scope-switch button:hover,.base-view-links button:hover{
+ color:#eafff7!important;border-color:rgba(72,240,191,.54)!important;
+ background:linear-gradient(145deg,rgba(31,76,69,.88),rgba(19,43,53,.96))!important;
+ box-shadow:0 0 13px rgba(72,240,191,.13)!important;
+ transform:translateY(-1px);
+}
+.filter-pill.on,.tab-button.active,.segmented-control button.active,
+.future-alert-mode button.on,.future-alert-path-filter button.on,
+.watchlist-tabs button[aria-selected="true"],.base-scope-switch button.active,
+.base-view-links button.active{
+ color:#caffeb!important;border-color:rgba(72,240,191,.88)!important;
+ background:linear-gradient(145deg,rgba(35,111,87,.82),rgba(19,67,62,.96))!important;
+ box-shadow:inset 0 0 0 1px rgba(72,240,191,.13),0 0 13px rgba(72,240,191,.19)!important;
+}
+
+/* Navigation controls: clear active marker and subtle lift, no constant flashing. */
+.sidebar .nav-item:hover:not(:disabled),.bottom-nav button:hover:not(:disabled),
+.mobile-more-panel button:hover:not(:disabled){
+ border-color:rgba(72,240,191,.42)!important;
+ box-shadow:inset 0 0 0 1px rgba(72,240,191,.08),0 0 13px rgba(72,240,191,.12)!important;
+}
+.sidebar .nav-item.active,.bottom-nav button.active,.mobile-more-panel button.active{
+ border-color:rgba(72,240,191,.76)!important;
+ box-shadow:inset 0 0 0 1px rgba(72,240,191,.13),0 0 17px rgba(72,240,191,.2)!important;
+}
+
+/* Topbar controls, account and compact icon buttons. */
+.account-add{color:var(--dt-mint-light)!important;border-color:rgba(72,240,191,.55)!important}
+.icon-btn{min-width:36px;min-height:36px}
+.topbar .cloud-status-button{border-radius:10px!important}
+.topbar .account-select{border-color:rgba(121,169,244,.45)!important}
+
+/* Keyboard, disabled, loading and touch states. */
+button:focus-visible,.btn:focus-visible,[role="button"]:focus-visible{
+ outline:2px solid var(--dt-mint-light)!important;outline-offset:3px!important;
+ box-shadow:0 0 0 5px rgba(72,240,191,.15),0 0 18px rgba(72,240,191,.25)!important;
+}
+button:disabled,.btn:disabled,[aria-disabled="true"]{
+ cursor:not-allowed!important;filter:saturate(.35);opacity:.58;
+ transform:none!important;box-shadow:none!important;
+}
+button:disabled:hover,.btn:disabled:hover{transform:none!important;filter:saturate(.35)}
+@media(hover:none){
+ .btn:hover,.filter-pill:hover,.tab-button:hover,.icon-btn:hover,
+ .topbar-sim:hover,.topbar-search:hover{transform:none!important}
+ .btn:active:not(:disabled),.filter-pill:active,.tab-button:active{
+  transform:scale(.97)!important;filter:brightness(1.08)
+ }
+}
+
+/* Strong but restrained motion: a slow edge pulse only for primary CTAs. */
+@keyframes dtMintEdgePulse{
+ 0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 12px rgba(21,191,143,.18),0 0 0 1px rgba(72,240,191,.12)}
+ 50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 4px 15px rgba(21,191,143,.24),0 0 0 1px rgba(72,240,191,.28),0 0 15px rgba(72,240,191,.12)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .global-add-droid,.mobile-add-droid{animation:dtMintEdgePulse 3.6s ease-in-out infinite}
+ .btn:not(.secondary):not(.ghost):not(.danger):not(.linklike):not(.outline-green):not(:disabled):hover::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.32) 48%,transparent 72%);
+  transform:translateX(-110%);animation:dtLightSweep .65s ease-out forwards;z-index:-1
+ }
+}
+@keyframes dtLightSweep{to{transform:translateX(110%)}}
+
+@media(prefers-reduced-motion:reduce){
+ .btn,.global-add-droid,.mobile-add-droid,.topbar-sim,.topbar-search,
+ .account-add,.icon-btn,.filter-pill,.tab-button,.segmented-control button,
+ .future-alert-mode button,.future-alert-path-filter button,.bottom-nav button{
+  animation:none!important;transition:none!important
+ }
+}
+@media(max-width:760px){
+ .btn,.global-add-droid,.mobile-add-droid{min-height:38px}
+ .btn.small{min-height:30px}
+ .filter-pill,.tab-button{min-height:30px}
+}

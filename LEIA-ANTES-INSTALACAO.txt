@@ -163,3 +163,12 @@ V30.6 — FUSÕES ESPECIAIS REORGANIZADAS
 - Instruções mantidas acessíveis em bloco expansível.
 - Pesquisa e filtros na mesma linha em desktop; filtros com rolagem horizontal em telas estreitas.
 - Regras e dados das fusões preservados.
+
+V31.0 — SISTEMA VISUAL MINT NEON PARA BOTÕES
+- Adicionado design-system-v31.css e carregado por último no index.html.
+- Padronizados botões primários Mint, secundários Tech Blue, Glass, Danger, Special e controles compactos.
+- Filtros, abas, navegação, cabeçalho e ícones recebem estados coerentes.
+- Hover com elevação, glow e light sweep; clique com resposta tátil visual.
+- Pulso lento limitado aos atalhos principais de adicionar droid; não há piscadas generalizadas.
+- Foco de teclado visível, estados desativados preservados e respeito a prefers-reduced-motion.
+- Classes antigas preservadas; sem alterações em app.js, dados, progressão, inventário ou fusões.

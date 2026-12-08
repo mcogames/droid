@@ -1,5 +1,5 @@
 {
-  "version": "30.6",
+  "version": "31.0",
   "gameVersion": "1.42.0",
   "scope": [
     "RB50 em seis caminhos",
@@ -28,7 +28,8 @@
     "Simulador: congelar título, seleção de caminho/ciclo, navegação de ciclos e indicadores compactos; resultados rolam",
     "Guia de habilidades: congelar título e indicadores; compactar recomendações e seções",
     "Fusões especiais: congelar somente título, pesquisa e filtros; indicadores, ferramenta de fusão e receitas permanecem na área rolável; eliminar grandes espaços verticais",
-    "Fusões especiais: barra congelada compacta com título, pesquisa e filtros; indicadores compactos na área rolável; instruções recolhíveis; escolha de três droids compactada; receitas aparecem logo abaixo."
+    "Fusões especiais: barra congelada compacta com título, pesquisa e filtros; indicadores compactos na área rolável; instruções recolhíveis; escolha de três droids compactada; receitas aparecem logo abaixo.",
+    "Sistema visual centralizado de botões Mint Neon: primários, secundários, glass, destrutivos, especiais, filtros, navegação, controles do cabeçalho, foco acessível, estados desativados e animações com suporte a prefers-reduced-motion."
   ],
   "sourceFiles": [
     "index.html",
@@ -72,7 +73,8 @@
     "v30.3 move as regiões de referência para dentro do cabeçalho sticky da página. O cabeçalho global continua fixo no topo; somente o conteúdo abaixo do limite da captura rola. Não altera dados, cálculos ou regras.",
     "v30.4 corrige o congelamento de Droids que ainda preciso > Detalhes do caminho ativo: busca o painel de objetivo em qualquer nível da árvore DOM e o move explicitamente para dentro do cabeçalho sticky; força position:sticky e preserva a faixa inteira como limite fixo. Sem mudanças em dados, cálculos ou layout aprovado.",
     "v30.5 consolida correções visuais e de rolagem para Lista do caminho, Simulador, Guia de habilidades e Fusões. A aba Fusões não congela mais blocos de conteúdo ou a página inteira. Em fusões, apenas título/pesquisa/filtros ficam fixos; receitas e indicadores rolam. Regras de jogo, dados, cálculos e ações de negócio não foram alterados.",
-    "v30.6 reorganiza apenas a interface da aba Fusões especiais. A ordem visual foi ajustada para título/pesquisa/filtros fixos e, abaixo, indicadores, instruções recolhíveis, escolha de três droids e receitas. Nenhuma regra, cálculo, dado, ingrediente ou ação de fusão foi alterada."
+    "v30.6 reorganiza apenas a interface da aba Fusões especiais. A ordem visual foi ajustada para título/pesquisa/filtros fixos e, abaixo, indicadores, instruções recolhíveis, escolha de três droids e receitas. Nenhuma regra, cálculo, dado, ingrediente ou ação de fusão foi alterada.",
+    "v31.0 adiciona design-system-v31.css carregado por último. Mantém os seletores e classes existentes e não altera lógica JavaScript, dados, regras de jogo, rotas ou ações dos controles. Efeitos fortes com glow e light sweep em hover, pulso lento apenas nos atalhos principais, sem animação contínua generalizada."
   ],
   "source": "https://droidtycoon.app/rebirth/paths/"
 }
