@@ -130,21 +130,104 @@
     if(!document.hidden){noteLocalChange();void createSnapshot()}
    });
    window.addEventListener('pageshow',()=>{noteLocalChange();void createSnapshot()});
-   window.addEventListener('pagehide',()=>{try{if(d.host?.snapshot){const payload=clone(d.host.snapshot());const text=JSON.stringify(payload);const tx=d.db?.transaction(STORE,'readwrite');tx?.objectStore(STORE).put({id:'live',type:'live',schema:2,createdAt:now(),payload,size:new Blob([text]).size,hash:'pending-async-verification'});}}catch(e){}});
+   // Não iniciar gravações assíncronas no pagehide: o navegador pode encerrar a página antes do commit.
   }catch(e){d.lastError=String(e?.message||e);d.ready=false}
  }
+ function panelHtml(){
+  const s=d.ready?'Armazenamento local disponível':'Inicializando proteção local';
+  const err=d.lastError?`<p class="mini-note" role="alert">${String(d.lastError).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</p>`:'';
+  return `<section class="card card-pad dt-security-panel" id="dt-security-panel" style="margin-top:17px">
+   <div class="drive-heading"><div><h3>🛡 Central de Segurança</h3><p class="muted small">Auditoria, histórico e recuperação das cópias deste dispositivo e do Google Drive.</p></div><span class="drive-state ${d.ready?'on':'warning'}">${s}</span></div>
+   ${err}
+   <div class="grid-3 dt-security-layers">
+    <div class="card card-pad"><strong>01 · Dados ativos</strong><p class="mini-note">Espelho local IndexedDB</p><b>${d.lastSaved?new Date(d.lastSaved).toLocaleString('pt-BR'):'Aguardando gravação'}</b></div>
+    <div class="card card-pad"><strong>02 · Histórico local</strong><p class="mini-note">Snapshots independentes</p><b>${d.count}/5 versões</b></div>
+    <div class="card card-pad"><strong>03 · Google Drive</strong><p class="mini-note">Histórico remoto</p><b id="dt-drive-security-status">${escapeHtml(window.DroidDrive?.debugState?.().auto?"Sincronização ativa":window.DroidDrive?.debugState?.().connected?"Conectado · aguardando":"Não conectado")}</b></div>
+   </div>
+   <div class="utility-bar dt-security-actions">
+    <button class="btn" type="button" data-local-backup-action="snapshot" ${!d.ready||d.busy?'disabled':''}>Criar backup agora</button>
+    <button class="btn secondary" type="button" data-local-backup-action="audit" ${!d.ready||d.busy?'disabled':''}>Verificar tudo</button>
+    <button class="btn ghost" type="button" data-local-backup-action="history" ${!d.ready||d.busy?'disabled':''}>Atualizar histórico</button><button class="btn ghost" type="button" data-local-backup-action="remote-history">Histórico do Drive</button>
+   </div>
+   <div id="dt-security-audit" class="dt-security-results" aria-live="polite"></div>
+   <div id="dt-security-history" class="dt-security-history"></div><div id="dt-security-remote-history" class="dt-security-history"></div>
+  </section>`;
+ }
+ function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ async function auditAll(){
+  const rows=(await all()).filter(x=>x.type==='snapshot').sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+  const results=[];
+  const live=await get('live');
+  if(live){
+   try{await thisVerify(live);results.push({name:'Cópia ativa',valid:true})}
+   catch(e){results.push({name:'Cópia ativa',valid:false,error:e.message})}
+  }else results.push({name:'Cópia ativa',valid:false,error:'Não encontrada'});
+  for(const row of rows){
+   try{await thisVerify(row);results.push({id:row.id,name:new Date(row.createdAt).toLocaleString('pt-BR'),valid:true})}
+   catch(e){results.push({id:row.id,name:new Date(row.createdAt).toLocaleString('pt-BR'),valid:false,error:e.message})}
+  }
+  return results;
+ }
+ async function thisVerify(row){
+  const text=JSON.stringify(row.payload),digest=await hash(text);
+  if(digest!==row.hash)throw new Error('Hash SHA-256 divergente');
+  await validatePayload(JSON.parse(text));
+  const test=JSON.parse(text);
+  await validatePayload(test);
+  return {valid:true,hash:digest};
+ }
+ async function restore(id){
+  const row=await get(id);
+  if(!row||row.type!=='snapshot')throw new Error('Versão histórica não encontrada.');
+  await thisVerify(row);
+  if(!confirm('Restaurar esta versão? Antes, o estado atual será preservado como um novo snapshot. A restauração substituirá os dados de todas as contas deste navegador.'))return {cancelled:true};
+  await createSnapshot();
+  if(d.lastError)throw new Error('Não foi possível preservar o estado atual antes da restauração: '+d.lastError);
+  if(!d.host?.applySnapshot||!d.host.applySnapshot(clone(row.payload)))throw new Error('A aplicação não conseguiu restaurar esta versão.');
+  await saveLive();
+  await createSnapshot();
+  return {restored:true,createdAt:row.createdAt};
+ }
+ async function renderHistory(){
+  const target=document.getElementById('dt-security-history');if(!target)return;
+  const rows=(await all()).filter(x=>x.type==='snapshot').sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+  d.count=rows.length;
+  target.innerHTML=`<h4 class="subheading">Histórico local · ${rows.length}/5</h4>`+(rows.length?rows.map(row=>`<div class="details-line dt-security-history-row"><span><strong>${escapeHtml(new Date(row.createdAt).toLocaleString('pt-BR'))}</strong><small class="mini-note"> ${escapeHtml((row.size/1024).toFixed(1))} KB · SHA-256 ${escapeHtml(String(row.hash).slice(0,14))}…</small></span><button class="btn ghost small" type="button" data-local-backup-action="restore" data-backup-id="${escapeHtml(row.id)}">Restaurar</button></div>`).join(''):'<p class="mini-note">Nenhum snapshot histórico disponível ainda.</p>');
+ }
+ async function runAudit(){
+  const target=document.getElementById('dt-security-audit');if(!target)return;
+  target.innerHTML='<p class="mini-note">Verificando cópia ativa e histórico local…</p>';
+  const results=await auditAll();
+  target.innerHTML=`<div class="dt-audit-summary"><strong>Resultado da auditoria local</strong><span>${results.filter(x=>x.valid).length}/${results.length} cópias válidas</span></div>`+results.map(x=>`<div class="details-line"><span>${escapeHtml(x.name)}</span><b class="${x.valid?'dt-audit-ok':'dt-audit-fail'}">${x.valid?'Íntegra':'Falha'}</b></div>${x.error?`<p class="mini-note">${escapeHtml(x.error)}</p>`:''}`).join('');
+  await renderHistory();
+ }
+ document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-local-backup-action]');if(!b)return;
+  const action=b.dataset.localBackupAction;
+  try{
+   b.disabled=true;
+   if(action==='snapshot'){await createSnapshot();await renderHistory();if(d.lastError)throw new Error(d.lastError)}
+   if(action==='audit')await runAudit();
+   if(action==='history')await renderHistory();
+   if(action==='remote-history'){
+    const target=document.getElementById('dt-security-remote-history');
+    if(!window.DroidDrive?.history)throw new Error('Histórico remoto indisponível.');
+    const rows=await window.DroidDrive.history();
+    target.innerHTML='<h4 class="subheading">Histórico Google Drive · '+rows.length+'/5</h4>'+(rows.length?rows.map(x=>'<div class="details-line"><span>'+escapeHtml(x.name)+'</span><small>'+escapeHtml(x.modifiedTime||'')+'</small></div>').join(''):'<p class="mini-note">Nenhuma versão remota encontrada ou Google Drive não conectado.</p>');
+   }
+   if(action==='restore'){const result=await restore(b.dataset.backupId);if(result.restored){alert('Versão restaurada. O estado anterior foi preservado no histórico.');location.reload()}}
+  }catch(err){d.lastError=String(err?.message||err);alert('Falha na operação de backup: '+d.lastError)}
+  finally{b.disabled=false}
+ });
  window.DroidLocalBackup={
   init(host){d.host=host;void startup()},
   noteLocalChange,
+  panelHtml,
   async snapshotNow(){await createSnapshot();return this.status()},
   async history(){return (await all()).filter(x=>x.type==='snapshot').sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).map(({id,createdAt,hash,size})=>({id,createdAt,hash,size}))},
-  async verify(id){
-   const row=await get(id||'live');if(!row)throw new Error('Cópia não encontrada.');
-   const text=JSON.stringify(row.payload),digest=await hash(text);
-   if(digest!==row.hash)throw new Error('Hash divergente: cópia corrompida.');
-   await validatePayload(JSON.parse(text));
-   return {valid:true,createdAt:row.createdAt,hash:digest,size:row.size};
-  },
+  async audit(){return auditAll()},
+  async restore(id){return restore(id)},
+  async verify(id){const row=await get(id||'live');if(!row)throw new Error('Cópia não encontrada.');return {...await thisVerify(row),createdAt:row.createdAt,hash:row.hash,size:row.size};},
   status(){return {ready:d.ready,busy:d.busy,lastSaved:d.lastSaved,lastSnapshot:d.lastSnapshot,lastError:d.lastError,count:d.count,intervalMs:SNAPSHOT_INTERVAL}},
   debugState(){return this.status()}
  };

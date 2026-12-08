@@ -1,0 +1,17 @@
+/* v32.0 Phase 3 — Security Center */
+.dt-security-panel .dt-security-layers{margin-top:12px;gap:10px}
+.dt-security-panel .dt-security-layers>.card{background:linear-gradient(145deg,rgba(23,43,58,.9),rgba(13,27,42,.96));border:1px solid rgba(72,240,191,.17);min-width:0}
+.dt-security-panel .dt-security-layers strong{color:#c8fbea;font-size:.92rem}
+.dt-security-panel .dt-security-layers b{font-size:.84rem;overflow-wrap:anywhere}
+.dt-security-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.dt-security-results,.dt-security-history{margin-top:12px}
+.dt-audit-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid rgba(72,240,191,.3);border-radius:11px;background:rgba(24,67,57,.25)}
+.dt-audit-ok{color:#78efbd}.dt-audit-fail{color:#ff8b9b}
+.dt-security-history-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dt-security-history-row>span{min-width:0;overflow-wrap:anywhere}
+.dt-security-history-row .mini-note{display:block}
+@media(max-width:760px){
+ .dt-security-panel .dt-security-layers{grid-template-columns:1fr}
+ .dt-security-actions>*{flex:1 1 100%}
+ .dt-security-history-row{align-items:flex-start}
+}

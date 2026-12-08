@@ -195,3 +195,14 @@ DROID TYCOON v32.0 — FASE 2: HISTÓRICO REMOTO GOOGLE DRIVE
 - Qualquer alteração simultânea local/remota pausa a sincronização e preserva as duas versões; não há mesclagem automática.
 - OAuth continua usando token temporário em sessionStorage; reconexão manual pode ser necessária após expiração.
 - A validação final exige teste real com duas sessões/dispositivos e conta Google autorizada.
+
+DROID TYCOON v32.3 — FASE 3: CENTRAL DE SEGURANÇA E AUDITORIA
+- Adicionada Central de Segurança em Configurações.
+- Exibe disponibilidade do motor local, cópia ativa, quantidade de snapshots e atalhos de auditoria.
+- Permite criar snapshot imediato, verificar cópias locais e listar histórico.
+- Cada snapshot pode ser restaurado após confirmação; antes da restauração, o estado atual é salvo como snapshot e validado.
+- Restauração só aplica payload após verificação SHA-256 e validação do schema da aplicação.
+- A restauração substitui todas as contas deste navegador e recarrega a aplicação.
+- Removido o write assíncrono em pagehide que poderia gravar um marcador de hash pendente sobre a cópia ativa.
+- A área Google Drive continua separada e conserva o motor OAuth e o histórico remoto da Fase 2.
+- O teste de restauração desta fase valida desserialização e schema em memória; teste completo de runtime isolado e comparação visual das versões ainda são melhorias futuras.
